@@ -46,6 +46,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
         <LinearLayout
                 android:id="@+id/mouse_buttons"
+                android:layoutDirection="ltr"
                 android:layout_width="match_parent"
                 android:layout_height="70dp"
                 android:orientation="horizontal"
