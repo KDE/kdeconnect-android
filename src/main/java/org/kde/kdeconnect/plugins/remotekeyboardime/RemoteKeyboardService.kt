@@ -22,6 +22,7 @@ import android.widget.Toast
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
+import org.kde.kdeconnect.extensions.setupBottomPadding
 import org.kde.kdeconnect.ui.MainActivity
 import org.kde.kdeconnect.ui.PluginSettingsActivity
 import org.kde.kdeconnect_tp.R
@@ -75,6 +76,8 @@ open class RemoteKeyboardService :
             keyboard = Keyboard(this@RemoteKeyboardService, R.xml.remotekeyboardplugin_keyboard)
             isPreviewEnabled = false
             setOnKeyboardActionListener(this@RemoteKeyboardService)
+            // targetSdk 35+ draws the IME edge-to-edge, so keep the keys above the navigation bar
+            setupBottomPadding()
         }
         inputView = view
         updateInputView()
