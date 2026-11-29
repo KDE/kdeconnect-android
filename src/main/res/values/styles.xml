@@ -18,6 +18,12 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
         <item name="actionOverflowMenuStyle">@style/KdeConnectOverflowMenuStyle</item>
     </style>
 
+    <!-- Applied on top of the dark theme when the "Black" theme is chosen -->
+    <style name="ThemeOverlay.KdeConnect.Black" parent="">
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="colorSurface">@android:color/black</item>
+    </style>
+
     <!-- Show the overflow menu below the "three dots" button instead of on top of it, like the Compose menus -->
     <style name="KdeConnectOverflowMenuStyle" parent="Widget.Material3.PopupMenu.Overflow">
         <item name="overlapAnchor">false</item>

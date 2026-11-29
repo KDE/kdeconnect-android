@@ -136,7 +136,10 @@ class SettingsFragment : PreferenceFragmentCompat() {
         summaryProvider = ListPreference.SimpleSummaryProvider.getInstance()
         onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _: Preference?, new: Any? ->
             if (new is String) {
+                val wasBlack = ThemeUtil.isBlack
                 applyTheme(new)
+                // Night mode alone doesn't change between Dark and Black, so redraw with the new colors
+                if (wasBlack != ThemeUtil.isBlack) activity?.recreate()
             }
             true
         }

@@ -545,18 +545,21 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
       <item>Set by Battery Saver</item>
       <item>Light</item>
       <item>Dark</item>
+      <item>Black</item>
     </string-array>
 
     <string-array name="theme_list_v28">
       <item>System Default</item>
       <item>Light</item>
       <item>Dark</item>
+      <item>Black</item>
     </string-array>
 
     <string-array name="theme_list_values" translatable="false">
       <item>default</item>
       <item>light</item>
       <item>dark</item>
+      <item>black</item>
     </string-array>
     <string name="report_bug">Report Bug</string>
     <string name="donate">Donate</string>

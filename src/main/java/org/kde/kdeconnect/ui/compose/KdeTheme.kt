@@ -15,6 +15,8 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import org.kde.kdeconnect.ui.ThemeUtil
 
 @Composable
 fun KdeTheme(context : Context, content: @Composable () -> Unit) {
@@ -28,7 +30,7 @@ fun KdeTheme(context : Context, content: @Composable () -> Unit) {
             true -> darkColorScheme()
             false -> lightColorScheme()
         }
-    }
+    }.let { if (ThemeUtil.isBlack) it.copy(background = Color.Black, surface = Color.Black) else it }
     MaterialTheme(
         colorScheme = colorScheme,
         content = content,
