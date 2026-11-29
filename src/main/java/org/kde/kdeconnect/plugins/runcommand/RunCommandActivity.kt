@@ -8,6 +8,7 @@
 package org.kde.kdeconnect.plugins.runcommand
 
 import android.content.ClipData
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.widget.Toast
@@ -17,6 +18,10 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.toClipEntry
+import androidx.core.content.pm.ShortcutInfoCompat
+import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.graphics.drawable.IconCompat
+import androidx.core.net.toUri
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -50,6 +55,9 @@ class RunCommandActivity : AppCompatActivity() {
                 onCopyUrlToClipboard = {
                     copyCommandToClipboard(plugin.device, it, clipboardManager)
                 },
+                onAddToHomeScreen = if (ShortcutManagerCompat.isRequestPinShortcutSupported(this)) {
+                    { addCommandToHomeScreen(plugin.device, it) }
+                } else null,
                 onUpdate = {
                     updateList()
                 }
@@ -62,8 +70,7 @@ class RunCommandActivity : AppCompatActivity() {
         command: CommandInfo,
         clipboardManager: Clipboard
     ) {
-        val url = "kdeconnect://runcommand/${device.deviceId}/${command.key}"
-        val clipData = ClipData.newPlainText("Command", url)
+        val clipData = ClipData.newPlainText("Command", commandUrl(device, command))
 
         CoroutineScope(Dispatchers.IO).launch {
             clipboardManager.setClipEntry(clipData.toClipEntry())
@@ -75,6 +82,24 @@ class RunCommandActivity : AppCompatActivity() {
         )
         toast.show()
     }
+
+    private fun addCommandToHomeScreen(device: Device, command: CommandInfo) {
+        val intent = Intent(
+            Intent.ACTION_VIEW,
+            commandUrl(device, command).toUri(),
+            this,
+            RunCommandUrlActivity::class.java
+        )
+        val shortcut = ShortcutInfoCompat.Builder(this, "runcommand-${device.deviceId}-${command.key}")
+            .setIntent(intent)
+            .setIcon(IconCompat.createWithResource(this, device.deviceType.toShortcutDrawableId()))
+            .setShortLabel(command.name)
+            .build()
+        ShortcutManagerCompat.requestPinShortcut(this, shortcut, null)
+    }
+
+    private fun commandUrl(device: Device, command: CommandInfo) =
+        "kdeconnect://runcommand/${device.deviceId}/${command.key}"
 
     private fun updateList() {
         commandList.clear()

@@ -74,6 +74,7 @@ fun RunCommandScreen(
     commandList: SnapshotStateList<CommandInfo>,
     onBackPressedDispatcher: OnBackPressedDispatcher,
     onCopyUrlToClipboard: (CommandInfo) -> Unit,
+    onAddToHomeScreen: ((CommandInfo) -> Unit)?,
     onUpdate: () -> Unit
 ) {
     val haptics = LocalHapticFeedback.current
@@ -220,6 +221,12 @@ fun RunCommandScreen(
                                     KdeDropdownMenuItem(stringResource(R.string.copy_url_to_clipboard)) {
                                         menuExpanded = false
                                         onCopyUrlToClipboard(command)
+                                    }
+                                    if (onAddToHomeScreen != null) {
+                                        KdeDropdownMenuItem(stringResource(R.string.add_to_home_screen)) {
+                                            menuExpanded = false
+                                            onAddToHomeScreen(command)
+                                        }
                                     }
                                 }
                             }
