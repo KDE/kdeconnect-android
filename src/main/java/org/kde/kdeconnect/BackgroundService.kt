@@ -23,6 +23,7 @@ import android.os.IBinder
 import android.util.Log
 import androidx.annotation.MainThread
 import androidx.core.app.NotificationCompat
+import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.getSystemService
 import androidx.lifecycle.LiveData
@@ -159,7 +160,7 @@ class BackgroundService : Service() {
             updateForegroundNotification()
         }
         else {
-            stopForeground(true) // Pass STOP_FOREGROUND_REMOVE instead of true when we only support API 24+
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             Start(this)
         }
     }
