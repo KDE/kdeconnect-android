@@ -11,11 +11,16 @@
   <string name="pref_plugin_battery_desc">პერიოდულად ელემენტის მდგომარეობის შემოწმება</string>
   <string name="pref_plugin_connectivity_report">მიერთების ანგარიში</string>
   <string name="pref_plugin_connectivity_report_desc">ქსელის სიგნალის სიძლიერისა და სტატუსის ანგარიში</string>
+  <string name="pref_plugin_digitizer">სახატავი ტაბლეტი</string>
+  <string name="pref_plugin_sftp">წვდომა ფაილურ სისტემასტან</string>
   <string name="pref_plugin_sftp_desc">ამ მოწყობილობის ფაილური სისტემის დაშორებულად დათვალიერების ნების დართვა</string>
   <string name="pref_plugin_clipboard">ბაფერის სინქრონიზაცია</string>
   <string name="pref_plugin_clipboard_desc">ბუფერის შემცველობის გაზიარება</string>
   <string name="pref_plugin_clipboard_sent">ბუფერი გაგზავნილია</string>
+  <string name="clipboard_preference_title_skip_sensitive">საიდუმლო ბუფერის სინქრონიზაციის გამოტოვება</string>
   <string name="pref_plugin_mousepad">დაშორებული შეყვანა</string>
+  <string name="pref_plugin_mousepad_desc_nontv">გამოიყენეთ თქვენი ტელეფონი ან ტაბლეტი როგორც სენსორული პანელი და კლავიატურა</string>
+  <string name="pref_plugin_mousepad_desc_tv">გამოიყენეთ თქვენი ტელეფონი ან ტაბლეტი როგორც ტელევიზორის პულტი</string>
   <string name="pref_plugin_presenter">დაშორებული პრეზენტაცია</string>
   <string name="pref_plugin_presenter_desc">გამოიყენეთ თქვენი მოწყობილობა სლაიდშოუს სამართავად</string>
   <string name="pref_plugin_mpris">მულტიმედიის მართვა</string>
@@ -28,14 +33,20 @@
   <string name="pref_plugin_notifications">შეტყობინების სინქრონიზაცია</string>
   <string name="pref_plugin_receive_notifications">გაფრთხილებებს მიღება</string>
   <string name="pref_plugin_sharereceiver">გაზიარება და მიღება</string>
+  <string name="pref_plugin_sharereceiver_desc">გააზიარეთ ფაილები და ბმულები მოწყობილობებს შორის</string>
+  <string name="pref_plugin_inputdevicesreceiver">შეყვანის მოწყობილობების გაზიარება</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">გაუზიარეთ თაგუნა და კლავიატურა დაშორებულ მოწყობილობას</string>
   <string name="device_list_empty">მოწყობილობების გარეშე</string>
   <string name="ok">OK</string>
   <string name="sad_ok">დიახ :(</string>
   <string name="cancel">გაუქმება</string>
   <string name="open_settings">პარამეტრების გახსნა</string>
+  <string name="open_accessibility_settings">წვდომადობის პარამეტრების გახსნა</string>
+  <string name="open_input_settings">კლავიატურის პარამეტრების გახსნა</string>
   <string name="send_ping">პინგის გაგზავნა</string>
   <string name="open_mpris_controls">მულტიმედიის კონტროლი</string>
   <string name="open_mousepad">დაშორებული შეყვანა</string>
+  <string name="open_mousepad_tv">ტელევიზორის პულტი</string>
   <string name="mousepad_single_tap_settings_title">ქმედება ერთი თითით შეხებისას</string>
   <string name="mousepad_double_tap_settings_title">ქმედება ორი თითით შეხებისას</string>
   <string name="mousepad_triple_tap_settings_title">ქმედება სამი თითით შეხებისას</string>
@@ -46,6 +57,9 @@
   <string name="mousepad_scroll_sensitivity_title">ჩოჩიის მგრძნობელობა</string>
   <string name="gyro_mouse_enabled_title">გიროსკოპის თაგუნას დაჩართვა</string>
   <string name="gyro_mouse_sensitivity_title">გიროსკოპის მგრძნობელობა</string>
+  <string name="bigscreen_show_home_title">საწყისზე დაბრუნების ღილაკის ჩვენება</string>
+  <string name="bigscreen_show_back_title">უკან გადასვლის ღილაკის ჩვენება</string>
+  <string name="bigscreen_show_close_title">დახურვის ღილაკის ჩვენება</string>
   <string-array name="mousepad_tap_entries">
     <item>მარცხენა-წკაპი</item>
     <item>მარჯვენა წკაპი</item>
@@ -83,6 +97,7 @@
   <string name="pair_new_device">ახალი მოწყობილობის დაწყვილება</string>
   <string name="cancel_pairing">დაწყვილების გაუქმება</string>
   <string name="unknown_device">უცნობი მოწყობილობა</string>
+  <string name="unknown_sender">უცნობი გამომგზავნი</string>
   <string name="error_not_reachable">მოწყობილობა მიუწვდოელია</string>
   <string name="error_already_paired">მოწყობილობა უკვე დაწყვილებულია</string>
   <string name="error_timed_out">ვადა გავიდა</string>
@@ -92,6 +107,10 @@
   <string name="encryption_info_title">დაშიფვრის ინფორმაცია</string>
   <string name="pair_requested">დაწყვილების მოთხოვნა</string>
   <string name="pair_succeeded">დაწყვილება წარმატებულია</string>
+  <plurals name="incoming_files_text">
+    <item quantity="one">ფაილი: %1s</item>
+    <item quantity="other">(ფაილი %2$d %3$d-დან) : %1$s</item>
+  </plurals>
   <plurals name="outgoing_files_text">
     <item quantity="one">ფაილი: %1$s</item>
     <item quantity="other">(ფაილი %2$d of %3$d) : %1$s</item>
@@ -104,6 +123,7 @@
   <string name="right_click">მარჯვენა წკაპის გაგზავნა</string>
   <string name="middle_click">შუა წკაპის გაგზავნა</string>
   <string name="show_keyboard">კლავიატურის ჩვენება</string>
+  <string name="show_mouse_and_keyboard">თაგუნას და კლავიატურის ჩვენება</string>
   <string name="device_not_paired">მოწყობილოვა დაწყვილებული არაა</string>
   <string name="request_pairing">დაწყვილების მოთხოვნა</string>
   <string name="pairing_accept">დასტური</string>
@@ -159,10 +179,10 @@
   <string name="no_players_connected">დამკვრელები ნაპოვნი არაა</string>
   <string name="send_files">ფაილების გაგზავნა</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
-    <item>Top left</item>
-    <item>Top right</item>
-    <item>Bottom left</item>
-    <item>Bottom right</item>
+    <item>ზედა მარცხენა</item>
+    <item>ზედა მარჯვენა</item>
+    <item>ქვედა მარცხენა</item>
+    <item>ქვედა მარჯვენა</item>
   </string-array>
   <string name="block_notification_contents">გაფრთხილების შემცველობის დაბლოკვა</string>
   <string name="block_notification_images">გაფრთხილებების გამოსახულებების დაბლოკვა</string>
@@ -170,6 +190,7 @@
   <string name="device_rename_title">მოწყობილობის სახელის გადარქმევა</string>
   <string name="device_rename_confirm">გადარქმევა</string>
   <string name="refresh">განახლება</string>
+  <string name="unreachable_unpaired_description">მოწყობილობა მიუწვდომელია და დაწყვილებული არაა</string>
   <string name="on_non_trusted_message">არასანდო ქსელი: ავტომატური აღმოჩენა გათიშულია.</string>
   <string name="no_file_browser">ფაილის მმართველები დაყენებული არაა.</string>
   <string name="pref_plugin_telepathy">SMS-ის გაგზავნა</string>
@@ -190,6 +211,10 @@
   <string name="settings_icon_description">პარამეტრების ხატულა</string>
   <string name="presenter_fullscreen">მთელ ეკრანზე</string>
   <string name="presenter_exit">პრეზენტაციიდან გასვლა</string>
+  <string name="presenter_change_zoom">მასშტაბის შეცვლა</string>
+  <string name="presenter_zoom">მასშტაბი</string>
+  <string name="presenter_zoom_in">გადიდება</string>
+  <string name="presenter_zoom_out">დაპატარავება</string>
   <string name="add_command">ბრძანების დამატება</string>
   <string name="addcommand_explanation">ბრძანება რეგისტრირებული არაა</string>
   <string name="add_command_description">შეგიძლიათ სამუშაო მაგიდაზე ბრძანებები დაამატოთ</string>
@@ -198,6 +223,7 @@
   <string name="notification_channel_persistent">მუდმივი მაჩვენებელი</string>
   <string name="notification_channel_media_control">მედიის კონტროლი</string>
   <string name="notification_channel_filetransfer">ფაილის გადაგზავნის შემომავალი მოთხოვნა</string>
+  <string name="notification_channel_filetransfer_complete">შემომავალი ფაილის მიმოცვლა დასრულდა</string>
   <string name="notification_channel_filetransfer_upload">გამავალი ფაილის მიმოცვლა</string>
   <string name="notification_channel_high_priority">მაღალი პრიორიტეტი</string>
   <string name="mpris_stop">მიმდინარე დამკვრელის გაჩერება</string>
@@ -230,12 +256,15 @@
   <string name="allow_all_networks_text">ყველას დაშვება</string>
   <string name="location_permission_needed_title">საჭიროა წვდომა</string>
   <string name="bigscreen_home">საწყისი</string>
+  <string name="bigscreen_close">დახურვა</string>
   <string name="bigscreen_up">მაღლა</string>
   <string name="bigscreen_left">მარცხენა</string>
   <string name="bigscreen_select">მონიშნეთ</string>
   <string name="bigscreen_right">Right</string>
   <string name="bigscreen_down">ქვემოთ</string>
+  <string name="bigscreen_back">უკან</string>
   <string name="bigscreen_mic">მიკროფონის</string>
+  <string name="pref_plugin_bigscreen">ტელევიზორის პულტი</string>
   <string name="bigscreen_speech_extra_prompt">საუბარი</string>
   <string name="message_reply_label">პასუხი</string>
   <string name="mark_as_read_label">წაკითხულად მონიშვნა</string>
@@ -293,4 +322,8 @@
   <string name="tap_to_execute">ქმედების შესასრულებლად დაატყაპუნეთ</string>
   <string name="plugin_stats">მოდულის სტატისტიკა</string>
   <string name="ping_failed">მოწყობილობა არ იპინგება</string>
+  <string name="enable_fullscreen">სრული ეკრანის ჩართვა</string>
+  <string name="pref_presenter_sensitivity_title">კურსორის მგრძნობელობა</string>
+  <string name="runcommand_stop">მიმდინარე ბრძანების გაჩერება</string>
+  <string name="runcommand_clear_output">გამოტანის გასუფთავება</string>
 </resources>
