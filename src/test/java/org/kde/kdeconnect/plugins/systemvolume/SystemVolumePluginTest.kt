@@ -1,9 +1,6 @@
 package org.kde.kdeconnect.plugins.systemvolume
 
-import android.app.Application
 import android.content.Context
-import androidx.test.core.app.ApplicationProvider
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -15,11 +12,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
 import org.kde.kdeconnect.Device
+import org.kde.kdeconnect.MockContext
 import org.kde.kdeconnect.NetworkPacket
 
-@RunWith(AndroidJUnit4::class)
 class SystemVolumePluginTest {
     private lateinit var systemVolumePlugin: SystemVolumePlugin
     private lateinit var context: Context
@@ -28,7 +24,8 @@ class SystemVolumePluginTest {
 
     @Before
     fun setup() {
-        context = ApplicationProvider.getApplicationContext<Application>()
+        context = MockContext.create()
+
         device = mockk {
             every { sendPacket(any()) } answers {
                 val sentPacket = arg<NetworkPacket>(0)

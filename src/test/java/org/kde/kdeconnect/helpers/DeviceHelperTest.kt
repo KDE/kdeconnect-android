@@ -5,8 +5,6 @@
  */
 package org.kde.kdeconnect.helpers
 
-import android.text.SpannableString
-import android.text.Spanned
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert
 import org.junit.Test

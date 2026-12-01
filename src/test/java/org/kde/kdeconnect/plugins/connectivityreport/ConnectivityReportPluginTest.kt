@@ -1,9 +1,6 @@
 package org.kde.kdeconnect.plugins.connectivityreport
 
-import android.app.Application
 import android.content.Context
-import androidx.test.core.app.ApplicationProvider
-import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
@@ -20,11 +17,10 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import org.junit.runner.RunWith
 import org.kde.kdeconnect.Device
+import org.kde.kdeconnect.MockContext
 import org.kde.kdeconnect.NetworkPacket
 
-@RunWith(AndroidJUnit4::class)
 class ConnectivityReportPluginTest {
 
     private lateinit var plugin: ConnectivityReportPlugin
@@ -34,8 +30,7 @@ class ConnectivityReportPluginTest {
 
     @Before
     fun setup() {
-        context = ApplicationProvider.getApplicationContext<Application>()
-
+        context = MockContext.create()
         device = mockk {
             val packetSlot = slot<NetworkPacket>()
             every { sendPacket(capture(packetSlot)) } answers {

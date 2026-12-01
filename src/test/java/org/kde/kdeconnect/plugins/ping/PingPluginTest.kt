@@ -4,7 +4,6 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.content.SharedPreferences
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
 import io.mockk.every
@@ -14,6 +13,7 @@ import io.mockk.mockkStatic
 import io.mockk.verify
 import org.junit.Test
 import org.kde.kdeconnect.Device
+import org.kde.kdeconnect.MockContext
 import org.kde.kdeconnect.NetworkPacket
 
 class PingPluginTest {
@@ -23,8 +23,7 @@ class PingPluginTest {
         val notificationManager = mockk<NotificationManager> {
             every { notify(any(), any()) } returns Unit
         }
-        val context = mockk<Context> {
-            every { getSharedPreferences(any(), any()) } returns mockk<SharedPreferences>()
+        val context = MockContext.create {
             every { getSystemService<NotificationManager>() } returns notificationManager
             every { getString(any()) } returns "STRING"
         }

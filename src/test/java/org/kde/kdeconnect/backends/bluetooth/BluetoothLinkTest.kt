@@ -5,21 +5,17 @@
  */
 package org.kde.kdeconnect.backends.bluetooth
 
-import android.app.Application
-import androidx.test.core.app.ApplicationProvider
-import androidx.test.ext.junit.runners.AndroidJUnit4
+import android.content.Context
 import io.mockk.every
 import io.mockk.mockk
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import org.junit.runner.RunWith
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
-@RunWith(AndroidJUnit4::class)
 class BluetoothLinkTest {
 
     /**
@@ -60,7 +56,7 @@ class BluetoothLinkTest {
         }
         val input = NoNewlineInputStream(limit = 64L * 1024 * 1024)
         val link = BluetoothLink(
-            ApplicationProvider.getApplicationContext<Application>(),
+            mockk<Context>(),
             mockk(relaxed = true),
             input,
             ByteArrayOutputStream(),

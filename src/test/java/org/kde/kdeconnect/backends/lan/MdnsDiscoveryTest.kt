@@ -3,16 +3,13 @@
  */
 package org.kde.kdeconnect.backends.lan
 
-import android.app.Application
 import android.net.nsd.NsdManager
 import android.net.wifi.WifiManager
 import android.os.Looper
 import androidx.core.content.getSystemService
-import androidx.test.core.app.ApplicationProvider
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
-import io.mockk.spyk
 import io.mockk.unmockkAll
 import io.mockk.verify
 import org.junit.After
@@ -23,6 +20,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.kde.kdeconnect.MockContext
 import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.helpers.TrustedNetworkHelper
 import org.robolectric.RobolectricTestRunner
@@ -41,19 +39,21 @@ class MdnsDiscoveryTest {
 
     @Before
     fun setup() {
-        val context = spyk(ApplicationProvider.getApplicationContext<Application>())
-        nsd = mockk(relaxed = true)
-        lock = mockk(relaxed = true)
-        val wifi = mockk<WifiManager>()
-        every { context.applicationContext } returns context
-        every { context.getSystemService<NsdManager>() } returns nsd
-        every { context.getSystemService<WifiManager>() } returns wifi
-        every { wifi.createMulticastLock(any()) } returns lock
-        every { lock.acquire() } answers { held = true }
-        every { lock.release() } answers { held = false }
-        every { lock.isHeld } answers { held }
-        every { nsd.discoverServices(any<String>(), any(), any<NsdManager.DiscoveryListener>()) } answers {
-            listeners.add(arg(2))
+        nsd = mockk(relaxed = true) {
+            every { discoverServices(any<String>(), any(), any<NsdManager.DiscoveryListener>()) } answers {
+                listeners.add(arg(2))
+            }
+        }
+        lock = mockk(relaxed = true) {
+            every { acquire() } answers { held = true }
+            every { release() } answers { held = false }
+            every { isHeld } answers { held }
+        }
+        val context = MockContext.create {
+            every { getSystemService<NsdManager>() } returns nsd
+            every { getSystemService<WifiManager>() } returns mockk<WifiManager> {
+                every { createMulticastLock(any()) } returns lock
+            }
         }
         mockkObject(TrustedNetworkHelper.Companion)
         every { TrustedNetworkHelper.isTrustedNetwork(any()) } returns true
