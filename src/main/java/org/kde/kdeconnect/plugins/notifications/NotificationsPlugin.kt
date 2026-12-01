@@ -165,13 +165,14 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
                 }
                 sendNotification(statusBarNotification, silent)
             })
-            delayedNotification.obj = key
+            delayedNotification.obj = key.intern()
             mainHandler.sendMessageDelayed(delayedNotification, NOTIFICATION_SYNC_DELAY_MS)
         }
     }
 
     private fun cancelDelayedNotification(key: String) {
-        mainHandler.removeCallbacksAndMessages(key)
+        // Handler matches tokens by identity and every StatusBarNotification brings a new key String, so intern it
+        mainHandler.removeCallbacksAndMessages(key.intern())
     }
 
     // silent is true for notifications that shouldn't alert the user on the other end, eg: preexisting notifications
