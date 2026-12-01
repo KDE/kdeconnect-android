@@ -28,3 +28,5 @@
 # R8 optimization breaks PduPersister, causing SMSPlugin.onCreate() to crash.
 -keep class com.google.android.mms.** {*;}
 
+# Don't let R8 merge exception classes, or crash reports show the wrong type
+-keep,allowshrinking class * extends java.lang.Throwable
