@@ -14,6 +14,8 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
+import android.text.format.DateUtils
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import android.view.KeyEvent
@@ -34,6 +36,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -42,8 +46,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,6 +58,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInteropFilter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -58,6 +66,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
 import androidx.media.VolumeProviderCompat
+import kotlinx.coroutines.delay
 import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.KdeConnect
 import org.kde.kdeconnect.ui.compose.KdeButton
@@ -83,6 +92,7 @@ class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPref
     private lateinit var prefs: SharedPreferences
     private var sensitivity = 0.03f
     private var zoomControlsVisible by mutableStateOf(false)
+    private var timerVisible by mutableStateOf(false)
 
     override fun onSensorChanged(event: SensorEvent?) {
         if (event?.sensor?.type == Sensor.TYPE_GYROSCOPE) {
@@ -209,6 +219,7 @@ class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPref
                             .padding(horizontal = 16.dp),
                         style = MaterialTheme.typography.bodyLarge,
                     )
+                    if (timerVisible) PresentationTimer(onClose = { timerVisible = false })
                     if (zoomControlsVisible) ZoomControls(onClose = { zoomControlsVisible = false })
                     Row(
                         modifier = Modifier
@@ -291,6 +302,10 @@ class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPref
                         dismiss()
                         plugin.sendEsc()
                     }
+                    KdeDropdownMenuItem(stringResource(R.string.presenter_show_timer)) {
+                        dismiss()
+                        timerVisible = true
+                    }
                     KdeDropdownMenuItem(stringResource(R.string.presenter_change_zoom)) {
                         dismiss()
                         zoomControlsVisible = true
@@ -298,6 +313,50 @@ class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPref
                 }
             }
         )
+    }
+
+    @Composable
+    private fun PresentationTimer(onClose: () -> Unit) {
+        var elapsedMillis by rememberSaveable { mutableLongStateOf(0L) }
+        var running by rememberSaveable { mutableStateOf(false) }
+
+        LaunchedEffect(running) {
+            // Count from the clock instead of adding up delays, so the time doesn't drift
+            val startedAt = SystemClock.elapsedRealtime() - elapsedMillis
+            while (running) {
+                elapsedMillis = SystemClock.elapsedRealtime() - startedAt
+                delay(200)
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = DateUtils.formatElapsedTime(elapsedMillis / 1000),
+                modifier = Modifier.weight(1f),
+                style = MaterialTheme.typography.displaySmall,
+            )
+            IconButton(onClick = { running = !running }) {
+                if (running) {
+                    Icon(painterResource(R.drawable.ic_pause_black), stringResource(R.string.mpris_pause))
+                } else {
+                    Icon(Icons.Default.PlayArrow, stringResource(R.string.mpris_play))
+                }
+            }
+            IconButton(onClick = {
+                running = false
+                elapsedMillis = 0
+            }) {
+                Icon(Icons.Default.Refresh, stringResource(R.string.presenter_reset_timer))
+            }
+            IconButton(onClick = onClose) {
+                Icon(Icons.Default.Close, stringResource(R.string.close))
+            }
+        }
     }
 
     @Composable
