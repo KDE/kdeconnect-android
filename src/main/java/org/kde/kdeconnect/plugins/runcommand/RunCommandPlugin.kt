@@ -124,13 +124,12 @@ class RunCommandPlugin : Plugin() {
                         putString(KEY_COMMANDS_PREFERENCE + device.deviceId, commandsJson)
                     }
                 }
-
-                forceRefreshWidgets(context)
-
             } catch (e: SerializationException) {
                 Log.e("RunCommand", "Error parsing JSON", e)
                 commandList = emptyList()
             }
+
+            forceRefreshWidgets(context)
 
             for (aCallback in callbacks) {
                 aCallback.update()
