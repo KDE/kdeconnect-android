@@ -693,6 +693,12 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
         fun enableKeepAlive(socket: Socket) {
             try {
                 socket.keepAlive = true
+                // Before Android 10, fromSocket() wraps the socket's own FileDescriptor
+                // instead of dup'ing it: close() and the finalizer close the socket, and
+                // detachFd() sets the socket's fd to -1. There's no safe way to use it.
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                    return
+                }
                 ParcelFileDescriptor.fromSocket(socket).use { pfd ->
                     val fd = pfd.fileDescriptor
                     Os.setsockoptInt(fd, OsConstants.IPPROTO_TCP, TCP_KEEPIDLE, 30) // seconds before first keepalive probe
