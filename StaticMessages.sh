@@ -21,6 +21,20 @@ function import_po_files # First parameter will be a path that will contain seve
 	# https://github.com/python-babel/babel/issues/206
 	# https://github.com/python-babel/babel/issues/566
 	find "$podir" -name '*.po' -exec msgattrib --no-obsolete -o {} {} \;
-	ANSI_COLORS_DISABLED=1 a2po import --ignore-fuzzy --android src/main/res/ --gettext "$podir"
+
+	# Return early if we got no .po files at all
+	if ! ls "$podir"/*.po > /dev/null 2>&1; then
+		echo "No .po files in $podir, not importing translations"
+		return 1
+	fi
+	# Delete all translations before importing, so that a language whose .po file was removed doesn't stay forever
+	for xml in src/main/res/values-*/strings.xml; do
+		[[ $xml =~ /values-[a-z]{2,3}(-r[A-Z]{2})?/strings\.xml$ ]] && rm "$xml"
+	done
+	if ! ANSI_COLORS_DISABLED=1 a2po import --ignore-fuzzy --android src/main/res/ --gettext "$podir"; then
+		# Restore previous translations if a2po import failed, to not commit only the deletion
+		git checkout -- src/main/res
+		return 1
+	fi
 }
 
