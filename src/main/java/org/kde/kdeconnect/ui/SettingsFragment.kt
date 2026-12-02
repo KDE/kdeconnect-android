@@ -6,6 +6,7 @@
 package org.kde.kdeconnect.ui
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -21,6 +22,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -245,7 +247,11 @@ class SettingsFragment : PreferenceFragmentCompat() {
         setTitle(R.string.settings_export_logs)
         setSummary(R.string.settings_export_logs_text)
         onPreferenceClickListener = Preference.OnPreferenceClickListener {
-            exportLogs.launch(CreateFileParams("text/plain", "kdeconnect-log.txt"))
+            try {
+                exportLogs.launch(CreateFileParams("text/plain", "kdeconnect-log.txt"))
+            } catch (_: ActivityNotFoundException) {
+                Toast.makeText(context, R.string.no_file_browser, Toast.LENGTH_SHORT).show()
+            }
             true
         }
     }
