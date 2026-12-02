@@ -38,7 +38,7 @@ class RunCommandActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        Log.d("RunCommandActivity", "Launched")
+        Log.d(TAG, "Launched")
         plugin = KdeConnect.getInstance().getDevicePlugin<RunCommandPlugin>(intent.getStringExtra(EXTRA_DEVICE_ID))
             ?: return finish()
 
@@ -107,6 +107,7 @@ class RunCommandActivity : AppCompatActivity() {
     }
 
     companion object {
+        private const val TAG = "RunCommandActivity"
         const val EXTRA_DEVICE_ID = "deviceId"
     }
 }

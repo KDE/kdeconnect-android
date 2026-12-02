@@ -75,7 +75,7 @@ class FindMyPhonePlugin : Plugin() {
 
         mediaPlayer = ringtoneCandidates.firstNotNullOfOrNull { createMediaPlayer(it) }
         if (mediaPlayer == null) {
-            Log.e(LOG_TAG, "No playable ringtone found, FindMyPhone will not play a sound")
+            Log.e(TAG, "No playable ringtone found, FindMyPhone will not play a sound")
         }
     }
 
@@ -95,7 +95,7 @@ class FindMyPhonePlugin : Plugin() {
                 prepare()
             }
         } catch (e: Exception) {
-            Log.w(LOG_TAG, "Could not use ringtone $ringtone", e)
+            Log.w(TAG, "Could not use ringtone $ringtone", e)
             player.release()
             null
         }
@@ -236,6 +236,6 @@ class FindMyPhonePlugin : Plugin() {
 
     companion object {
         const val PACKET_TYPE_FINDMYPHONE_REQUEST: String = "kdeconnect.findmyphone.request"
-        private const val LOG_TAG = "FindMyPhonePlugin"
+        private const val TAG = "FindMyPhonePlugin"
     }
 }

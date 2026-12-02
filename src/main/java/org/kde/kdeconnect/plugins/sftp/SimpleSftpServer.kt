@@ -213,11 +213,11 @@ internal class SimpleSftpServer {
 
                 return true
             } catch (e: IOException) {
-                Log.w("SftpServer", "Failed to start server on port $port, trying next port", e)
+                Log.w(TAG, "Failed to start server on port $port, trying next port", e)
             }
         }
 
-        Log.e("SftpServer", "No more ports available")
+        Log.e(TAG, "No more ports available")
         return false
     }
 
@@ -227,7 +227,7 @@ internal class SimpleSftpServer {
         try {
             sshd.stop(true)
         } catch (e: Exception) {
-            Log.e("SFTP", "Exception while stopping the server", e)
+            Log.e(TAG, "Exception while stopping the server", e)
         }
     }
 

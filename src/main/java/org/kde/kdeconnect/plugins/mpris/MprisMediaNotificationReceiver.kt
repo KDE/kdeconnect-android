@@ -43,7 +43,7 @@ class MprisMediaNotificationReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val TAG: String = "M.M.N.Receiver"
+        private const val TAG: String = "M.M.N.Receiver"
 
         const val ACTION_PLAY: String = "ACTION_PLAY"
         const val ACTION_PAUSE: String = "ACTION_PAUSE"
