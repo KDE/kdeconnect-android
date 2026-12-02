@@ -411,7 +411,11 @@ class MprisPlugin : Plugin() {
                             .setTimeoutAfter(3000)
                             .setContentIntent(pendingIntent)
                             .setContentText(context.resources.getString(R.string.mpris_keepwatching) + " " + playerStatus.title)
-                        notificationManager.notify(CONTINUE_WATCHING_NOTIFICATION_ID, builder.build())
+                        try {
+                            notificationManager.notify(CONTINUE_WATCHING_NOTIFICATION_ID, builder.build())
+                        } catch (e: IllegalStateException) {
+                            Log.e("MprisControl", "Failed to post continue watching notification", e)
+                        }
                     }
                 } catch (e: MalformedURLException) {
                     e.printStackTrace()
