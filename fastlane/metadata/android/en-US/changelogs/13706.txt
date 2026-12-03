@@ -1,0 +1,12 @@
+1.37.6:
+Fix connection issue in Android < 10
+Run Command: Add commands as shortcuts to the home screen
+
+1.37.5:
+- Find My Phone: Stop ringing when the notification is dismissed
+- Notifications: Do not send actions that launch apps
+- Connectivity Report: Don't report SIMs that are turned off
+- Remote Mouse Input: Improve latency
+- Presentation Remote: Add a timer
+- Fix incorrect "You're not connected to a Wi-Fi network" message
+- Other bug fixes
