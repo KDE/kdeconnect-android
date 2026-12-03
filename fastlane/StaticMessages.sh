@@ -31,10 +31,13 @@ function import_po_dirs # First parameter will be a path that will be a director
     done
     for lang in $(ls $podir); do
         if [ -f $podir/$lang/kdeconnect-android-store-short._static_.po ] && [ -f $podir/$lang/kdeconnect-android-store-full._static_.po ]; then
+            echo "Importing store descriptions for $lang"
             mkdir -p ./metadata/android/$lang/
             cp ./metadata/android/en-US/title.txt ./metadata/android/$lang/title.txt # we do not translate the app name
-            po2txt --fuzzy --progress=names -i $podir/$lang/kdeconnect-android-store-short._static_.po -o ./metadata/android/$lang/short_description.txt
-            po2txt --fuzzy --progress=names -i $podir/$lang/kdeconnect-android-store-full._static_.po -o ./metadata/android/$lang/full_description.txt
+            po2txt --fuzzy --progress=none -i $podir/$lang/kdeconnect-android-store-short._static_.po -o ./metadata/android/$lang/short_description.txt
+            po2txt --fuzzy --progress=none -i $podir/$lang/kdeconnect-android-store-full._static_.po -o ./metadata/android/$lang/full_description.txt
+        else
+            echo "Skipping store descriptions for $lang: it doesn't have both the short and the full .po files"
         fi
     done
 }
