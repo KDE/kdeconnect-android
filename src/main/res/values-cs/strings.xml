@@ -330,6 +330,8 @@
   <string name="presenter_fullscreen">Celá obrazovka</string>
   <string name="presenter_exit">Ukončit prezentaci</string>
   <string name="presenter_change_zoom">Změnit přiblížení</string>
+  <string name="presenter_show_timer">Zobrazit časovač</string>
+  <string name="presenter_reset_timer">Vynulovat časovač</string>
   <string name="presenter_zoom">Přiblížení</string>
   <string name="presenter_zoom_in">Přiblížit</string>
   <string name="presenter_zoom_out">Oddálit</string>
@@ -350,6 +352,7 @@
   <string name="notification_channel_high_priority">Vysoká priorita</string>
   <string name="mpris_stop">Zastavit současný přehrávač</string>
   <string name="copy_url_to_clipboard">Kopírovat URL do schránky</string>
+  <string name="add_to_home_screen">Přidat na domovskou obrazovku</string>
   <string name="clipboard_toast">Zkopírováno do schránky</string>
   <string name="runcommand_notreachable">Zařízení je nedostupné</string>
   <string name="runcommand_notpaired">Zařízení není spárováno</string>

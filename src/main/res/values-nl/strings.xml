@@ -314,6 +314,8 @@
   <string name="presenter_fullscreen">Volledig scherm</string>
   <string name="presenter_exit">Presentatie beëindigen</string>
   <string name="presenter_change_zoom">Zoom wijzigen</string>
+  <string name="presenter_show_timer">Timer tonen</string>
+  <string name="presenter_reset_timer">Timer resetten</string>
   <string name="presenter_zoom">Zoomen</string>
   <string name="presenter_zoom_in">Inzoomen</string>
   <string name="presenter_zoom_out">Uitzoomen</string>
@@ -334,6 +336,7 @@
   <string name="notification_channel_high_priority">Hoge prioriteit</string>
   <string name="mpris_stop">Stop de huidige speler</string>
   <string name="copy_url_to_clipboard">URL-adres kopiëren naar klembord</string>
+  <string name="add_to_home_screen">Aan hoofdscherm toevoegen</string>
   <string name="clipboard_toast">Gekopieerd naar klembord</string>
   <string name="runcommand_notreachable">Apparaat is niet bereikbaar</string>
   <string name="runcommand_notpaired">Apparaat is niet gepaard</string>

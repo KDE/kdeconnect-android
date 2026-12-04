@@ -64,6 +64,7 @@
   <string name="open_mousepad">遠端輸入</string>
   <string name="open_mousepad_tv">電視遙控器</string>
   <string name="mousepad_info">在手機螢幕上移動手指即可移動滑鼠游標。點擊一次，然後使用兩根/三根手指操作右側和中間按鈕。使用 2 根手指捲動頁面。長按進行拖放。可從右上角選單的外掛程式設定中啟用陀螺儀滑鼠功能以更靈活的操控滑鼠游標</string>
+  <string name="mousepad_info_double_tap">在手機螢幕上移動手指即可移動滑鼠游標。點擊一次，然後使用兩根/三根手指操作右側和中間按鈕。使用 2 根手指捲動頁面。點兩下以進行拖放。可從右上角選單的外掛程式設定中啟用陀螺儀滑鼠功能以更靈活的操控滑鼠游標</string>
   <string name="mousepad_info_no_gestures">在螢幕上移動手指就可以移動滑鼠游標，手指輕點就代表點擊一下。</string>
   <string name="mousepad_keyboard_input_not_supported">配對裝置不支援鍵盤輸入</string>
   <string name="mousepad_single_tap_settings_title">設定單指輕點的動作</string>
@@ -246,6 +247,7 @@
   <string name="sftp_saf_permission_explanation">要遠端存取檔案，您必須設定存放位置</string>
   <string name="sftp_manage_storage_permission_explanation">要允許遠端存取此裝置上的檔案，您需要允許 KDE Con​​nect 可以管理儲存空間。</string>
   <string name="sftp_missing_permission_error">缺乏權限：檔案系統存取權</string>
+  <string name="sftp_could_not_determine_ip">無法判斷本地 IP 位址</string>
   <string name="no_players_connected">沒有找到播放器</string>
   <string name="send_files">傳送檔案</string>
   <string name="use_digitizer">作為繪圖平板使用</string>
@@ -269,6 +271,7 @@
   <string name="device_rename_confirm">重新命名</string>
   <string name="refresh">重新整理</string>
   <string name="unreachable_description">無法與此配對裝置連結。請確保它連線至與您相同的網路。</string>
+  <string name="unreachable_unpaired_description">裝置無法存取且未配對</string>
   <string name="no_wifi">您尚未連線到 Wi-Fi 網路，因此您可能無法看到任何裝置。點擊這裡以啟用 Wi-Fi。</string>
   <string name="on_non_trusted_message">不在信任網路：自動探索已停用。</string>
   <string name="no_file_browser">沒有安裝檔案瀏覽器。</string>
@@ -297,10 +300,17 @@
   <string name="contacts_per_device_confirmation">您的電話通訊錄將會被複製到這個裝置，讓它們能夠被 KDE Connect 的簡訊應用程式和其他應用程式使用。</string>
   <string name="select_ringtone">選擇一個鈴聲</string>
   <string name="telephony_pref_blocked_title">封鎖的號碼</string>
+  <string name="telephony_pref_blocked_dialog_desc">不顯示這些號碼的來電。請每行指定一個電話號碼</string>
   <string name="mpris_coverart_description">目前媒體的專輯封面</string>
   <string name="settings_icon_description">設定圖示</string>
   <string name="presenter_fullscreen">全螢幕</string>
   <string name="presenter_exit">離開簡報模式</string>
+  <string name="presenter_change_zoom">變更縮放</string>
+  <string name="presenter_show_timer">顯示計時器</string>
+  <string name="presenter_reset_timer">重設計時器</string>
+  <string name="presenter_zoom">縮放</string>
+  <string name="presenter_zoom_in">放大</string>
+  <string name="presenter_zoom_out">縮小</string>
   <string name="presenter_lock_tip">您能鎖定裝置並使用音量鍵前往上 / 下一張投影片</string>
   <string name="add_command">增加一行命令</string>
   <string name="addcommand_explanation">沒有註冊的命令</string>
@@ -318,11 +328,13 @@
   <string name="notification_channel_high_priority">高優先度</string>
   <string name="mpris_stop">停止目前播放器</string>
   <string name="copy_url_to_clipboard">將 URL 複製到剪貼簿</string>
+  <string name="add_to_home_screen">新增到主畫面</string>
   <string name="clipboard_toast">已複製到剪貼簿</string>
   <string name="runcommand_notreachable">裝置無法存取</string>
   <string name="runcommand_notpaired">裝置未配對</string>
   <string name="runcommand_nosuchdevice">沒有這樣的裝置</string>
   <string name="runcommand_noruncommandplugin">裝置未啟用「執行命令外掛程式」</string>
+  <string name="runcommand_widget_no_device">點擊標題以選取裝置。</string>
   <string name="runcommand_category_device_controls_title">裝置控制</string>
   <string name="runcommand_device_controls_summary">如果您的裝置支援「裝置控制」，您已設定的命令將會出現在那裡。</string>
   <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
@@ -343,7 +355,7 @@
   <string name="settings_more_settings_text">各裝置設定可在裝置內的「外掛程式設定」底下找到。</string>
   <string name="setting_persistent_notification">顯示一致設定</string>
   <string name="setting_persistent_notification_oreo">一致化通知</string>
-  <string name="setting_persistent_notification_description">點擊以在「通知設定」啟用或停用</string>
+  <string name="setting_persistent_notification_description">輕點來在「通知設定」啟用或停用</string>
   <string name="extra_options">延伸選項</string>
   <string name="privacy_options">隱私權選項</string>
   <string name="set_privacy_options">設定隱私權選項</string>
@@ -421,12 +433,12 @@
   <string name="konqi">Konqi</string>
   <string name="rise_up">往上</string>
   <string name="rise_down">往下</string>
-  <string name="click_here_to_type">點擊這裡以打字</string>
+  <string name="click_here_to_type">輕點這裡來打字</string>
   <string name="clear_compose">清除</string>
   <string name="send_compose">傳送</string>
   <string name="compose_send_title">撰寫傳送</string>
   <string name="open_compose_send">撰寫簡訊</string>
-  <string name="double_tap_to_drag">雙擊以拖曳</string>
+  <string name="double_tap_to_drag">點兩下來拖曳</string>
   <string name="hold_to_drag">按住以拖曳</string>
   <string name="about_kde_about">&lt;h1&gt;關於&lt;/h1&gt;&lt;p&gt;KDE 是一個由眾多軟體工程師、藝術作業者、文字作業者、翻譯人員和其他有志於&lt;a href=https://www.gnu.org/philosophy/free-sw.html&gt;自由軟體&lt;/a&gt;事業的人們組成的世界性社群。KDE 做出了 Plasma 桌面環境、數百個應用程式和支援它們的軟體函式庫。&lt;/p&gt;&lt;p&gt;KDE 團隊不受任何單獨的團體、公司或機構控制。我們的目標是一同為製作世界上最好的自由軟體而努力。我們歡迎任何人&lt;a href=https://community.kde.org/Get_Involved&gt;加入並作出貢獻&lt;/a&gt;——包含您。&lt;/p&gt;請造訪 &lt;a href=&amp;quot;https://www.kde.org/&amp;quot;&gt;https://www.kde.org/&lt;/a&gt; 來了解有關 KDE 社群與我們所做的軟體的更多資訊。</string>
   <string name="about_kde_report_bugs_or_wishes">&lt;h1&gt;回報問題或希望功能&lt;/h1&gt;&lt;p&gt;軟體總是可以改善，而 KDE 團隊準備好繼續此項工作。不過您 — 作為使用者 — 需要在有東西沒有正常運作或是可以更好的時候告訴我們。&lt;/p&gt;&lt;p&gt;KDE 有一個問題追蹤系統。請造訪 &lt;a href=https://bugs.kde.org/&gt;https://bugs.kde.org/&lt;/a&gt; 或是從關於頁面使用「回報問題」按鈕來回報問題。&lt;/p&gt;如果您有改善的建議，您也可以使用問題追蹤系統來寫下您的希望。此時請使用「Wishlist」（願望清單）作為問題的嚴重程度。</string>
@@ -445,7 +457,7 @@
   <string name="shellwen_chen_task">改善 SFTP 的安全性、改善此專案的可維護性，錯誤修正和一般改進</string>
   <string name="everyone_else">這些年來為 KDE Con​​nect 做出貢獻的所有其他人</string>
   <string name="send_clipboard">傳送剪貼簿</string>
-  <string name="tap_to_execute">點擊以執行</string>
+  <string name="tap_to_execute">輕點以執行</string>
   <string name="plugin_stats">外掛程式統計</string>
   <string name="enable_udp_broadcast">啟用 UDP 裝置探索</string>
   <string name="enable_bluetooth">啟用藍牙 (beta)</string>

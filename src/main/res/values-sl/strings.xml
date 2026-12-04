@@ -330,6 +330,8 @@
   <string name="presenter_fullscreen">Polni zaslon</string>
   <string name="presenter_exit">Izhod iz predstavitve</string>
   <string name="presenter_change_zoom">Spremeni povečavo</string>
+  <string name="presenter_show_timer">Pokaži časomer</string>
+  <string name="presenter_reset_timer">Ponastavi časomer</string>
   <string name="presenter_zoom">Povečava</string>
   <string name="presenter_zoom_in">Povečaj</string>
   <string name="presenter_zoom_out">Pomanjšaj</string>
@@ -350,6 +352,7 @@
   <string name="notification_channel_high_priority">Visoka prednost</string>
   <string name="mpris_stop">Ustavi trenutni predvajalnik</string>
   <string name="copy_url_to_clipboard">Kopiraj spletni naslov na odložišče</string>
+  <string name="add_to_home_screen">Dodaj na domači zaslon</string>
   <string name="clipboard_toast">Kopirano na odložišče</string>
   <string name="runcommand_notreachable">Naprava ni dosegljiva</string>
   <string name="runcommand_notpaired">Naprava ni uparjena</string>
