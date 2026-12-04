@@ -17,6 +17,13 @@ function import_po_files # First parameter will be a path that will contain seve
 	podir=$1
 	# Android doesn't support languages with an @
 	find "$podir" -type f -name "*@*.po" -delete
+	# Some teams don't merge their .po files with the template (no-auto-merge), so do it here.
+	# Fuzzy messages are dropped first, so that missing or fuzzy string-array items fall back to
+	# English instead of producing arrays with a different number of items than the original.
+	template=$(mktemp --suffix=.pot)
+	export_pot_file "$template"
+	find "$podir" -name '*.po' -exec sh -c 'msgattrib --no-obsolete --no-fuzzy -o "$1" "$1" && msgmerge --quiet --no-fuzzy-matching -o "$1" "$1" "$2"' sh {} "$template" \;
+	rm -f "$template"
 	# drop obsolete messages, as Babel cannot parse them -- see:
 	# https://github.com/python-babel/babel/issues/206
 	# https://github.com/python-babel/babel/issues/566
