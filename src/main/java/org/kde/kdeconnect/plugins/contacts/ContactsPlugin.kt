@@ -10,6 +10,7 @@ package org.kde.kdeconnect.plugins.contacts
 
 import android.Manifest
 import android.util.Log
+import androidx.annotation.WorkerThread
 import androidx.core.content.edit
 import androidx.fragment.app.DialogFragment
 import org.kde.kdeconnect.NetworkPacket
@@ -17,6 +18,7 @@ import org.kde.kdeconnect.helpers.ContactsHelper
 import org.kde.kdeconnect.helpers.ContactsHelper.ContactNotFoundException
 import org.kde.kdeconnect.helpers.ContactsHelper.VCardBuilder
 import org.kde.kdeconnect.helpers.ContactsHelper.uID
+import org.kde.kdeconnect.helpers.ThreadHelper
 import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect.ui.AlertDialogFragment
@@ -105,9 +107,9 @@ class ContactsPlugin : Plugin() {
      * The identifiers returned can be used in future requests to get more information about the contact
      *
      * @param np The packet containing the request
-     * @return true if successfully handled, false otherwise
      */
-    private fun handleRequestAllUIDsTimestamps(np: NetworkPacket): Boolean {
+    @WorkerThread
+    private fun handleRequestAllUIDsTimestamps(np: NetworkPacket) {
         val uIDsToTimestamps: Map<uID, Long> = ContactsHelper.getAllContactTimestamps(context)
         val reply = NetworkPacket(PACKET_TYPE_CONTACTS_RESPONSE_UIDS_TIMESTAMPS).apply {
             val uIDsAsString = mutableListOf<String>()
@@ -119,20 +121,19 @@ class ContactsPlugin : Plugin() {
         }
 
         device.sendPacket(reply)
-
-        return true
     }
 
-    private fun handleRequestVCardsByUIDs(np: NetworkPacket): Boolean {
+    @WorkerThread
+    private fun handleRequestVCardsByUIDs(np: NetworkPacket) {
         if (PACKET_UIDS_KEY !in np) {
             Log.e("ContactsPlugin", "handleRequestNamesByUIDs received a malformed packet with no uids key")
-            return false
+            return
         }
 
         val storedUIDs: List<uID>? = np.getStringList("uids")?.distinct()?.map { uID(it) }
         if (storedUIDs == null) {
             Log.e("ContactsPlugin", "handleRequestNamesByUIDs received a malformed packet with no uids")
-            return false
+            return
         }
 
         val uIDsToVCards: Map<uID, VCardBuilder> = ContactsHelper.getVCardsForContactIDs(context, storedUIDs)
@@ -155,13 +156,21 @@ class ContactsPlugin : Plugin() {
         }
 
         device.sendPacket(reply)
-
-        return true
     }
 
     override fun onPacketReceived(np: NetworkPacket): Boolean = when (np.type) {
-        PACKET_TYPE_CONTACTS_REQUEST_ALL_UIDS_TIMESTAMPS -> this.handleRequestAllUIDsTimestamps(np)
-        PACKET_TYPE_CONTACTS_REQUEST_VCARDS_BY_UIDS -> this.handleRequestVCardsByUIDs(np)
+        PACKET_TYPE_CONTACTS_REQUEST_ALL_UIDS_TIMESTAMPS -> {
+            ThreadHelper.runOnNewThread {
+                this.handleRequestAllUIDsTimestamps(np)
+            }
+            true
+        }
+        PACKET_TYPE_CONTACTS_REQUEST_VCARDS_BY_UIDS -> {
+            ThreadHelper.runOnNewThread {
+                this.handleRequestVCardsByUIDs(np)
+            }
+            true
+        }
         else -> {
             Log.e("ContactsPlugin", "Contacts plugin received an unexpected packet!")
             false

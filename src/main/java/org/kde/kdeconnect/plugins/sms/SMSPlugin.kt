@@ -212,7 +212,7 @@ class SMSPlugin : Plugin() {
      * @param packet One packet of type [PACKET_TYPE_SMS_REQUEST_CONVERSATIONS] with the first message in all conversations that will be send
      */
     @WorkerThread
-    private fun handleRequestAllConversations(packet: NetworkPacket): Boolean {
+    private fun handleRequestAllConversations(packet: NetworkPacket) {
         haveMessagesBeenRequested = true
         val conversations: Iterator<SMSHelper.Message> = getConversations(this.context).iterator()
 
@@ -221,12 +221,10 @@ class SMSPlugin : Plugin() {
             val partialReply: NetworkPacket = constructBulkMessagePacket(setOf(message))
             device.sendPacket(partialReply)
         }
-
-        return true
     }
 
     @WorkerThread
-    private fun handleRequestSingleConversation(packet: NetworkPacket): Boolean {
+    private fun handleRequestSingleConversation(packet: NetworkPacket) {
         haveMessagesBeenRequested = true
         val threadID = ThreadID(packet.getLong("threadID"))
 
@@ -242,8 +240,6 @@ class SMSPlugin : Plugin() {
         val reply: NetworkPacket = constructBulkMessagePacket(conversation)
 
         device.sendPacket(reply)
-
-        return true
     }
 
     override val hasSettings: Boolean = true
