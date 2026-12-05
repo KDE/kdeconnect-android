@@ -17,8 +17,8 @@ class DeviceStatsTest {
         val eventsAfter = eventsByType[key]!!
         Assert.assertNotNull(eventsAfter)
         Assert.assertEquals(2, eventsAfter.size.toLong())
-        Assert.assertEquals(eventsAfter[0], 20L)
-        Assert.assertEquals(eventsAfter[1], 30L)
+        Assert.assertEquals(20L, eventsAfter[0])
+        Assert.assertEquals(30L, eventsAfter[1])
     }
 
     @Test
@@ -33,7 +33,7 @@ class DeviceStatsTest {
         val eventsAfter = eventsByType[key]!!
         Assert.assertNotNull(eventsAfter)
         Assert.assertEquals(1, eventsAfter.size.toLong())
-        Assert.assertEquals(eventsAfter[0], 30L)
+        Assert.assertEquals(30L, eventsAfter[0])
     }
 
     @Test
@@ -61,6 +61,6 @@ class DeviceStatsTest {
         val eventsAfter = eventsByType[key]!!
         Assert.assertNotNull(eventsAfter)
         Assert.assertEquals(1, eventsAfter.size.toLong())
-        Assert.assertEquals(eventsAfter[0], 10L)
+        Assert.assertEquals(10L, eventsAfter[0])
     }
 }

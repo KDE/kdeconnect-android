@@ -237,9 +237,9 @@ class DeviceTest {
         val device = Device(context, link)
 
         Assert.assertNotNull(device)
-        Assert.assertEquals(device.deviceId, deviceId)
-        Assert.assertEquals(device.name, "Unpaired Test Device")
-        Assert.assertEquals(device.deviceType, DeviceType.PHONE)
+        Assert.assertEquals(deviceId, device.deviceId)
+        Assert.assertEquals("Unpaired Test Device", device.name)
+        Assert.assertEquals(DeviceType.PHONE, device.deviceType)
         Assert.assertNotNull(device.deviceInfo.certificate)
 
         device.pairingHandler.pairingDone()
@@ -250,10 +250,10 @@ class DeviceTest {
 
         val settings = TrustedDevices.getDeviceSettings(context, device.deviceId)
         Assert.assertEquals(
-            settings.getString("deviceName", "Unknown device"),
-            "Unpaired Test Device"
+            "Unpaired Test Device",
+            settings.getString("deviceName", "Unknown device")
         )
-        Assert.assertEquals(settings.getString("deviceType", "tablet"), "phone")
+        Assert.assertEquals("phone", settings.getString("deviceType", "tablet"))
 
         TrustedDevices.removeTrustedDevice(context, device.deviceId)
     }

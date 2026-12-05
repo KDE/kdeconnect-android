@@ -21,12 +21,12 @@ class NetworkPacketTest {
         val np = NetworkPacket("com.test")
 
         np["hello"] = "hola"
-        Assert.assertEquals(np.getString("hello", "bye"), "hola")
+        Assert.assertEquals("hola", np.getString("hello", "bye"))
 
         np["hello"] = ""
-        Assert.assertEquals(np.getString("hello", "bye"), "")
+        Assert.assertEquals("", np.getString("hello", "bye"))
 
-        Assert.assertEquals(np.getString("hi", "bye"), "bye")
+        Assert.assertEquals("bye", np.getString("hi", "bye"))
 
         np["foo"] = "bar"
         val serialized = np.serialize()
@@ -95,7 +95,7 @@ class NetworkPacketTest {
 
         val np = deviceInfo.toIdentityPacket()
 
-        Assert.assertEquals(np.getInt("protocolVersion").toLong(), 12)
+        Assert.assertEquals(12, np.getInt("protocolVersion").toLong())
 
         val parsed = DeviceInfo.fromIdentityPacketAndCert(np, cert)
 
