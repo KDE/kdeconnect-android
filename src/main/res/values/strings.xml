@@ -383,7 +383,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="pref_plugin_telepathy">Send SMS</string>
     <string name="pref_plugin_telepathy_desc">Send text messages from your desktop</string>
     <string name="pref_plugin_telepathy_mms">Send MMS</string>
-    <string name="pref_plugin_telepathy_mms_desc">To be able to send MMS from KDE Connect you need to set it as the default SMS app.</string>
     <string name="findmyphone_title">Find my phone</string>
     <string name="findmyphone_title_tablet">Find my tablet</string>
     <string name="findmyphone_title_tv">Find my TV</string>
@@ -410,7 +409,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="telephony_pref_blocked_title">Blocked numbers</string>
     <string name="telephony_pref_blocked_dialog_desc">Don\'t show calls from these numbers. Please specify one number per line</string>
     <string name="mpris_coverart_description">Cover art of current media</string>
-    <string name="settings_icon_description">Settings icon</string>
 
     <string name="presenter_fullscreen">Fullscreen</string>
     <string name="presenter_exit">Exit presentation</string>
@@ -500,7 +498,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="location_permission_needed_title">Permission required</string>
     <string name="bluetooth_permission_needed_desc">KDE Connect needs permission to connect to nearby devices to make devices paired using Bluetooth available in KDE Connect.</string>
     <string name="location_permission_needed_desc">KDE Connect needs the background location permission to know the WiFi network you are connected to even when the app is in the background. This is because the name of the WiFi networks around you could be used to find your location, even when this is not what KDE Connect does.</string>
-    <string name="clipboard_android_x_incompat">Android 10 has removed clipboard access to all apps. This plugin will be disabled.</string>
     <string name="mpris_open_url">Continue playing here</string>
     <string name="cant_open_url">Can\'t open URL to continue playing</string>
 
@@ -521,7 +518,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="message_reply_label">REPLY</string>
     <string name="mark_as_read_label">MARK AS READ</string>
     <string name="user_display_name">You</string>
-    <string name="set_default_sms_app_title">Send MMS</string>
     <string name="set_group_message_as_mms_title">Send group MMS</string>
     <string name="set_group_message_as_mms" translatable="false">set_group_message_as_mms</string>
     <string name="set_long_text_as_mms_title">Send long text as MMS</string>
@@ -571,15 +567,11 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <string name="authors">Authors</string>
     <string name="thanks_to">Thanks To</string>
     <string name="easter_egg">Easter Egg</string>
-    <string name="email_contributor">Email contributor\n%s</string>
-    <string name="visit_contributors_homepage">Visit contributor\'s homepage\n%s</string>
     <string name="version">Version %s</string>
     <string name="about_kde">About KDE</string>
     <string name="kde_be_free">KDE - Be Free!</string>
     <string name="kde">KDE</string>
     <string name="konqi">Konqi</string>
-    <string name="rise_up">Rise Up</string>
-    <string name="rise_down">Rise Down</string>
 
   <string name="click_here_to_type">Tap here to type</string>
   <string name="clear_compose">Clear</string>
@@ -638,7 +630,6 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
 
     <string name="plugin_stats">Plugin stats</string>
 
-    <string name="enable_udp_broadcast">Enable UDP device discovery</string>
     <string name="enable_bluetooth">Enable bluetooth (beta)</string>
 
     <string name="receive_notifications_permission_explanation">Notifications need to be allowed to receive them from other devices</string>
