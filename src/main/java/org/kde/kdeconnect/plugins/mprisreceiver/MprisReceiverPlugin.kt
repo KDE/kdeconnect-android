@@ -76,7 +76,7 @@ class MprisReceiverPlugin : Plugin() {
             ?: return false
 
         val artUrl = np.getString("albumArtUrl", "")
-        if (!artUrl.isEmpty()) {
+        if (artUrl.isNotEmpty()) {
             // run it on a different thread to avoid blocking
             ThreadHelper.runOnNewThread { sendAlbumArt(player, artUrl) }
             return true

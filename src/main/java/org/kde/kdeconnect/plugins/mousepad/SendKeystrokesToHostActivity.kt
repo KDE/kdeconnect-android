@@ -26,10 +26,10 @@ class SendKeystrokesToHostActivity : BaseActivity<ActivitySendkeystrokesBinding>
 
     private var contentIsOkay: Boolean = false
 
-    private val lazyBinding = lazy { ActivitySendkeystrokesBinding.inflate(layoutInflater) }
+    private val lazyBinding by lazy { ActivitySendkeystrokesBinding.inflate(layoutInflater) }
 
     override val binding: ActivitySendkeystrokesBinding
-        get() = lazyBinding.value
+        get() = lazyBinding
 
     override val isScrollable: Boolean = true
 

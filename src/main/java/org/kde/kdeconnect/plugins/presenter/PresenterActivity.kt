@@ -76,6 +76,7 @@ import org.kde.kdeconnect.ui.compose.KdeTheme
 import org.kde.kdeconnect.ui.compose.KdeTopAppBar
 import org.kde.kdeconnect.ui.compose.components.DeviceDisconnectedOverlay
 import org.kde.kdeconnect_tp.R
+import kotlin.time.Duration.Companion.milliseconds
 
 private const val VOLUME_UP = 1
 private const val VOLUME_DOWN = -1
@@ -325,7 +326,7 @@ class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPref
             val startedAt = SystemClock.elapsedRealtime() - elapsedMillis
             while (running) {
                 elapsedMillis = SystemClock.elapsedRealtime() - startedAt
-                delay(200)
+                delay(200.milliseconds)
             }
         }
 

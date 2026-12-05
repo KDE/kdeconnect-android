@@ -16,9 +16,7 @@ class KdeConnectBroadcastReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         // Log.e("KdeConnect", "Broadcast event: "+intent.getAction());
 
-        val action = intent.action
-
-        when (action) {
+        when (intent.action) {
             Intent.ACTION_MY_PACKAGE_REPLACED -> {
                 Log.i("KdeConnect", "MyUpdateReceiver")
                 BackgroundService.Start(context)
