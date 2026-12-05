@@ -3,13 +3,10 @@
   <string name="pref_plugin_telephony">Обавештења телефона</string>
   <string name="pref_plugin_battery">Извештај о батерији</string>
   <string name="pref_plugin_battery_desc">Периодично извештава о стању батерије</string>
-  <string name="pref_plugin_sftp">Приступ фајл систему</string>
   <string name="pref_plugin_sftp_desc">Дозвољава даљински приступ фајл систему уређаја</string>
   <string name="pref_plugin_clipboard">Усклађени клипборд</string>
   <string name="pref_plugin_clipboard_desc">Дељење садржаја клипборда</string>
   <string name="pref_plugin_mousepad">Даљински унос</string>
-  <string name="pref_plugin_mousepad_desc">Користите телефон или таблет као додирник и тастатуру</string>
-  <string name="pref_plugin_remotekeyboard">Пријем даљинских тастера</string>
   <string name="pref_plugin_remotekeyboard_desc">Примање тастерских догађаја са удаљених уређаја</string>
   <string name="pref_plugin_mpris">Управљање мултимедијом</string>
   <string name="pref_plugin_mpris_desc">Омогућава даљинско управљање медија плејером</string>
@@ -40,9 +37,10 @@
   <string name="mousepad_sensitivity_settings_title">Постави осетљивост додирника</string>
   <string name="mousepad_scroll_direction_title">Обрни смер клизања</string>
   <string-array name="mousepad_tap_entries">
-    <item>десни клик</item>
-    <item>средњи клик</item>
-    <item>ништа</item>
+    <item>Left click</item>
+    <item>Right click</item>
+    <item>Middle click</item>
+    <item>Nothing</item>
   </string-array>
   <string-array name="mousepad_sensitivity_entries">
     <item>најспорије</item>
@@ -68,16 +66,11 @@
   <string name="unknown_device">Непознат уређај</string>
   <string name="error_not_reachable">Уређај није доступан</string>
   <string name="error_already_paired">Уређај је већ упарен</string>
-  <string name="error_could_not_send_package">Не могу да пошаљем пакет</string>
   <string name="error_timed_out">Истекло је време</string>
   <string name="error_canceled_by_user">Корисник отказао</string>
   <string name="error_canceled_by_other_peer">Отказала друга страна</string>
   <string name="encryption_info_title">Подаци о шифровању</string>
-  <string name="encryption_info_msg_no_ssl">Друга страна не користи најновију верзију, стога се користи старији метод шифровања.</string>
-  <string name="my_device_fingerprint">СХА‑1 отисак сертификата вашег уређаја је:</string>
-  <string name="remote_device_fingerprint">СХА‑1 отисак сертификата удаљеног уређаја је:</string>
   <string name="pair_requested">Упаривање је тражено</string>
-  <string name="pairing_request_from">Захтев за упаривање са %1s</string>
   <string name="received_file_text">Тапните да отворите „%1s“</string>
   <string name="tap_to_answer">Тапните да одговорите</string>
   <string name="right_click">Пошаљи десни клик</string>
@@ -113,14 +106,15 @@
   <string name="share_destination_customize_summary_disabled">Фајлови се смештају у Downloads</string>
   <string name="share_destination_customize_summary_enabled">Фајлови се смештају у фасциклу испод</string>
   <string name="share_destination_folder_preference">Одредишна фасцикла</string>
-  <string name="title_activity_notification_filter">Филтер обавештења</string>
   <string name="filter_apps_info">Обавештења ће се синхронизовати за изабране апликације.</string>
-  <string name="sftp_sdcard_num">СД картица %d</string>
-  <string name="sftp_sdcard">СД картица</string>
-  <string name="sftp_readonly">(само за читање)</string>
-  <string name="sftp_camera">Слике са камере</string>
   <string name="no_players_connected">Нисам нашао плејере</string>
   <string name="send_files">Пошаљи фајлове</string>
+  <string-array name="digitizer_preference_entries_draw_button_side">
+    <item>Top left</item>
+    <item>Top right</item>
+    <item>Bottom left</item>
+    <item>Bottom right</item>
+  </string-array>
   <string name="pairing_title">Уређаји КДЕ‑конекције</string>
   <string name="pairing_description">Други уређаји на вашој мрежи на којима ради КДЕ‑конекција, појавиће се овде.</string>
   <string name="device_rename_title">Преименовање уређаја</string>
@@ -139,11 +133,22 @@
   <string name="permission_explanation">Овај прикључак тражи дозволе да би радио.</string>
   <string name="optional_permission_explanation">Морате дати допунске дозволе за активирање свих функција.</string>
   <string name="plugins_need_optional_permission">Неки прикључци имају деактивиране могућности због недостатка дозвола (тапните за више информација):</string>
-  <string name="share_optional_permission_explanation">За дељење фајлова између телефона и рачунара морате дати приступ складишту телефона.</string>
   <string name="telepathy_permission_explanation">За читање и писање СМС‑ова на рачунару морате дати дозволу за СМС.</string>
   <string name="telephony_optional_permission_explanation">Да бисте видели име контакта уместо броја телефона морате дати приступ за контакте на телефону.</string>
+  <string-array name="convert_to_mms_after_entries">
+    <item>After one message</item>
+    <item>After two messages</item>
+    <item>After three messages</item>
+    <item>After four messages</item>
+    <item>After five messages</item>
+  </string-array>
   <string-array name="theme_list">
     <item>Set by Battery Saver</item>
+    <item>Light</item>
+    <item>Dark</item>
+  </string-array>
+  <string-array name="theme_list_v28">
+    <item>System Default</item>
     <item>Light</item>
     <item>Dark</item>
   </string-array>

@@ -36,6 +36,12 @@
   <string name="mousepad_triple_tap_settings_title">Angiv handling for tap med tre fingre</string>
   <string name="mousepad_sensitivity_settings_title">Angiv følsomhed for touchpad</string>
   <string name="mousepad_scroll_direction_title">Omvendt rulleretning</string>
+  <string-array name="mousepad_tap_entries">
+    <item>Left click</item>
+    <item>Right click</item>
+    <item>Middle click</item>
+    <item>Nothing</item>
+  </string-array>
   <string-array name="mousepad_sensitivity_entries">
     <item>Mest langsom</item>
     <item>Over mest langsom</item>
@@ -138,12 +144,12 @@
   </string-array>
   <string-array name="theme_list">
     <item>Set by Battery Saver</item>
-    <item/>
+    <item>Light</item>
     <item>Dark</item>
   </string-array>
   <string-array name="theme_list_v28">
-    <item/>
-    <item/>
+    <item>System Default</item>
+    <item>Light</item>
     <item>Dark</item>
   </string-array>
 </resources>
