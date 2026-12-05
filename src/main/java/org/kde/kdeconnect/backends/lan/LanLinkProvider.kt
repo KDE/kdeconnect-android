@@ -146,7 +146,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
     @WorkerThread
     @Throws(IOException::class, CertificateException::class)
     private fun tcpPacketReceived(socket: Socket) {
-        val address = socket.getInetAddress()
+        val address = socket.inetAddress
 
         if (rateLimitByIp(address)) {
             Log.i("LanLinkProvider", "Discarding second TCP packet from the same ip $address received too quickly" )
@@ -540,7 +540,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
         //       since it will be exchanged after the socket is encrypted.
         val myDeviceInfo = DeviceHelper.getDeviceInfo(context)
         val identity = myDeviceInfo.toIdentityPacket()
-        identity["tcpPort"] = tcpServer.getLocalPort()
+        identity["tcpPort"] = tcpServer.localPort
 
         val bytes: ByteArray
         try {
@@ -561,8 +561,8 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
                     e.printStackTrace()
                 }
             }
-            socket.setReuseAddress(true)
-            socket.setBroadcast(true)
+            socket.reuseAddress = true
+            socket.broadcast = true
         } catch (e: SocketException) {
             Log.e("KDE/LanLinkProvider", "Failed to create DatagramSocket", e)
             socket?.closeSafe()
@@ -657,7 +657,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
     override val priority: Int = 20
 
     val tcpPort: Int?
-        get() = tcpServer?.getLocalPort()
+        get() = tcpServer?.localPort
 
     private enum class ConnectionStarted {
         Locally, Remotely

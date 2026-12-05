@@ -32,8 +32,9 @@ class DigitizerPlugin : Plugin() {
             context.getString(R.string.use_digitizer),
             R.drawable.ic_draw_24dp
         ) { parentActivity ->
-            val intent = Intent(parentActivity, DigitizerActivity::class.java)
-            intent.putExtra(DigitizerActivity.EXTRA_DEVICE_ID, device.deviceId)
+            val intent = Intent(parentActivity, DigitizerActivity::class.java).apply {
+                putExtra(DigitizerActivity.EXTRA_DEVICE_ID, device.deviceId)
+            }
             parentActivity.startActivity(intent)
         })
 

@@ -54,8 +54,9 @@ class RunCommandWidgetConfigActivity : AppCompatActivity() {
         val appWidgetManager = AppWidgetManager.getInstance(this)
         updateAppWidget(this, appWidgetManager, appWidgetId)
 
-        val resultValue = Intent()
-        resultValue.putExtra(EXTRA_APPWIDGET_ID, appWidgetId)
+        val resultValue = Intent().apply {
+            putExtra(EXTRA_APPWIDGET_ID, appWidgetId)
+        }
         setResult(RESULT_OK, resultValue)
         finish()
     }

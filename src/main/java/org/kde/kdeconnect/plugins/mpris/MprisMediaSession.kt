@@ -272,7 +272,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
 
         // Create all actions (previous/play/pause/next)
         val iPlay = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
-            setAction(MprisMediaNotificationReceiver.ACTION_PLAY)
+            action = MprisMediaNotificationReceiver.ACTION_PLAY
             putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
             putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
         }
@@ -287,7 +287,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         )
 
         val iPause = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
-            setAction(MprisMediaNotificationReceiver.ACTION_PAUSE)
+            action = MprisMediaNotificationReceiver.ACTION_PAUSE
             putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
             putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
         }
@@ -302,7 +302,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         )
 
         val iPrevious = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
-            setAction(MprisMediaNotificationReceiver.ACTION_PREVIOUS)
+            action = MprisMediaNotificationReceiver.ACTION_PREVIOUS
             putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
             putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
         }
@@ -317,7 +317,7 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         )
 
         val iNext = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
-            setAction(MprisMediaNotificationReceiver.ACTION_NEXT)
+            action = MprisMediaNotificationReceiver.ACTION_NEXT
             putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
             putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
         }
@@ -368,10 +368,11 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         }
 
         if (!player.isPlaying) {
-            val iCloseNotification = Intent(context, MprisMediaNotificationReceiver::class.java)
-            iCloseNotification.setAction(MprisMediaNotificationReceiver.ACTION_CLOSE_NOTIFICATION)
-            iCloseNotification.putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
-            iCloseNotification.putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
+            val iCloseNotification = Intent(context, MprisMediaNotificationReceiver::class.java).apply {
+                action = MprisMediaNotificationReceiver.ACTION_CLOSE_NOTIFICATION
+                putExtra(MprisMediaNotificationReceiver.EXTRA_DEVICE_ID, deviceId)
+                putExtra(MprisMediaNotificationReceiver.EXTRA_MPRIS_PLAYER, player.playerName)
+            }
             val piCloseNotification = PendingIntent.getBroadcast(
                 context,
                 0,

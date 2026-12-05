@@ -12,7 +12,7 @@ import android.net.Uri
 object MediaStoreHelper {
     fun indexFile(context: Context, path: Uri?) {
         val mediaScanIntent = Intent(Intent.ACTION_MEDIA_SCANNER_SCAN_FILE)
-        mediaScanIntent.setData(path)
+        mediaScanIntent.data = path
         context.sendBroadcast(mediaScanIntent)
     }
 }

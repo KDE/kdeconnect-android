@@ -516,8 +516,9 @@ class MousePadActivity :
     }
 
     private fun showCompose() {
-        val intent = Intent(this, ComposeSendActivity::class.java)
-        intent.putExtra(ComposeSendActivity.EXTRA_DEVICE_ID, plugin.device.deviceId)
+        val intent = Intent(this, ComposeSendActivity::class.java).apply {
+            putExtra(ComposeSendActivity.EXTRA_DEVICE_ID, plugin.device.deviceId)
+        }
         startActivity(intent)
     }
 

@@ -44,8 +44,9 @@ class PresenterPlugin : Plugin() {
             context.getString(R.string.pref_plugin_presenter),
             R.drawable.ic_presenter_24dp
         ) { parentActivity ->
-            val intent = Intent(parentActivity, PresenterActivity::class.java)
-            intent.putExtra(PresenterActivity.EXTRA_DEVICE_ID, device.deviceId)
+            val intent = Intent(parentActivity, PresenterActivity::class.java).apply {
+                putExtra(PresenterActivity.EXTRA_DEVICE_ID, device.deviceId)
+            }
             parentActivity.startActivity(intent)
         })
 

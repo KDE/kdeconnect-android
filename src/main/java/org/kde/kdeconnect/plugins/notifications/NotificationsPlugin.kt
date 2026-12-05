@@ -417,7 +417,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
             createBitmap(drawable.intrinsicWidth, drawable.intrinsicHeight)
         }
         val canvas = Canvas(res)
-        drawable.setBounds(0, 0, res.getWidth(), res.getHeight())
+        drawable.setBounds(0, 0, res.width, res.height)
         drawable.draw(canvas)
         return res
     }
@@ -504,7 +504,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
             return
         }
         val notifications = try {
-            service.getActiveNotifications()
+            service.activeNotifications
         } catch (_: SecurityException) {
             return
         }

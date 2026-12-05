@@ -78,36 +78,36 @@ class KeyListenerView(
 
         var modifier = false
         if (event.isAltPressed) {
-            np.set("alt", true)
+            np["alt"] = true
             modifier = true
         }
 
         if (event.isCtrlPressed) {
-            np.set("ctrl", true)
+            np["ctrl"] = true
             modifier = true
         }
 
         if (event.isShiftPressed) {
-            np.set("shift", true)
+            np["shift"] = true
         }
 
         if (event.isMetaPressed) {
-            np.set("super", true)
+            np["super"] = true
             modifier = true
         }
 
         val specialKey = SpecialKeysMap.get(keyCode, -1)
 
         if (specialKey != -1) {
-            np.set("specialKey", specialKey)
+            np["specialKey"] = specialKey
         } else if (event.displayLabel.code != 0 && modifier) {
             // Alt will change the utf symbol to non-ascii characters, we want the plain original letter
             // Since getDisplayLabel will always have a value, we have to check for special keys before
             val keyCharacter = event.displayLabel
-            np.set("key", keyCharacter.toString().lowercase())
+            np["key"] = keyCharacter.toString().lowercase()
         } else {
             // A normal key, but still not handled by the KeyInputConnection (happens with numbers)
-            np.set("key", event.unicodeChar.toChar().toString())
+            np["key"] = event.unicodeChar.toChar().toString()
         }
 
         sendKeyPressPacket(np)

@@ -73,7 +73,7 @@ class SharePlugin : Plugin() {
         )
         val shortcutIntent: Intent = shortcutToUpdate?.intent
             ?: Intent(context, MainActivity::class.java).apply {
-                setAction(Intent.ACTION_VIEW)
+                action = Intent.ACTION_VIEW
                 putExtra(MainActivity.EXTRA_DEVICE_ID, device.deviceId)
             }
         val shortcut = ShortcutInfoCompat.Builder(context, device.deviceId)
@@ -141,8 +141,9 @@ class SharePlugin : Plugin() {
                 context.getString(R.string.send_files),
                 R.drawable.share_plugin_action_24dp
             ) { parentActivity: Activity ->
-                val intent = Intent(parentActivity, SendFileActivity::class.java)
-                intent.putExtra(SendFileActivity.EXTRA_DEVICE_ID, device.deviceId)
+                val intent = Intent(parentActivity, SendFileActivity::class.java).apply {
+                    putExtra(SendFileActivity.EXTRA_DEVICE_ID, device.deviceId)
+                }
                 parentActivity.startActivity(intent)
             })
     }

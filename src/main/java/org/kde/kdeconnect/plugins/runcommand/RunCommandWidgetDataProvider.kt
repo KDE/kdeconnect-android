@@ -65,11 +65,12 @@ internal class RunCommandWidgetDataProvider(private val context: Context, val in
         remoteView.setTextViewText(R.id.list_item_entry_summary, listItem.command)
         remoteView.setViewVisibility(R.id.list_item_entry_summary, View.VISIBLE)
 
-        val runCommandIntent = Intent(context, RunCommandWidgetProvider::class.java)
-        runCommandIntent.action = RUN_COMMAND_ACTION
-        runCommandIntent.putExtra(EXTRA_APPWIDGET_ID, widgetId)
-        runCommandIntent.putExtra(TARGET_COMMAND, listItem.key)
-        runCommandIntent.putExtra(TARGET_DEVICE, deviceId)
+        val runCommandIntent = Intent(context, RunCommandWidgetProvider::class.java).apply {
+            action = RUN_COMMAND_ACTION
+            putExtra(EXTRA_APPWIDGET_ID, widgetId)
+            putExtra(TARGET_COMMAND, listItem.key)
+            putExtra(TARGET_DEVICE, deviceId)
+        }
         remoteView.setOnClickFillInIntent(R.id.list_item_entry, runCommandIntent)
 
         return remoteView

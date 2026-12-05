@@ -244,9 +244,10 @@ object SmsMmsUtils {
 
         // The system reads the PDU file asynchronously, so it can only be deleted once it reports
         // that sending finished, in MmsSentReceiver
-        val sentIntent = Intent(context, MmsSentReceiver::class.java)
-            .setData(contentUri) // Makes each PendingIntent unique, so they don't replace each other
-            .putExtra(MmsSentReceiver.EXTRA_PDU_FILE_NAME, fileName)
+        val sentIntent = Intent(context, MmsSentReceiver::class.java).apply {
+            setData(contentUri) // Makes each PendingIntent unique, so they don't replace each other
+            putExtra(MmsSentReceiver.EXTRA_PDU_FILE_NAME, fileName)
+        }
         val sentPendingIntent = PendingIntent.getBroadcast(
             context, 0, sentIntent,
             PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE

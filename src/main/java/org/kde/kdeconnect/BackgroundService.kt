@@ -177,16 +177,16 @@ class BackgroundService : Service() {
             }
         }
 
-        val intent = Intent(this, MainActivity::class.java)
-        // PendingIntent matching ignores extras, so add an action to avoid other notifications that also
-        // open MainActivity replacing the device id extra below.
-        intent.action = "org.kde.kdeconnect.FOREGROUND_NOTIFICATION"
-        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
-        if (connectedDeviceIds.size == 1) {
-            // Force open screen of the only connected device
-            intent.putExtra(MainActivity.EXTRA_DEVICE_ID, connectedDeviceIds[0])
+        val intent = Intent(this, MainActivity::class.java).apply {
+            // PendingIntent matching ignores extras, so add an action to avoid other notifications that also
+            // open MainActivity replacing the device id extra below.
+            action = "org.kde.kdeconnect.FOREGROUND_NOTIFICATION"
+            flags = Intent.FLAG_ACTIVITY_CLEAR_TOP
+            if (connectedDeviceIds.size == 1) {
+                // Force open screen of the only connected device
+                putExtra(MainActivity.EXTRA_DEVICE_ID, connectedDeviceIds[0])
+            }
         }
-
         val pi = PendingIntent.getActivity(this, 0, intent, UPDATE_IMMUTABLE_FLAGS)
         val notification = NotificationCompat.Builder(this, NotificationHelper.Channels.PERSISTENT).apply {
             setSmallIcon(R.drawable.ic_notification)
@@ -224,19 +224,21 @@ class BackgroundService : Service() {
                 if (device != null) {
                     // Adding two action buttons only when there is a single device connected.
                     // Setting up Send File Intent.
-                    val sendFile = Intent(this, SendFileActivity::class.java)
-                    sendFile.action = "org.kde.kdeconnect.FOREGROUND_NOTIFICATION_SEND_FILE"
-                    sendFile.putExtra(SendFileActivity.EXTRA_DEVICE_ID, deviceId)
-                    val sendPendingFile = PendingIntent.getActivity(this, 0, sendFile, UPDATE_IMMUTABLE_FLAGS)
+                    val sendFileIntent = Intent(this, SendFileActivity::class.java).apply {
+                        action = "org.kde.kdeconnect.FOREGROUND_NOTIFICATION_SEND_FILE"
+                        putExtra(SendFileActivity.EXTRA_DEVICE_ID, deviceId)
+                    }
+                    val sendPendingFile = PendingIntent.getActivity(this, 0, sendFileIntent, UPDATE_IMMUTABLE_FLAGS)
                     notification.addAction(0, getString(R.string.send_files), sendPendingFile)
 
                     // Checking if there are registered commands and adding the button.
                     val plugin = device.getPlugin<RunCommandPlugin>()
                     if (plugin != null && plugin.commandList.isNotEmpty()) {
-                        val runCommand = Intent(this, RunCommandActivity::class.java)
-                        runCommand.action = "org.kde.kdeconnect.FOREGROUND_NOTIFICATION_RUN_COMMAND"
-                        runCommand.putExtra(RunCommandActivity.EXTRA_DEVICE_ID, connectedDeviceIds[0])
-                        val runPendingCommand = PendingIntent.getActivity(this, 0, runCommand, UPDATE_IMMUTABLE_FLAGS)
+                        val runCommandIntent = Intent(this, RunCommandActivity::class.java).apply {
+                            action = "org.kde.kdeconnect.FOREGROUND_NOTIFICATION_RUN_COMMAND"
+                            putExtra(RunCommandActivity.EXTRA_DEVICE_ID, connectedDeviceIds[0])
+                        }
+                        val runPendingCommand = PendingIntent.getActivity(this, 0, runCommandIntent, UPDATE_IMMUTABLE_FLAGS)
                         notification.addAction(0, getString(R.string.pref_plugin_runcommand), runPendingCommand)
                     }
                 }
@@ -336,8 +338,9 @@ class BackgroundService : Service() {
                 service.onNetworkChange(null)
                 return
             }
-            val intent = Intent(context, BackgroundService::class.java)
-            intent.putExtra("refresh", true)
+            val intent = Intent(context, BackgroundService::class.java).apply {
+                putExtra("refresh", true)
+            }
             startService(context, intent)
         }
     }

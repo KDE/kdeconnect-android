@@ -67,7 +67,7 @@ class PluginSettingsActivity : BaseActivity<ActivityPluginSettingsBinding>(), Pl
     }
 
     override fun onStartPluginSettingsFragment(plugin: Plugin) {
-        setTitle(getString(R.string.plugin_settings_with_name, plugin.displayName))
+        title = getString(R.string.plugin_settings_with_name, plugin.displayName)
 
         val fragment = plugin.getSettingsFragment(this)
 

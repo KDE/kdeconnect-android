@@ -207,7 +207,7 @@ object SslHelper {
     }
 
     private fun configureSslSocket(socket: SSLSocket, isDeviceTrusted: Boolean, isClient: Boolean) {
-        socket.setSoTimeout(10 * 1000)
+        socket.soTimeout = 10 * 1000
         if (isClient) {
             socket.useClientMode = true
         } else {
@@ -242,7 +242,7 @@ object SslHelper {
     }
 
     fun getCommonNameFromCertificate(cert: X509Certificate): String {
-        val principal = cert.getSubjectX500Principal()
+        val principal = cert.subjectX500Principal
         val x500name = X500Name(principal.name)
         val rdn = x500name.getRDNs(BCStyle.CN).first()
         return IETFUtils.valueToString(rdn.getFirst().value)

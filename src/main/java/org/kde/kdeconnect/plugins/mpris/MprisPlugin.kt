@@ -222,8 +222,9 @@ class MprisPlugin : Plugin() {
             context.getString(R.string.open_mpris_controls),
             R.drawable.mpris_plugin_action_24dp
         ) { parentActivity ->
-            val intent = Intent(parentActivity, MprisActivity::class.java)
-            intent.putExtra(MprisActivity.EXTRA_DEVICE_ID, device.deviceId)
+            val intent = Intent(parentActivity, MprisActivity::class.java).apply {
+                putExtra(MprisActivity.EXTRA_DEVICE_ID, device.deviceId)
+            }
             parentActivity.startActivity(intent)
         }
     )

@@ -448,7 +448,7 @@ class SafFileSystemProvider(
                 }
             } as V
         }
-        Log.w(TAG, "getFileAttributeView($path)[${type.getSimpleName()}] not implemented")
+        Log.w(TAG, "getFileAttributeView($path)[${type.simpleName}] not implemented")
         return null
     }
 
@@ -498,8 +498,8 @@ class SafFileSystemProvider(
             }
         }
 
-        Log.w(TAG, "readAttributes($path)[${type.getSimpleName()}] not implemented")
-        throw UnsupportedOperationException("readAttributes($path)[${type.getSimpleName()}] N/A")
+        Log.w(TAG, "readAttributes($path)[${type.simpleName}] not implemented")
+        throw UnsupportedOperationException("readAttributes($path)[${type.simpleName}] N/A")
     }
 
     override fun readAttributes(

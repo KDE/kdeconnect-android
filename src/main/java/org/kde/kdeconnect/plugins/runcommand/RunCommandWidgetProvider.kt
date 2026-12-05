@@ -82,9 +82,10 @@ fun getAllWidgetIds(context : Context) : IntArray {
 }
 
 fun forceRefreshWidgets(context : Context) {
-    val intent = Intent(context, RunCommandWidgetProvider::class.java)
-    intent.action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-    intent.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, getAllWidgetIds(context))
+    val intent = Intent(context, RunCommandWidgetProvider::class.java).apply {
+        action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+        putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, getAllWidgetIds(context))
+    }
     context.sendBroadcast(intent)
 }
 
@@ -155,8 +156,9 @@ internal fun updateAppWidget(
  * See [RunCommandWidgetConfigActivity].
  */
 private fun assignTitleIntent(context: Context, appWidgetId: Int, views: RemoteViews) {
-    val setDeviceIntent = Intent(context, RunCommandWidgetConfigActivity::class.java)
-    setDeviceIntent.putExtra(EXTRA_APPWIDGET_ID, appWidgetId)
+    val setDeviceIntent = Intent(context, RunCommandWidgetConfigActivity::class.java).apply {
+        putExtra(EXTRA_APPWIDGET_ID, appWidgetId)
+    }
     // We pass appWidgetId as requestCode even if it's not used to force the creation a new PendingIntent
     // instead of reusing an existing one, which is what happens if only the "extras" field differs.
     // Docs: https://developer.android.com/reference/android/app/PendingIntent.html
@@ -184,9 +186,10 @@ private fun assignListAdapter(context: Context, appWidgetId: Int, views: RemoteV
  * See [RemoteViews.setOnClickFillInIntent].
  */
 private fun assignListIntent(context: Context, appWidgetId: Int, views: RemoteViews) {
-    val runCommandTemplateIntent = Intent(context, RunCommandWidgetProvider::class.java)
-    runCommandTemplateIntent.action = RUN_COMMAND_ACTION
-    runCommandTemplateIntent.putExtra(EXTRA_APPWIDGET_ID, appWidgetId)
+    val runCommandTemplateIntent = Intent(context, RunCommandWidgetProvider::class.java).apply {
+        action = RUN_COMMAND_ACTION
+        putExtra(EXTRA_APPWIDGET_ID, appWidgetId)
+    }
     // Needs to be mutable because the launcher will modify it to indicate which command was selected
     val runCommandTemplatePendingIntent = PendingIntent.getBroadcast(context, appWidgetId, runCommandTemplateIntent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE)
     views.setPendingIntentTemplate(R.id.widget_command_list, runCommandTemplatePendingIntent)

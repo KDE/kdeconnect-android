@@ -147,9 +147,10 @@ class SettingsFragment : PreferenceFragmentCompat() {
             setTitle(R.string.setting_persistent_notification_oreo)
             setSummary(R.string.setting_persistent_notification_description)
             onPreferenceClickListener = Preference.OnPreferenceClickListener {
-                val intent = Intent()
-                intent.setAction("android.settings.APP_NOTIFICATION_SETTINGS")
-                intent.putExtra("android.provider.extra.APP_PACKAGE", context.packageName)
+                val intent = Intent().apply {
+                    action = "android.settings.APP_NOTIFICATION_SETTINGS"
+                    putExtra("android.provider.extra.APP_PACKAGE", context.packageName)
+                }
                 context.startActivity(intent)
                 true
             }
