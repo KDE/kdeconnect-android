@@ -477,7 +477,7 @@ class MprisNowPlayingFragment : BaseFragment<MprisNowPlayingBinding>(), VolumeKe
         private fun durationToProgress(duration: Duration): String = buildString {
             val length = duration.inWholeSeconds
             var minutes = length / 60
-            if (minutes > 60) {
+            if (minutes >= 60) {
                 val hours = minutes / 60
                 minutes %= 60
                 append(hours)
