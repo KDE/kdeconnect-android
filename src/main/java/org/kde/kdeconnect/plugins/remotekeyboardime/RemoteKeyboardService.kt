@@ -34,7 +34,6 @@ open class RemoteKeyboardService :
     /**
      * Whether this InputMethod is currently visible.
      */
-    @VisibleForTesting
     var visible: Boolean = false
 
     private var inputView: KeyboardView? = null
