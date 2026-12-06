@@ -252,7 +252,6 @@
   <string name="pref_plugin_telepathy">SMS を送信</string>
   <string name="pref_plugin_telepathy_desc">デスクトップからテキストメッセージを送信</string>
   <string name="pref_plugin_telepathy_mms">SMS を送信</string>
-  <string name="pref_plugin_telepathy_mms_desc">KDE Connect から MMS を送信するには MMS をデフォルトの SMS アプリとして設定する必要があります。</string>
   <string name="findmyphone_title">スマートフォンを見つける</string>
   <string name="findmyphone_title_tablet">タブレットを見つける</string>
   <string name="findmyphone_title_tv">TV を探す</string>
@@ -275,7 +274,6 @@
   <string name="select_ringtone">着信音を選択</string>
   <string name="telephony_pref_blocked_title">ブロックされた番号</string>
   <string name="mpris_coverart_description">現在のメディアのカバーアート</string>
-  <string name="settings_icon_description">設定アイコン</string>
   <string name="presenter_fullscreen">フルスクリーン</string>
   <string name="presenter_exit">プレゼンテーションを終了</string>
   <string name="presenter_lock_tip">デバイスをロックして、音量キーでスライドを前/次に移動できます</string>
@@ -338,7 +336,6 @@
   <string name="location_permission_needed_title">許可が必要です</string>
   <string name="bluetooth_permission_needed_desc">Bluetooth でデバイスをペアリングするには、付近のデバイスの接続の権限が必要です。</string>
   <string name="location_permission_needed_desc">KDE Connect がバックグラウンドの間でも接続している WiFi ネットワークを識別できるよう、バックグラウンドでの位置情報へのアクセスの許可が必要です。WiFi ネットワーク名は位置情報としても使われることがあるため、この権限が必要です。(KDE Connect が位置情報を収集することはありません)</string>
-  <string name="clipboard_android_x_incompat">Android 10 はすべてのアプリからクリップボードへのアクセスを削除しました。このプラグインは無効化されます。</string>
   <string name="mpris_open_url">このデバイスで再生を続ける</string>
   <string name="cant_open_url">再生を続けるための URL を開けません</string>
   <string name="bigscreen_home">ホーム</string>
@@ -354,7 +351,6 @@
   <string name="message_reply_label">返信</string>
   <string name="mark_as_read_label">既読としてマーク</string>
   <string name="user_display_name">あなた</string>
-  <string name="set_default_sms_app_title">SMS を送信</string>
   <string name="set_group_message_as_mms_title">グループ MMS を送信</string>
   <string name="set_long_text_as_mms_title">長いテキストを MMS として送信する</string>
   <string name="convert_to_mms_after_title">MMS に変換</string>
@@ -385,15 +381,11 @@
   <string name="authors">作者</string>
   <string name="thanks_to">感謝</string>
   <string name="easter_egg">イースターエッグ</string>
-  <string name="email_contributor">貢献者にメールを送る\n%s</string>
-  <string name="visit_contributors_homepage">貢献者のホームページを訪れる\n%s</string>
   <string name="version">バージョン %s</string>
   <string name="about_kde">KDE について</string>
   <string name="kde_be_free">KDE - Be Free!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">上へ</string>
-  <string name="rise_down">下へ</string>
   <string name="click_here_to_type">タップしてタイプ</string>
   <string name="clear_compose">クリア</string>
   <string name="send_compose">送信</string>
@@ -420,7 +412,6 @@
   <string name="send_clipboard">クリップボードを送信</string>
   <string name="tap_to_execute">タップして実行</string>
   <string name="plugin_stats">プラグイン統計</string>
-  <string name="enable_udp_broadcast">UDP デバイス検知を有効化</string>
   <string name="enable_bluetooth">Bluetooth を有効化 (ベータ)</string>
   <string name="receive_notifications_permission_explanation">他のデバイスからの通知を受け取るためには、通知を許可する必要があります。</string>
   <string name="findmyphone_notifications_explanation">アプリがバックグラウンドで動作しているときに携帯電話を鳴動させるには、通知の許可が必要です。</string>

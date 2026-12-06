@@ -286,7 +286,6 @@
   <string name="pref_plugin_telepathy">Envia un SMS</string>
   <string name="pref_plugin_telepathy_desc">Envia missatges de text des de l\'escriptori</string>
   <string name="pref_plugin_telepathy_mms">Envia un MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Per a poder enviar MMS des del KDE Connect cal establir-la com a aplicació predeterminada d\'SMS.</string>
   <string name="findmyphone_title">Troba el meu telèfon</string>
   <string name="findmyphone_title_tablet">Troba la meva tauleta</string>
   <string name="findmyphone_title_tv">Troba el meu televisor</string>
@@ -310,7 +309,6 @@
   <string name="telephony_pref_blocked_title">Números blocats</string>
   <string name="telephony_pref_blocked_dialog_desc">No es mostren les trucades d\'aquests números. Especifiqueu un número per línia</string>
   <string name="mpris_coverart_description">Caràtula del fitxer multimèdia actual</string>
-  <string name="settings_icon_description">Icona d\'arranjament</string>
   <string name="presenter_fullscreen">Pantalla completa</string>
   <string name="presenter_exit">Surt de la presentació</string>
   <string name="presenter_change_zoom">Canvia el zoom</string>
@@ -382,7 +380,6 @@
   <string name="location_permission_needed_title">Es requereix permís</string>
   <string name="bluetooth_permission_needed_desc">El KDE Connect necessita permís per a connectar als dispositius propers per a fer que els dispositius aparellats per Bluetooth estiguin disponibles al KDE Connect.</string>
   <string name="location_permission_needed_desc">El KDE Connect necessita el permís d\'ubicació en segon pla per a conèixer la xarxa Wi-Fi a la qual esteu connectat fins i tot quan l\'aplicació està en segon pla. Això és perquè el nom de les xarxes Wi-Fi que hi ha al voltant es podria utilitzar per a trobar la vostra ubicació, fins i tot quan això no és el que fa el KDE Connect.</string>
-  <string name="clipboard_android_x_incompat">L\'Android 10 ha tret l\'accés al porta-retalls a totes les aplicacions. Aquest connector estarà inhabilitat.</string>
   <string name="mpris_open_url">Continua reproduint aquí</string>
   <string name="cant_open_url">No s\'ha pogut obrir l\'URL per a continuar reproduint</string>
   <string name="bigscreen_home">Inici</string>
@@ -401,7 +398,6 @@
   <string name="message_reply_label">RESPON</string>
   <string name="mark_as_read_label">MARCA COM A LLEGIT</string>
   <string name="user_display_name">Vós</string>
-  <string name="set_default_sms_app_title">Envia un MMS</string>
   <string name="set_group_message_as_mms_title">Envia un MMS de grup</string>
   <string name="set_long_text_as_mms_title">Envia un text llarg com a MMS</string>
   <string name="convert_to_mms_after_title">Converteix a MMS</string>
@@ -432,15 +428,11 @@
   <string name="authors">Autors</string>
   <string name="thanks_to">Gràcies a</string>
   <string name="easter_egg">Ou de Pasqua</string>
-  <string name="email_contributor">Correu electrònic del col·laborador\n%s</string>
-  <string name="visit_contributors_homepage">Visiteu la pàgina d\'inici del col·laborador\n%s</string>
   <string name="version">Versió %s</string>
   <string name="about_kde">Quant al KDE</string>
   <string name="kde_be_free">KDE - Sigues lliure!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Cap amunt</string>
-  <string name="rise_down">Cap avall</string>
   <string name="click_here_to_type">Toqueu aquí per a teclejar</string>
   <string name="clear_compose">Neteja</string>
   <string name="send_compose">Envia</string>
@@ -467,7 +459,6 @@
   <string name="send_clipboard">Envia el porta-retalls</string>
   <string name="tap_to_execute">Toqueu per a executar</string>
   <string name="plugin_stats">Estadístiques del connector</string>
-  <string name="enable_udp_broadcast">Activa el descobriment UDP de dispositius</string>
   <string name="enable_bluetooth">Activa el Bluetooth (beta)</string>
   <string name="receive_notifications_permission_explanation">Cal permetre que les notificacions es rebin des d\'altres dispositius</string>
   <string name="findmyphone_notifications_explanation">Cal el permís de notificacions perquè el telèfon pugui sonar quan l\'aplicació estigui en segon pla</string>

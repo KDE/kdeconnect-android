@@ -222,7 +222,6 @@
   <string name="pref_plugin_telepathy">Kirim SMS</string>
   <string name="pref_plugin_telepathy_desc">Kirim teks perpesanan dari desktop Anda</string>
   <string name="pref_plugin_telepathy_mms">Kirim MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Supaya dapat mengirim MMS dari KDE Connect, Anda perlu mengaturnya sebagai aplikasi SMS default.</string>
   <string name="findmyphone_title">Temukan ponsel saya</string>
   <string name="findmyphone_title_tablet">Temukan tablet saya</string>
   <string name="findmyphone_title_tv">Temukan TV saya</string>
@@ -241,7 +240,6 @@
   <string name="select_ringtone">Pilih sebuah ringtone</string>
   <string name="telephony_pref_blocked_title">Nomor yang diblokir</string>
   <string name="mpris_coverart_description">Seni sampul media saat ini</string>
-  <string name="settings_icon_description">Ikon pengaturan</string>
   <string name="presenter_fullscreen">Layar penuh</string>
   <string name="presenter_exit">Keluarkan presentasi</string>
   <string name="presenter_lock_tip">Anda dapat mengunci peranti Anda dan gunakanlah tombol volume untuk menuju ke salindia sebelumnya/selanjutnya</string>
@@ -291,7 +289,6 @@
   <string name="empty_trusted_networks_list_text">Anda belum memiliki jaringan terpercaya apa pun yang ditambahkan</string>
   <string name="allow_all_networks_text">Perbolehkan semua</string>
   <string name="location_permission_needed_title">Diperlukan perizinan</string>
-  <string name="clipboard_android_x_incompat">Android 10 telah menghapus akses papan klip ke semua aplikasi. Plugin ini akan dinonaktifkan.</string>
   <string name="mpris_open_url">Lanjut putar di sini</string>
   <string name="cant_open_url">Tidak bisa membuka URL untuk melanjutkan pemutaran</string>
   <string name="bigscreen_home">Rumah</string>
@@ -307,7 +304,6 @@
   <string name="message_reply_label">BALAS</string>
   <string name="mark_as_read_label">TANDAI SEBAGAI DIBACA</string>
   <string name="user_display_name">Anda</string>
-  <string name="set_default_sms_app_title">Kirim MMS</string>
   <string name="set_group_message_as_mms_title">Kirim MMS grup</string>
   <string name="set_long_text_as_mms_title">Kirim pesan teks panjang sebagai MMS</string>
   <string name="convert_to_mms_after_title">Konversikan ke MMS</string>
@@ -338,15 +334,11 @@
   <string name="authors">Penulis</string>
   <string name="thanks_to">Terima Kasih Kepada</string>
   <string name="easter_egg">Easter Egg</string>
-  <string name="email_contributor">Email kontributor\n%s</string>
-  <string name="visit_contributors_homepage">Kunjungi laman kontributor\n%s</string>
   <string name="version">Versi %s</string>
   <string name="about_kde">Tentang KDE</string>
   <string name="kde_be_free">KDE - Bebas!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Naik</string>
-  <string name="rise_down">Turun</string>
   <string name="click_here_to_type">Ketuk di sini untuk mengetik</string>
   <string name="clear_compose">Hapus</string>
   <string name="send_compose">Kirim</string>

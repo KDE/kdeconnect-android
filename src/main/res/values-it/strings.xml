@@ -286,7 +286,6 @@
   <string name="pref_plugin_telepathy">Invia SMS</string>
   <string name="pref_plugin_telepathy_desc">Invia messaggi di testo dal tuo desktop</string>
   <string name="pref_plugin_telepathy_mms">Invia MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Per poter inviare MMS da KDE Connect, devi impostarlo come applicazione di SMS predefinita.</string>
   <string name="findmyphone_title">Trova il mio telefono</string>
   <string name="findmyphone_title_tablet">Trova il mio tablet</string>
   <string name="findmyphone_title_tv">Trova il mio televisore</string>
@@ -310,7 +309,6 @@
   <string name="telephony_pref_blocked_title">Numeri bloccati</string>
   <string name="telephony_pref_blocked_dialog_desc">Non mostrare le chiamate provenienti da questi numeri. Indica un numero per riga</string>
   <string name="mpris_coverart_description">Copertina del media attuale</string>
-  <string name="settings_icon_description">Icona impostazioni</string>
   <string name="presenter_fullscreen">Schermo intero</string>
   <string name="presenter_exit">Esci dalla presentazione</string>
   <string name="presenter_change_zoom">Modifica l\'ingrandimento</string>
@@ -382,7 +380,6 @@
   <string name="location_permission_needed_title">Permesso richiesto</string>
   <string name="bluetooth_permission_needed_desc">KDE Connect necessita dell\'autorizzazione per connettersi ai dispositivi nelle vicinanze per rendere disponibili in KDE Connect i dispositivi associati tramite Bluetooth.</string>
   <string name="location_permission_needed_desc">KDE Connect necessita dell\'autorizzazione alla posizione in background per conoscere la rete Wi-Fi a cui sei connesso anche quando l\'applicazione è in esecuzione sullo sfondo. Questo perché il nome delle reti Wi-Fi nelle tue vicinanze potrebbe essere utilizzata per trovare la tua posizione, anche se questo non è un utilizzo previsto da KDE Connect.</string>
-  <string name="clipboard_android_x_incompat">Android 10 ha rimosso l\'accesso agli appunti a tutte le applicazioni. Questa estensione sarà disabilitata.</string>
   <string name="mpris_open_url">Continua qui la riproduzione</string>
   <string name="cant_open_url">Impossibile aprire l\'URL per continuare la riproduzione</string>
   <string name="bigscreen_home">Inizio</string>
@@ -401,7 +398,6 @@
   <string name="message_reply_label">RISPONDI</string>
   <string name="mark_as_read_label">MARCA COME LETTO</string>
   <string name="user_display_name">Tu</string>
-  <string name="set_default_sms_app_title">Invia MMS</string>
   <string name="set_group_message_as_mms_title">Invia MMS di gruppo</string>
   <string name="set_long_text_as_mms_title">Invia testo lungo come MMS</string>
   <string name="convert_to_mms_after_title">Converti in MMS</string>
@@ -432,15 +428,11 @@
   <string name="authors">Autori</string>
   <string name="thanks_to">Ringraziamenti</string>
   <string name="easter_egg">Uovo di Pasqua</string>
-  <string name="email_contributor">Indirizzo email del collaboratore\n%s</string>
-  <string name="visit_contributors_homepage">Visita la pagina web del collaboratore\n%s</string>
   <string name="version">Versione %s</string>
   <string name="about_kde">Informazioni su KDE</string>
   <string name="kde_be_free">KDE - Vivi libero!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Alza</string>
-  <string name="rise_down">Abbassa</string>
   <string name="click_here_to_type">Tocca qui per scrivere</string>
   <string name="clear_compose">Pulisci</string>
   <string name="send_compose">Invia</string>
@@ -467,7 +459,6 @@
   <string name="send_clipboard">Invia gli appunti</string>
   <string name="tap_to_execute">Tocca per eseguire</string>
   <string name="plugin_stats">Statistiche delle estensioni</string>
-  <string name="enable_udp_broadcast">Abilita rilevamento UDP dei dispositivi</string>
   <string name="enable_bluetooth">Abilita bluetooth (beta)</string>
   <string name="receive_notifications_permission_explanation">Le notifiche devono essere consentite per riceverle da altri dispositivi</string>
   <string name="findmyphone_notifications_explanation">L\'autorizzazione alle notifiche è necessaria affinché il telefono possa squillare quando l\'applicazione è sullo sfondo</string>

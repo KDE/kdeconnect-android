@@ -285,7 +285,6 @@
   <string name="pref_plugin_telepathy">Enviar SMS</string>
   <string name="pref_plugin_telepathy_desc">Enviar mensajes de texto desde su escritorio</string>
   <string name="pref_plugin_telepathy_mms">Enviar MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Para poder enviar MMS desde KDE Connect, necesita configurarlo como la aplicación por omisión de SMS.</string>
   <string name="findmyphone_title">Encontrar mi teléfono</string>
   <string name="findmyphone_title_tablet">Encontrar mi tableta</string>
   <string name="findmyphone_title_tv">Encontrar mi TV</string>
@@ -309,7 +308,6 @@
   <string name="telephony_pref_blocked_title">Números bloqueados</string>
   <string name="telephony_pref_blocked_dialog_desc">No mostrar llamadas de estos números. Por favor, especifique solo un número por línea</string>
   <string name="mpris_coverart_description">Carátula del medio actual</string>
-  <string name="settings_icon_description">Icono de preferencias</string>
   <string name="presenter_fullscreen">Pantalla completa</string>
   <string name="presenter_exit">Salir de la presentación</string>
   <string name="presenter_change_zoom">Cambiar zoom</string>
@@ -378,7 +376,6 @@
   <string name="location_permission_needed_title">Permisos requeridos</string>
   <string name="bluetooth_permission_needed_desc">KDE Connect necesita permiso para conectarse a dispositivos cercanos para mostrar dispositivos vinculados por Bluetooth como disponibles en KDE Connect.</string>
   <string name="location_permission_needed_desc">KDE Connect requiere permisos de ubicación para saber a que red está conectado incluso cuando la aplicación está en segundo plano. Esto es así porque el nombre de las redes WiFi a su alrededor se pueden usar para encontrar su ubicación, aunque KDE Connect no utiliza este permiso para eso.</string>
-  <string name="clipboard_android_x_incompat">Android 10 eliminó el acceso al portapapeles para todas las aplicaciones. Este complemento se desactivará.</string>
   <string name="mpris_open_url">Seguir reproduciendo aquí</string>
   <string name="cant_open_url">No se pudo abrir la URL para seguir reproduciendo</string>
   <string name="bigscreen_home">Inicio</string>
@@ -397,7 +394,6 @@
   <string name="message_reply_label">Responder</string>
   <string name="mark_as_read_label">Marcar como leído</string>
   <string name="user_display_name">Tú</string>
-  <string name="set_default_sms_app_title">Enviar MMS</string>
   <string name="set_group_message_as_mms_title">Enviar MMS a un grupo</string>
   <string name="set_long_text_as_mms_title">Enviar textos largos como MMS</string>
   <string name="convert_to_mms_after_title">Convertir a MMS</string>
@@ -428,15 +424,11 @@
   <string name="authors">Autores</string>
   <string name="thanks_to">Gracias a</string>
   <string name="easter_egg">Huevo de Pascua</string>
-  <string name="email_contributor">Correo del contribuidor\n%s</string>
-  <string name="visit_contributors_homepage">Visite la página web del contribuidor\n%s</string>
   <string name="version">Versión %s</string>
   <string name="about_kde">Acerca de KDE</string>
   <string name="kde_be_free">KDE - ¡Sea libre!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Levantar</string>
-  <string name="rise_down">Bajar</string>
   <string name="click_here_to_type">Pulse para escribir</string>
   <string name="clear_compose">Borrar</string>
   <string name="send_compose">Enviar</string>
@@ -463,7 +455,6 @@
   <string name="send_clipboard">Enviar al portapapeles</string>
   <string name="tap_to_execute">Pulse para ejecutar</string>
   <string name="plugin_stats">Estado del complemento</string>
-  <string name="enable_udp_broadcast">Buscar dispositivos por UDP</string>
   <string name="enable_bluetooth">Activar Bluetooth (beta)</string>
   <string name="receive_notifications_permission_explanation">Debe activar el permiso para leer las notificaciones para recibirlas desde otros dispositivos</string>
   <string name="findmyphone_notifications_explanation">Se necesita el permiso de notificaciones para que el teléfono pueda sonar cuando la aplicación está en segundo plano</string>

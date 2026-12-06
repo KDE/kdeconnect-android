@@ -245,7 +245,6 @@
   <string name="pref_plugin_telepathy">Sendi SMS</string>
   <string name="pref_plugin_telepathy_desc">Sendi tekstmesaĝojn de via labortablo</string>
   <string name="pref_plugin_telepathy_mms">Sendi MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Por povi sendi MMS de KDE Connect, vi devas agordi ĝin kiel la defaŭltan SMS-aplikaĵon.</string>
   <string name="findmyphone_title">Trovi mian telefonon</string>
   <string name="findmyphone_title_tablet">Trovi mian tableton</string>
   <string name="findmyphone_title_tv">Trovi mian televidilon</string>
@@ -268,7 +267,6 @@
   <string name="select_ringtone">Elekti sonoron</string>
   <string name="telephony_pref_blocked_title">Blokitaj nombroj</string>
   <string name="mpris_coverart_description">Kovrilo de aktuala aŭdvidaĵo</string>
-  <string name="settings_icon_description">Piktogramo de agordoj</string>
   <string name="presenter_fullscreen">Plenekrane</string>
   <string name="presenter_exit">Eliri prezenton</string>
   <string name="presenter_lock_tip">Vi povas ŝlosi vian aparaton kaj uzi la laŭtec-klavojn por iri al la antaŭa/sekva lumbildo</string>
@@ -328,7 +326,6 @@
   <string name="location_permission_needed_title">Permeso bezonata</string>
   <string name="bluetooth_permission_needed_desc">KDE Connect bezonas permeson por konekti al proksimaj aparatoj por fari aparatojn parigitaj per Bluetooth disponebla en KDE Connect.</string>
   <string name="location_permission_needed_desc">KDE Connect bezonas la fonlokan permeson por scii la WiFi-reton al kiu vi estas konektita eĉ kiam la programo estas en la fono. Ĉi tio estas ĉar la nomo de la WiFi-retoj ĉirkaŭ vi povus esti uzata por trovi vian lokon, eĉ kiam tion ne faras KDE Connect.</string>
-  <string name="clipboard_android_x_incompat">Android 10 forigis aliron al tondujo al ĉiuj aplikaĵoj. Ĉi tiu kromaĵo estos malŝaltita.</string>
   <string name="mpris_open_url">Daŭre ludi ĉi tie</string>
   <string name="cant_open_url">Ne povas malfermi URL por daŭrigi ludadon</string>
   <string name="bigscreen_home">Hejmo</string>
@@ -344,7 +341,6 @@
   <string name="message_reply_label">RESPONDO</string>
   <string name="mark_as_read_label">MARKI KIEL LEGITA</string>
   <string name="user_display_name">Vi</string>
-  <string name="set_default_sms_app_title">Sendi MMS</string>
   <string name="set_group_message_as_mms_title">Sendi grupajn MMS</string>
   <string name="set_long_text_as_mms_title">Sendi longan tekston kiel MMS</string>
   <string name="convert_to_mms_after_title">Konverti al MMS</string>
@@ -375,15 +371,11 @@
   <string name="authors">Aŭtoroj</string>
   <string name="thanks_to">Dankon al</string>
   <string name="easter_egg">Paska Ovo</string>
-  <string name="email_contributor">Retpoŝti kontribuanton\n%s</string>
-  <string name="visit_contributors_homepage">Viziti hejmpaĝon de kontribuanto\n%s</string>
   <string name="version">Versio %s</string>
   <string name="about_kde">Pri KDE</string>
   <string name="kde_be_free">KDE - Estu Libera!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konĉja</string>
-  <string name="rise_up">Leviĝi</string>
-  <string name="rise_down">Leviĝi Malsupren</string>
   <string name="click_here_to_type">Frapetu ĉi tie por tajpi</string>
   <string name="clear_compose">Viŝi</string>
   <string name="send_compose">Sendi</string>
@@ -410,7 +402,6 @@
   <string name="send_clipboard">Sendi tondujon</string>
   <string name="tap_to_execute">Frapi por plenumi</string>
   <string name="plugin_stats">Statistiko de kromprogramoj</string>
-  <string name="enable_udp_broadcast">Ebligi UDP-aparatan malkovron</string>
   <string name="enable_bluetooth">Ŝalti bluetooth (beta)</string>
   <string name="receive_notifications_permission_explanation">Sciigoj devas esti permesitaj ricevi ilin de aliaj aparatoj</string>
   <string name="findmyphone_notifications_explanation">La sciiga permeso estas necesa por ke la telefono povu sonori kiam la app estas en la fono</string>

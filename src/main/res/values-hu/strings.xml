@@ -224,7 +224,6 @@
   <string name="pref_plugin_telepathy">SMS küldése</string>
   <string name="pref_plugin_telepathy_desc">Szöveges üzenetek küldese a számítógépéről</string>
   <string name="pref_plugin_telepathy_mms">MMS küldése</string>
-  <string name="pref_plugin_telepathy_mms_desc">Ahhoz, hogy MMS-t tudjon küldeni a KDE Connectből, be kell állítania a KDE Connectet alapértelmezett SMS alkalmazásként.</string>
   <string name="findmyphone_title">Telefon keresése</string>
   <string name="findmyphone_title_tablet">Tablet keresése</string>
   <string name="findmyphone_title_tv">TV keresése</string>
@@ -243,7 +242,6 @@
   <string name="select_ringtone">Válasszon csengőhangot</string>
   <string name="telephony_pref_blocked_title">Blokkolt számok</string>
   <string name="mpris_coverart_description">A jelenlegi média borítója</string>
-  <string name="settings_icon_description">Beállítások ikon</string>
   <string name="presenter_fullscreen">Teljes képernyő</string>
   <string name="presenter_exit">Kilépés bemutató módból</string>
   <string name="presenter_lock_tip">Zárolhatja az eszközét, és használhatja a hangerő gombokat az előző/következő diára lépéshez</string>
@@ -293,7 +291,6 @@
   <string name="empty_trusted_networks_list_text">Még nem adott hozzá megbízható hálózatot</string>
   <string name="allow_all_networks_text">Összes engedélyezése</string>
   <string name="location_permission_needed_title">Engedély szükséges</string>
-  <string name="clipboard_android_x_incompat">Az Android 10 eltávolította a vágólaphoz való hozzáférést minden alkalmazásból. Ez a bővítmény le lesz tiltva.</string>
   <string name="mpris_open_url">Lejátszás folytatása itt</string>
   <string name="cant_open_url">Nem lehet megnyitni az URL-t a lejátszás folytatásához</string>
   <string name="bigscreen_home">Kezdőképernyő</string>
@@ -309,7 +306,6 @@
   <string name="message_reply_label">VÁLASZ</string>
   <string name="mark_as_read_label">MEGJELÖLÉS OLVASOTTKÉNT</string>
   <string name="user_display_name">Ön</string>
-  <string name="set_default_sms_app_title">MMS küldése</string>
   <string name="set_group_message_as_mms_title">Csoportos MMS küldése</string>
   <string name="set_long_text_as_mms_title">Hosszú szöveg küldése MMS-ként</string>
   <string name="convert_to_mms_after_title">Konvertálás MMS-sé</string>
@@ -340,15 +336,11 @@
   <string name="authors">Szerzők</string>
   <string name="thanks_to">Köszönet</string>
   <string name="easter_egg">Easter Egg</string>
-  <string name="email_contributor">E-mail a közreműködőnek\n%s</string>
-  <string name="visit_contributors_homepage">Ugrás a közreműködő honlapjára\n%s</string>
   <string name="version">Verzió: %s</string>
   <string name="about_kde">A KDE névjegye</string>
   <string name="kde_be_free">KDE - Légy szabad!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Felemelés</string>
-  <string name="rise_down">Leereszkedés</string>
   <string name="click_here_to_type">Koppintson a gépeléshez</string>
   <string name="clear_compose">Törlés</string>
   <string name="send_compose">Küldés</string>

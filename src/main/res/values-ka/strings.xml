@@ -208,7 +208,6 @@
   <string name="select_ringtone">"ზარის  არჩევა"</string>
   <string name="telephony_pref_blocked_title">დაბლოკილი ნომრები</string>
   <string name="mpris_coverart_description">მიმდინარე მედიის ყდა</string>
-  <string name="settings_icon_description">პარამეტრების ხატულა</string>
   <string name="presenter_fullscreen">მთელ ეკრანზე</string>
   <string name="presenter_exit">პრეზენტაციიდან გასვლა</string>
   <string name="presenter_change_zoom">მასშტაბის შეცვლა</string>
@@ -269,7 +268,6 @@
   <string name="message_reply_label">პასუხი</string>
   <string name="mark_as_read_label">წაკითხულად მონიშვნა</string>
   <string name="user_display_name">თქვენ</string>
-  <string name="set_default_sms_app_title">MMS-ის გაგზავნა</string>
   <string name="set_group_message_as_mms_title">ჯგუფური MMS-ის გაგზავნა</string>
   <string name="set_long_text_as_mms_title">გრძელი ტექსტის MMS-ის სახით გაგზავნა</string>
   <string name="convert_to_mms_after_title">MMS-ად გარდაქმნა</string>
@@ -300,14 +298,11 @@
   <string name="authors">ავტორები</string>
   <string name="thanks_to">&amp;მადლობა</string>
   <string name="easter_egg">სააღდგომო კვერცხი</string>
-  <string name="email_contributor">ელფოსტით შემომწირავი \n%s</string>
   <string name="version">ვერისა %s</string>
   <string name="about_kde">KDE-ს შესახებ</string>
   <string name="kde_be_free">KDE - იყავი თავისუფალი!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">აწევა</string>
-  <string name="rise_down">დაწევა</string>
   <string name="click_here_to_type">ასაკრეფად აქ დაატყაპუნეთ</string>
   <string name="clear_compose">გაწმენდა</string>
   <string name="send_compose">გაგზავნა</string>

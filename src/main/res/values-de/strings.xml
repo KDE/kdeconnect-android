@@ -270,7 +270,6 @@
   <string name="pref_plugin_telepathy">SMS senden</string>
   <string name="pref_plugin_telepathy_desc">SMS von Ihrem Rechner senden</string>
   <string name="pref_plugin_telepathy_mms">MMS senden</string>
-  <string name="pref_plugin_telepathy_mms_desc">Um MMS von KDE Connect aus versenden zu können, müssen Sie es als Standard-SMS-App festlegen.</string>
   <string name="findmyphone_title">Mein Telefon suchen</string>
   <string name="findmyphone_title_tablet">Mein Tablet suchen</string>
   <string name="findmyphone_title_tv">Meinen Fernseher suchen</string>
@@ -293,7 +292,6 @@
   <string name="select_ringtone">Einen Klingelton auswählen</string>
   <string name="telephony_pref_blocked_title">Blockierte Nummern</string>
   <string name="mpris_coverart_description">Coverbild des aktuellen Mediums</string>
-  <string name="settings_icon_description">Einstellungssymbol</string>
   <string name="presenter_fullscreen">Vollbild</string>
   <string name="presenter_exit">Präsentation beenden</string>
   <string name="presenter_lock_tip">Sie können Ihr Gerät sperren und mithilfe der Lauter-/Leiser-Taste zur vorherigen/nächsten Folie wechseln</string>
@@ -356,7 +354,6 @@
   <string name="location_permission_needed_title">Berechtigung erforderlich</string>
   <string name="bluetooth_permission_needed_desc">KDE Connect benötigt die Berechtigung, eine Verbindung zu Geräten in der Nähe aufzubauen, um per Bluetooth gekoppelte Geräte in KDE Connect verfügbar zu machen.</string>
   <string name="location_permission_needed_desc">KDE connect benötigt die Berechtigung für die Verwendung des Standorts im Hintergrund, um festzustellen, mit welchem WLAN-Netzwerk Sie verbunden sind, auch wenn die App im Hintergrund ist. Dies ist notwendig, da die Namen der WLAN-Netzwerke verwendet werden können, um Ihren Standort zu bestimmen, auch wenn KDE Connect dies nicht tut.</string>
-  <string name="clipboard_android_x_incompat">In Android 10 wurde der Zugriff auf die Zwischenablage für alle Apps entfernt. Diese Modul wird deaktiviert.</string>
   <string name="mpris_open_url">Wiedergabe hier fortsetzen</string>
   <string name="cant_open_url">Die URL zum Fortsetzen der Wiedergabe kann nicht geöffnet werden</string>
   <string name="bigscreen_home">Startseite</string>
@@ -374,7 +371,6 @@
   <string name="message_reply_label">ANTWORTEN</string>
   <string name="mark_as_read_label">ALS GELESEN MARKIEREN</string>
   <string name="user_display_name">Sie</string>
-  <string name="set_default_sms_app_title">MMS senden</string>
   <string name="set_group_message_as_mms_title">Gruppen-MMS senden</string>
   <string name="set_long_text_as_mms_title">Langen Text als MMS senden</string>
   <string name="convert_to_mms_after_title">In MMS umwandeln</string>
@@ -405,8 +401,6 @@
   <string name="authors">Autoren</string>
   <string name="thanks_to">Dank an</string>
   <string name="easter_egg">Osterei</string>
-  <string name="email_contributor">E-Mail an den Mitwirkenden senden\n%s</string>
-  <string name="visit_contributors_homepage">Internetseite des Mitwirkenden besuchen\n%s</string>
   <string name="version">Version %s</string>
   <string name="about_kde">Über KDE</string>
   <string name="kde_be_free">KDE – Freiheit genießen!</string>
@@ -437,7 +431,6 @@
   <string name="send_clipboard">Zwischenablage senden</string>
   <string name="tap_to_execute">Tippen, um auszuführen</string>
   <string name="plugin_stats">Modulstatistik</string>
-  <string name="enable_udp_broadcast">UDP-Geräteerkennung aktivieren</string>
   <string name="enable_bluetooth">Bluetooth aktivieren (Beta)</string>
   <string name="receive_notifications_permission_explanation">Benachrichtigungen müssen erlaubt sein, um sie von anderen Geräten empfangen zu können</string>
   <string name="findmyphone_notifications_explanation">Die Berechtigung für Benachrichtigungen wird benötigt, damit das Telefon klingeln kann, wenn die App im Hintergrund ist</string>

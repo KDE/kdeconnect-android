@@ -286,7 +286,6 @@
   <string name="pref_plugin_telepathy">SMS verzenden</string>
   <string name="pref_plugin_telepathy_desc">Stuur tekstberichten van uw bureaublad</string>
   <string name="pref_plugin_telepathy_mms">MMS verzenden</string>
-  <string name="pref_plugin_telepathy_mms_desc">Om MMS te kunnen verzenden vanuit KDE Connect moet u het als de standaard SMS-app instellen.</string>
   <string name="findmyphone_title">Zoek mijn telefoon</string>
   <string name="findmyphone_title_tablet">Zoek mijn tablet</string>
   <string name="findmyphone_title_tv">Zoek mijn tv</string>
@@ -310,7 +309,6 @@
   <string name="telephony_pref_blocked_title">Geblokkeerde nummers</string>
   <string name="telephony_pref_blocked_dialog_desc">Geen oproepen vanaf deze nummers tonen. Specificeer één nummer per regel</string>
   <string name="mpris_coverart_description">Cover-illustratie van huidige media</string>
-  <string name="settings_icon_description">Pictogram voor instellingen</string>
   <string name="presenter_fullscreen">Volledig scherm</string>
   <string name="presenter_exit">Presentatie beëindigen</string>
   <string name="presenter_change_zoom">Zoom wijzigen</string>
@@ -382,7 +380,6 @@
   <string name="location_permission_needed_title">Toestemming vereist</string>
   <string name="bluetooth_permission_needed_desc">KDE Connect heeft rechten nodig om te verbinden met apparaten dichtbij om apparaten te laten paren met Bluetooth beschikbaar in KDE Connect.</string>
   <string name="location_permission_needed_desc">KDE Connect heeft de permissie achtergrondlocatie nodig om het WiFi-netwerk te weten waarmee u bent verbonden zelfs wanneer de toepassing in de achtergrond is. Dit vanwege dat de naam van de WiFi-netwerken om u heen gebruikt zouden kunnen worden om uw locatie te vinden, zelfs wanneer dit niet is wat KDE Connect doet.</string>
-  <string name="clipboard_android_x_incompat">Android 10 heeft toegang tot het klembord naar alle toepassingen verwijderd. Deze plug-in zal uitgeschakeld worden.</string>
   <string name="mpris_open_url">Hier doorgaan met afspelen</string>
   <string name="cant_open_url">Kan URL niet openen om door te gaan met afspelen</string>
   <string name="bigscreen_home">Home</string>
@@ -401,7 +398,6 @@
   <string name="message_reply_label">BEANTWOORDEN</string>
   <string name="mark_as_read_label">MARKEREN ALS GELEZEN</string>
   <string name="user_display_name">U</string>
-  <string name="set_default_sms_app_title">MMS verzenden</string>
   <string name="set_group_message_as_mms_title">MMS verzenden naar groep</string>
   <string name="set_long_text_as_mms_title">Lange tekst als MMS verzenden</string>
   <string name="convert_to_mms_after_title">Naar MMS converteren</string>
@@ -432,15 +428,11 @@
   <string name="authors">Auteurs</string>
   <string name="thanks_to">Met dank aan</string>
   <string name="easter_egg">Paasei</string>
-  <string name="email_contributor">E-mail medewerkers\n%s</string>
-  <string name="visit_contributors_homepage">Homepage van medewerker bezoeken\n%s</string>
   <string name="version">Versie %s</string>
   <string name="about_kde">Over KDE</string>
   <string name="kde_be_free">KDE - Wees vrij!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Opkomen</string>
-  <string name="rise_down">Neergaan</string>
   <string name="click_here_to_type">Tik hier om te typen</string>
   <string name="clear_compose">Wissen</string>
   <string name="send_compose">Verzenden</string>
@@ -467,7 +459,6 @@
   <string name="send_clipboard">Klembord verzenden</string>
   <string name="tap_to_execute">Tik om uit te voeren</string>
   <string name="plugin_stats">Plug-in-statistieken</string>
-  <string name="enable_udp_broadcast">Ontdekken van UDP-apparaat inschakelen</string>
   <string name="enable_bluetooth">Bluetooth inschakelen (beta)</string>
   <string name="receive_notifications_permission_explanation">Meldingen moeten toegestaan worden om ze te ontvangen van andere apparaten</string>
   <string name="findmyphone_notifications_explanation">Het recht op meldingen is nodig zodat de telefoon af kan gaan wanneer de toepassing in de achtergrond is</string>

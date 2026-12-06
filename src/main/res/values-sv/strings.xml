@@ -283,7 +283,6 @@
   <string name="pref_plugin_telepathy">Skicka SMS</string>
   <string name="pref_plugin_telepathy_desc">Skicka textmeddelanden från skrivbordet</string>
   <string name="pref_plugin_telepathy_mms">Skicka MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">För att kunna skicka MMS från KDE-anslut måste det anges som standardprogram för SMS.</string>
   <string name="findmyphone_title">Hitta min telefon</string>
   <string name="findmyphone_title_tablet">Hitta min surfplatta</string>
   <string name="findmyphone_title_tv">Hitta min tv</string>
@@ -306,7 +305,6 @@
   <string name="select_ringtone">Välj en ringsignal</string>
   <string name="telephony_pref_blocked_title">Blockerade nummer</string>
   <string name="mpris_coverart_description">Omslag för aktuell media</string>
-  <string name="settings_icon_description">Inställningsikon</string>
   <string name="presenter_fullscreen">Fullskärm</string>
   <string name="presenter_exit">Avsluta presentation</string>
   <string name="presenter_lock_tip">Apparaten kan låsas och volymtangenterna användas för att gå till föregående eller nästa bild</string>
@@ -370,7 +368,6 @@
   <string name="location_permission_needed_title">Rättighet krävs</string>
   <string name="bluetooth_permission_needed_desc">KDE-anslut behöver behörighet för att ansluta till närliggande apparater för att göra apparater som är parkopplade med Blåtand tillgängliga i KDE-anslut.</string>
   <string name="location_permission_needed_desc">KDE-anslut behöver rättigheter för bakgrundsplats för att känna till WIFI-nätverket du är ansluten med även när programmet är i bakgrunden. Det beror på att namnen på WIFI-nätverk omkring dig skulle kunna användas för att ta reda på var du befinner dig, även om det inte är vad KDE-anslut gör.</string>
-  <string name="clipboard_android_x_incompat">Android 10 har tagit bort åtkomst till klippbordet för alla applikationer. Det här insticksprogrammet kommer att inaktiveras.</string>
   <string name="mpris_open_url">Fortsätt spela här</string>
   <string name="cant_open_url">Kan inte öppna webbadress för att sluta spela</string>
   <string name="bigscreen_home">Hem</string>
@@ -389,7 +386,6 @@
   <string name="message_reply_label">SVARA</string>
   <string name="mark_as_read_label">MARKERA SOM LÄST</string>
   <string name="user_display_name">Du</string>
-  <string name="set_default_sms_app_title">Skicka MMS</string>
   <string name="set_group_message_as_mms_title">Skicka grupp-MMS</string>
   <string name="set_long_text_as_mms_title">Skicka lång text som MMS</string>
   <string name="convert_to_mms_after_title">Konvertera till MMS</string>
@@ -420,15 +416,11 @@
   <string name="authors">Författare</string>
   <string name="thanks_to">Tack till</string>
   <string name="easter_egg">Påskägg</string>
-  <string name="email_contributor">E-postbidragsgivare\n%s</string>
-  <string name="visit_contributors_homepage">Besök bidragsgivarens hemsida\n%s</string>
   <string name="version">Version %s</string>
   <string name="about_kde">Om KDE</string>
   <string name="kde_be_free">KDE - Lev fri!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Höj upp</string>
-  <string name="rise_down">Höj ner</string>
   <string name="click_here_to_type">Rör här för att skriva</string>
   <string name="clear_compose">Rensa</string>
   <string name="send_compose">Skicka</string>
@@ -455,7 +447,6 @@
   <string name="send_clipboard">Skicka klippbord</string>
   <string name="tap_to_execute">Rör för att köra</string>
   <string name="plugin_stats">Insticksprogramstatistik</string>
-  <string name="enable_udp_broadcast">Aktivera UDP-enhetsupptäckt</string>
   <string name="enable_bluetooth">Aktivera Blåtand (beta)</string>
   <string name="receive_notifications_permission_explanation">Underrättelser måste vara tillåtna för att kunna ta emot dem från andra apparater</string>
   <string name="findmyphone_notifications_explanation">Underrättelserättigheter krävs så att telefonen kan ringa när programmet är i bakgrunden</string>

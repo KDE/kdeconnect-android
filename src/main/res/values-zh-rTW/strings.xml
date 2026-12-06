@@ -278,7 +278,6 @@
   <string name="pref_plugin_telepathy">傳送簡訊</string>
   <string name="pref_plugin_telepathy_desc">傳送文字訊息到您的電腦桌面</string>
   <string name="pref_plugin_telepathy_mms">傳送 MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">要能夠從 KDE Connect 傳送 MMS 您必須先將其設為預設簡訊應用程式。</string>
   <string name="findmyphone_title">尋找我的手機</string>
   <string name="findmyphone_title_tablet">尋找我的平板</string>
   <string name="findmyphone_title_tv">尋找我的電視</string>
@@ -302,7 +301,6 @@
   <string name="telephony_pref_blocked_title">封鎖的號碼</string>
   <string name="telephony_pref_blocked_dialog_desc">不顯示這些號碼的來電。請每行指定一個電話號碼</string>
   <string name="mpris_coverart_description">目前媒體的專輯封面</string>
-  <string name="settings_icon_description">設定圖示</string>
   <string name="presenter_fullscreen">全螢幕</string>
   <string name="presenter_exit">離開簡報模式</string>
   <string name="presenter_change_zoom">變更縮放</string>
@@ -374,7 +372,6 @@
   <string name="location_permission_needed_title">需要權限</string>
   <string name="bluetooth_permission_needed_desc">KDE Con​​nect 需要連線到附近裝置的權限，以便在 KDE Con​​nect 中使用藍牙進行配對。</string>
   <string name="location_permission_needed_desc">KDE Connect 需要背景位置權限，才能在背景執行時也能知道您目前所連線的 WiFi 網路。這是因為您週遭的 WiFi 網路名稱可以被用來推斷您的位置，即使這不是 KDE Connect 在做的事情。</string>
-  <string name="clipboard_android_x_incompat">Android 10 已移除所有應用程式的剪貼簿存取權限。此外掛程式將停用。</string>
   <string name="mpris_open_url">繼續在此播放</string>
   <string name="cant_open_url">無法開啟 URL 以繼續播放</string>
   <string name="bigscreen_home">首頁</string>
@@ -393,7 +390,6 @@
   <string name="message_reply_label">回覆</string>
   <string name="mark_as_read_label">標示為已讀</string>
   <string name="user_display_name">您</string>
-  <string name="set_default_sms_app_title">傳送 MMS</string>
   <string name="set_group_message_as_mms_title">傳送群組 MMS</string>
   <string name="set_long_text_as_mms_title">用 MMS 傳送較長簡訊</string>
   <string name="convert_to_mms_after_title">轉換為 MMS</string>
@@ -424,15 +420,11 @@
   <string name="authors">作者群</string>
   <string name="thanks_to">感謝</string>
   <string name="easter_egg">Easter Egg</string>
-  <string name="email_contributor">傳送電子郵件給貢獻者\n%s</string>
-  <string name="visit_contributors_homepage">造訪貢獻者的首頁\n%s</string>
   <string name="version">版本 %s</string>
   <string name="about_kde">關於 KDE</string>
   <string name="kde_be_free">KDE ─ 擁抱自由！</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">往上</string>
-  <string name="rise_down">往下</string>
   <string name="click_here_to_type">輕點這裡來打字</string>
   <string name="clear_compose">清除</string>
   <string name="send_compose">傳送</string>
@@ -459,7 +451,6 @@
   <string name="send_clipboard">傳送剪貼簿</string>
   <string name="tap_to_execute">輕點以執行</string>
   <string name="plugin_stats">外掛程式統計</string>
-  <string name="enable_udp_broadcast">啟用 UDP 裝置探索</string>
   <string name="enable_bluetooth">啟用藍牙 (beta)</string>
   <string name="receive_notifications_permission_explanation">需要被允許從其他裝置收到通知</string>
   <string name="findmyphone_notifications_explanation">需要通知權限，以便當應用程式在背景時手機可以響鈴</string>

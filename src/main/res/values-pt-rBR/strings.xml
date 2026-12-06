@@ -286,7 +286,6 @@
   <string name="pref_plugin_telepathy">Enviar SMS</string>
   <string name="pref_plugin_telepathy_desc">Envia mensagens de texto do seu Desktop</string>
   <string name="pref_plugin_telepathy_mms">Enviar MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Para poder enviar MMS do KDE Connect você precisa primeiro defini-lo como o aplicativo SMS padrão.</string>
   <string name="findmyphone_title">Encontrar meu celular</string>
   <string name="findmyphone_title_tablet">Encontrar meu tablet</string>
   <string name="findmyphone_title_tv">Encontrar minha TV</string>
@@ -310,7 +309,6 @@
   <string name="telephony_pref_blocked_title">Números bloqueados</string>
   <string name="telephony_pref_blocked_dialog_desc">Não mostrar as chamadas destes números. Indique um número por linha</string>
   <string name="mpris_coverart_description">Capa da mídia atual</string>
-  <string name="settings_icon_description">Ícone de configurações</string>
   <string name="presenter_fullscreen">Tela cheia</string>
   <string name="presenter_exit">Sair da apresentação</string>
   <string name="presenter_change_zoom">Alterar zoom</string>
@@ -382,7 +380,6 @@
   <string name="location_permission_needed_title">É necessário ter permissão</string>
   <string name="bluetooth_permission_needed_desc">O KDE Connect precisa de permissão para se conectar a dispositivos próximos para tornar os dispositivos pareados via Bluetooth disponíveis no KDE Connect.</string>
   <string name="location_permission_needed_desc">O KDE Connect precisa da permissão de localização em segundo plano para conhecer a rede WiFi à qual você está conectado, mesmo quando o aplicativo está em segundo plano. Isso ocorre porque o nome da rede WiFi ao seu redor pode ser usado para encontrar sua localização, mesmo quando não é isso que o KDE Connect faz.</string>
-  <string name="clipboard_android_x_incompat">O Android 10 removeu o acesso à área de transferência para todos os aplicativos. Este plugin ficará desativado.</string>
   <string name="mpris_open_url">Continuar tocando aqui</string>
   <string name="cant_open_url">Não foi possível abrir a URL para continuar tocando</string>
   <string name="bigscreen_home">Início</string>
@@ -401,7 +398,6 @@
   <string name="message_reply_label">Responder</string>
   <string name="mark_as_read_label">Marcar como lido</string>
   <string name="user_display_name">Você</string>
-  <string name="set_default_sms_app_title">Enviar MMS</string>
   <string name="set_group_message_as_mms_title">Enviar MMS em grupo</string>
   <string name="set_long_text_as_mms_title">Enviar texto longo como MMS</string>
   <string name="convert_to_mms_after_title">Converter para MMS</string>
@@ -432,15 +428,11 @@
   <string name="authors">Autores</string>
   <string name="thanks_to">Agradecimentos a</string>
   <string name="easter_egg">Easter Egg</string>
-  <string name="email_contributor">E-mail do colaborador\n%s</string>
-  <string name="visit_contributors_homepage">Visite o site do colaborador\n%s</string>
   <string name="version">Versão %s</string>
   <string name="about_kde">Sobre a KDE</string>
   <string name="kde_be_free">KDE - Seja livre!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Para cima</string>
-  <string name="rise_down">Para baixo</string>
   <string name="click_here_to_type">Toque aqui para digitar</string>
   <string name="clear_compose">Limpar</string>
   <string name="send_compose">Enviar</string>
@@ -467,7 +459,6 @@
   <string name="send_clipboard">Enviar para área de transferência</string>
   <string name="tap_to_execute">Toque para executar</string>
   <string name="plugin_stats">Estatísticas do plugin</string>
-  <string name="enable_udp_broadcast">Habilitar a descoberta de dispositivo via UDP</string>
   <string name="enable_bluetooth">Habilitar o bluetooth (beta)</string>
   <string name="receive_notifications_permission_explanation">Notificações devem ser permitidas para receber notificações dos outros dispositivos</string>
   <string name="findmyphone_notifications_explanation">A permissão de notificação é necessária para que o telefone possa tocar quando o app estiver em segudo plano</string>

@@ -234,7 +234,6 @@
   <string name="pref_plugin_telepathy">SMS göndərmək</string>
   <string name="pref_plugin_telepathy_desc">İş Masanızdan mətn ismarıcı göndərin</string>
   <string name="pref_plugin_telepathy_mms">MMS göndərmək</string>
-  <string name="pref_plugin_telepathy_mms_desc">KDE Connect\'dən MMS göndərmək üçün, onu standart SMS tətbiqi kimi təyin etməniz lazımdır.</string>
   <string name="findmyphone_title">Telefonumu tapmaq</string>
   <string name="findmyphone_title_tablet">Planşetimi tapmaq</string>
   <string name="findmyphone_title_tv">TV-ni tapmaq</string>
@@ -257,7 +256,6 @@
   <string name="select_ringtone">Zəng səsini seçmək</string>
   <string name="telephony_pref_blocked_title">Əngəllənmiş nömrələr</string>
   <string name="mpris_coverart_description">Mövcud medianın üz qabığı</string>
-  <string name="settings_icon_description">Ayarlar nişanı</string>
   <string name="presenter_fullscreen">Tam_Ekran</string>
   <string name="presenter_exit">Təqdimatdan çıxış</string>
   <string name="presenter_lock_tip">Siz cihazınızı kilidləyə və səs düymələri ilə əvvəlki/sonrakı slayda keçid edə bilərsiniz</string>
@@ -316,7 +314,6 @@
   <string name="allow_all_networks_text">Hamısına icazə vermək</string>
   <string name="location_permission_needed_title">İcazə tələb edlir</string>
   <string name="location_permission_needed_desc">KDE connect üçün, hətta tətbiq arxa fonda işlədikdə belə qoşulduğunuz WiFi şəbəkəsini tanımaq üçün ona arxa planda məkandan istifadə etmə icazəsi tələb olunur. Bu onunla bağlıdır ki, hətta KDE Connect bunu istifadə etməsə də ətrafınızdakı WiFi şəbəkəsi ilə yerinizi təyin etmək üçün istifadə edə biləsiniz.</string>
-  <string name="clipboard_android_x_incompat">Android 10 bütün tətbiqlər üçün mübadilə buferinə girişi aradan qaldırıb. Bu qoşma söndürüləcək.</string>
   <string name="mpris_open_url">Burada oxutmağa davam edin</string>
   <string name="cant_open_url">Oxutmanı davam etdirmək üçün URL açıla bilmir</string>
   <string name="bigscreen_home">Ev</string>
@@ -332,7 +329,6 @@
   <string name="message_reply_label">CAVAB</string>
   <string name="mark_as_read_label">OXUNMUŞ KİMİ İŞARƏLƏMƏK</string>
   <string name="user_display_name">Siz</string>
-  <string name="set_default_sms_app_title">MMS göndərmək</string>
   <string name="set_group_message_as_mms_title">MMS qrupu göndərmək</string>
   <string name="set_long_text_as_mms_title">Uzun mətni MMS kimi göndərmək</string>
   <string name="convert_to_mms_after_title">MMS\'ə çevirmək</string>
@@ -363,15 +359,11 @@
   <string name="authors">Müəlliflər</string>
   <string name="thanks_to">Minəttdarlıq</string>
   <string name="easter_egg">Pasxa yumurtası</string>
-  <string name="email_contributor">Əməkdaşın e-poçt ünvanı\n%s</string>
-  <string name="visit_contributors_homepage">Əməkdaşın ev səhifəsinə baxın\n%s</string>
   <string name="version">Versiya %s</string>
   <string name="about_kde">KDE haqqında</string>
   <string name="kde_be_free">KDE - Sərbəst olun!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Qalxmaq</string>
-  <string name="rise_down">Aşağı enmək</string>
   <string name="click_here_to_type">Yazmaq üçün toxunun</string>
   <string name="clear_compose">Təmizləmək</string>
   <string name="send_compose">Göndərin</string>
@@ -394,7 +386,6 @@
   <string name="send_clipboard">Mübadilə yaddaşını göndərin</string>
   <string name="tap_to_execute">İcra etmək üçün vurun</string>
   <string name="plugin_stats">Plaqin statistikası</string>
-  <string name="enable_udp_broadcast">UDP cihaz aşkarlamasını aktiv edin</string>
   <string name="receive_notifications_permission_explanation">Başqa cihazdan bildirişlər almaq üçün onlara icazə vermək lazımdır</string>
   <string name="findmyphone_notifications_explanation">Tətbiq arxa planda işləyən zaman telefonun zəng çala bilməsi üçün bildirişlərə icazə vermək lazımdır</string>
 </resources>

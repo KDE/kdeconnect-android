@@ -248,7 +248,6 @@
   <string name="pref_plugin_telepathy">Senda SMS</string>
   <string name="pref_plugin_telepathy_desc">Sendu textaskilaboð úr tölvunni þinni</string>
   <string name="pref_plugin_telepathy_mms">Senda MMS</string>
-  <string name="pref_plugin_telepathy_mms_desc">Til að geta sent MMS með KDE Connect þarftu að skilgreina það sem sjálfgefið SMS-forrit.</string>
   <string name="findmyphone_title">Finna símann minn</string>
   <string name="findmyphone_title_tablet">Finna spjaldtölvuna mína</string>
   <string name="findmyphone_title_tv">Finna sjónvarpið mitt</string>
@@ -268,7 +267,6 @@
   <string name="select_ringtone">Veldu hringitón</string>
   <string name="telephony_pref_blocked_title">Útilokuð símanúmer</string>
   <string name="mpris_coverart_description">Umslagsmyndefni núverandi gagnamiðils</string>
-  <string name="settings_icon_description">Stillingatáknmynd</string>
   <string name="presenter_fullscreen">Skjáfylli</string>
   <string name="presenter_exit">Fara úr kynningu</string>
   <string name="add_command">Bæta við skipun</string>
@@ -323,7 +321,6 @@
   <string name="empty_trusted_networks_list_text">Þú hefur ekki ennþá bætt við neinum treystum netkerfum</string>
   <string name="allow_all_networks_text">Leyfa allt</string>
   <string name="location_permission_needed_title">Krafist er heimildar</string>
-  <string name="clipboard_android_x_incompat">Android 10 fjarlægði aðgang allra forrita að klippispjaldinu. Þessi viðbót verður gerð óvirk.</string>
   <string name="mpris_open_url">Halda áfram spilun hér</string>
   <string name="cant_open_url">Næ ekki að opna slóð til að halda áfram spilun</string>
   <string name="bigscreen_home">Heim</string>
@@ -339,7 +336,6 @@
   <string name="message_reply_label">SVARA</string>
   <string name="mark_as_read_label">MERKJA SEM LESIÐ</string>
   <string name="user_display_name">Þú</string>
-  <string name="set_default_sms_app_title">Senda MMS</string>
   <string name="set_group_message_as_mms_title">Senda hóp-MMS</string>
   <string name="set_long_text_as_mms_title">Senda langan texta sem MMS</string>
   <string name="convert_to_mms_after_title">Umbreyta í MMS</string>
@@ -370,15 +366,11 @@
   <string name="authors">Höfundar</string>
   <string name="thanks_to">Þakkir fá</string>
   <string name="easter_egg">Páskaegg</string>
-  <string name="email_contributor">Senda þátttakanda tölvupóst\n%s</string>
-  <string name="visit_contributors_homepage">Fara á heimasíðu þátttakandans\n%s</string>
   <string name="version">Útgáfa %s</string>
   <string name="about_kde">Um KDE</string>
   <string name="kde_be_free">KDE - Vertu frjáls!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Ris upp</string>
-  <string name="rise_down">Ris niður</string>
   <string name="click_here_to_type">Ýttu hér til að skrifa</string>
   <string name="clear_compose">Hreinsa</string>
   <string name="send_compose">Senda</string>
@@ -400,7 +392,6 @@
   <string name="send_clipboard">Senda klippispjald</string>
   <string name="tap_to_execute">Pikkaðu til að keyra</string>
   <string name="plugin_stats">Tölfræði forritsviðbótar</string>
-  <string name="enable_udp_broadcast">Virkja UDP-uppgötvun tækis</string>
   <string name="enable_bluetooth">Virkja bluetooth (beta)</string>
   <string name="receive_notifications_permission_explanation">Leyfa þarf tilkynningar til að geta tekið við þeim frá öðrum tækjum</string>
   <string name="mpris_keepwatching">Halda áfram spilun</string>

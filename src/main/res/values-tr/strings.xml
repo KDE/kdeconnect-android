@@ -286,7 +286,6 @@
   <string name="pref_plugin_telepathy">SMS Gönder</string>
   <string name="pref_plugin_telepathy_desc">Masaüstünden metin iletisi gönder</string>
   <string name="pref_plugin_telepathy_mms">MMS Gönder</string>
-  <string name="pref_plugin_telepathy_mms_desc">KDE Connect üzerinden MMS göndermek için onu varsayılan SMS uygulaması olarak ayarlayın.</string>
   <string name="findmyphone_title">Telefonumu bul</string>
   <string name="findmyphone_title_tablet">Tabletimi bul</string>
   <string name="findmyphone_title_tv">TV’mi bul</string>
@@ -310,7 +309,6 @@
   <string name="telephony_pref_blocked_title">Engellenen numaralar</string>
   <string name="telephony_pref_blocked_dialog_desc">Bu numaralardan gelen aramaları göstermeyin. Lütfen satır başına bir numara belirtin.</string>
   <string name="mpris_coverart_description">Geçerli ortamın kapak resmi</string>
-  <string name="settings_icon_description">Ayarlar simgesi</string>
   <string name="presenter_fullscreen">Tam ekran</string>
   <string name="presenter_exit">Sunumdan çık</string>
   <string name="presenter_change_zoom">Yakınlaştırmayı değiştir</string>
@@ -382,7 +380,6 @@
   <string name="location_permission_needed_title">İzin gerekli</string>
   <string name="bluetooth_permission_needed_desc">KDE Connect, Bluetooth kullanarak eşleştirilmiş aygıtların KDE Connect’te görülebilir olmasını sağlamak için yakındaki aygıtlara bağlanma iznine gereksinim duyar.</string>
   <string name="location_permission_needed_desc">KDE Connect, uygulama arka planda olsa bile bağlı olduğunuz Wi-Fi ağını bilmek için arka plan konumu iznine gereksinim duyar. Bunun nedeni, çevrenizdeki Wi-Fi ağlarının adının, KDE Connect’in yaptığı bu olmasa bile konumunuzu bulmak için kullanılabilmesidir.</string>
-  <string name="clipboard_android_x_incompat">Android 10, tüm uygulamalara pano erişimini kaldırdı. Bu eklenti devre dışı bırakılacak.</string>
   <string name="mpris_open_url">Oynamayı burada sürdürün</string>
   <string name="cant_open_url">Oynamayı sürdürmek için URL açılamıyor</string>
   <string name="bigscreen_home">Başlangıç</string>
@@ -401,7 +398,6 @@
   <string name="message_reply_label">YANITLA</string>
   <string name="mark_as_read_label">OKUNDU OLARAK İMLE</string>
   <string name="user_display_name">Siz</string>
-  <string name="set_default_sms_app_title">MMS Gönder</string>
   <string name="set_group_message_as_mms_title">Grup MMS gönder</string>
   <string name="set_long_text_as_mms_title">Uzun metni MMS olarak gönder</string>
   <string name="convert_to_mms_after_title">MMS’e dönüştür</string>
@@ -432,15 +428,11 @@
   <string name="authors">Yazarlar</string>
   <string name="thanks_to">Teşekkürler</string>
   <string name="easter_egg">Sürpriz Yumurta</string>
-  <string name="email_contributor">E-posta katkıcısı\n%s</string>
-  <string name="visit_contributors_homepage">Katkıcının web sayfasını ziyaret edin\n%s</string>
   <string name="version">Sürüm %s</string>
   <string name="about_kde">KDE Hakkında</string>
   <string name="kde_be_free">KDE — Özgür olun!</string>
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
-  <string name="rise_up">Kalk</string>
-  <string name="rise_down">İndir</string>
   <string name="click_here_to_type">Yazmak için buraya dokunun</string>
   <string name="clear_compose">Temiz</string>
   <string name="send_compose">Gönder</string>
@@ -467,7 +459,6 @@
   <string name="send_clipboard">Pano Gönder</string>
   <string name="tap_to_execute">Yürütmek için Dokun</string>
   <string name="plugin_stats">Eklenti İstatistikleri</string>
-  <string name="enable_udp_broadcast">UDP Aygıt Keşfini Etkinleştir</string>
   <string name="enable_bluetooth">Bluetooth’u Etkinleştir (Beta)</string>
   <string name="receive_notifications_permission_explanation">Başka aygıtlardan gelen bildirimleri alabilmek için bildirimlere izin verilmesi gereklidir</string>
   <string name="findmyphone_notifications_explanation">Uygulama arka plandayken telefonun çalabilmesi için bildirim izni gereklidir</string>
