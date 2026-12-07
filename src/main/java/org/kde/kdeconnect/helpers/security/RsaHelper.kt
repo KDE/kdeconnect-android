@@ -22,8 +22,6 @@ import java.security.spec.PKCS8EncodedKeySpec
 import java.security.spec.X509EncodedKeySpec
 
 object RsaHelper {
-    private const val RSA = "RSA" // KeyProperties.KEY_ALGORITHM_RSA isn't available until API 23+
-
     fun initialiseRsaKeys(context: Context) {
         val settings = PreferenceManager.getDefaultSharedPreferences(context)
 
@@ -33,7 +31,7 @@ object RsaHelper {
             try {
                 keyAlgorithm = KeyProperties.KEY_ALGORITHM_EC
                 val generator = KeyPairGenerator.getInstance(keyAlgorithm)
-                val spec = ECGenParameterSpec("secp256r1")
+                val spec = ECGenParameterSpec("secp384r1")
                 generator.initialize(spec)
                 keyPair = generator.generateKeyPair()
             }
@@ -54,7 +52,7 @@ object RsaHelper {
     }
 
     /** For backwards compat: if no keyAlgorithm setting is set, it means it was generated using RSA */
-    private fun algorithmFromSettings(pref: SharedPreferences) = pref.getString("keyAlgorithm", RSA)!!
+    private fun algorithmFromSettings(pref: SharedPreferences) = pref.getString("keyAlgorithm", KeyProperties.KEY_ALGORITHM_RSA)!!
 
     fun getPublicKey(context: Context): PublicKey {
         val settings = PreferenceManager.getDefaultSharedPreferences(context)
