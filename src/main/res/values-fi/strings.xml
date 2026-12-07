@@ -64,6 +64,7 @@
   <string name="open_mousepad">Kauko-ohjaus</string>
   <string name="open_mousepad_tv">TV-kaukosäädin</string>
   <string name="mousepad_info">Siirrä hiirikohdistinta liikuttamalla sormea näytöllä. Tee hiirenpainallus napauttamalla, ja käytä kahta tai kolmea sormea oikealle ja keskipainikkeelle. Vieritä kahdella sormella. Pitkällä painalluksella voit vetää ja pudottaa. Gyrohiiritoiminnon voi ottaa käyttää liitännäisen asetuksista</string>
+  <string name="mousepad_info_double_tap">Siirrä hiirikohdistinta liikuttamalla sormea näytöllä. Tee hiirenpainallus napauttamalla, ja käytä kahta tai kolmea sormea oikealle ja keskipainikkeelle. Vieritä kahdella sormella. Vedä ja pudota kaksoisnapauttamalla. Gyrohiiritoiminnon voi ottaa käyttää liitännäisen asetuksista</string>
   <string name="mousepad_info_no_gestures">Siirrä hiiriosoitinta liikuttamalla sormea näytöllä, napautus napsauttaa.</string>
   <string name="mousepad_keyboard_input_not_supported">Paritettu laite ei tue näppäimistösyötettä</string>
   <string name="mousepad_single_tap_settings_title">Aseta yhden sormen napautuksen toiminto</string>
@@ -254,6 +255,7 @@
   <string name="sftp_saf_permission_explanation">Tallennustilat on asetettava etätiedostojen käyttämiseksi</string>
   <string name="sftp_manage_storage_permission_explanation">Tiedostojen etäkäytön sallimiseksi tällä laitteella KDE Connectin on annettava hallita talletustilaa.</string>
   <string name="sftp_missing_permission_error">Käyttöoikeuksia puuttuu: tiedostojärjestelmän käyttö</string>
+  <string name="sftp_could_not_determine_ip">Paikallista IP-osoitetta ei voitu tunnistaa</string>
   <string name="no_players_connected">Soittimia ei löytynyt</string>
   <string name="send_files">Lähetä tiedostoja</string>
   <string name="use_digitizer">Käytä piirtopöytänä</string>
@@ -304,9 +306,14 @@
   <string name="contacts_per_device_confirmation">Puhelimen yhteystiedot kopioidaan tälle laitteelle, jotta KDE Connectin tekstiviesti- ja muut sovellukset voivat käyttää niitä.</string>
   <string name="select_ringtone">Valitse soittoääni</string>
   <string name="telephony_pref_blocked_title">Estetyt numerot</string>
+  <string name="telephony_pref_blocked_dialog_desc">Älä näytä soittoja näistä numeroista. Anna numero per rivi</string>
   <string name="mpris_coverart_description">Nykyisen median kansikuva</string>
   <string name="presenter_fullscreen">Koko näyttö</string>
   <string name="presenter_exit">Poistu esitystilasta</string>
+  <string name="presenter_change_zoom">Muuta lähennystä</string>
+  <string name="presenter_zoom">Lähennä</string>
+  <string name="presenter_zoom_in">Lähennä</string>
+  <string name="presenter_zoom_out">Loitonna</string>
   <string name="presenter_lock_tip">Laitteen voi lukita ja käyttää äänenvoimakkuuspainikkeita edellinen/seuraava dia -painikkeina</string>
   <string name="add_command">Lisää komento</string>
   <string name="addcommand_explanation">Komentoja ei ole rekisteröity</string>
@@ -329,6 +336,7 @@
   <string name="runcommand_notpaired">Laitetta ei ole kytketty pariksi</string>
   <string name="runcommand_nosuchdevice">Tätä laitetta ei ole</string>
   <string name="runcommand_noruncommandplugin">Laitteen Suorita komento -liitännäinen ei ole käytössä</string>
+  <string name="runcommand_widget_no_device">Valitse laite napsauttamalla otsikkoa.</string>
   <string name="runcommand_category_device_controls_title">Laiteohjaimet</string>
   <string name="runcommand_device_controls_summary">Jos laite tukee laiteohjaimia, määrittämäsi komennot ilmestyvät tähän.</string>
   <string name="set_runcommand_name_as_title">aseta_komennon_nimi_otsikoksi</string>
