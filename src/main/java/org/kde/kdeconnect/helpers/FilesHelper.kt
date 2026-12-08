@@ -236,7 +236,9 @@ object FilesHelper {
                     return null
                 }
                 val lastModifiedTime: Long = cursor.getLong(properColumnIndex)
-                return if (!milliseconds) lastModifiedTime * 1000 else lastModifiedTime
+                // Some providers (e.g. MIUI Gallery) fill DATE_MODIFIED in milliseconds instead of seconds.
+                // 1e11 seconds is year ~5138, so a larger value is already in milliseconds.
+                return if (!milliseconds && lastModifiedTime < 100_000_000_000L) lastModifiedTime * 1000 else lastModifiedTime
             }
         }
         return null
