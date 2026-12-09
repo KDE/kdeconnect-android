@@ -53,18 +53,18 @@
   <string name="open_input_settings">Otevřít nastavení klávesnice</string>
   <string name="no_permissions">Pro zpřístupnění oznámení potřebujete oprávnění</string>
   <string name="no_permission_mprisreceiver">Abyste byli schopni ovládat vaše přehrávače médií, musíte udělit přístup k oznámením</string>
-  <string name="no_permissions_remotekeyboard_ime">Chcete-li přijímat stisky kláves, musíte aktivovat funkci vzdálené klávesnice KDE Connect jako způsob zadávání v systému Android.</string>
+  <string name="no_permissions_remotekeyboard_ime">Chcete-li přijímat stisky kláves, musíte aktivovat funkci vzdálené klávesnice KDE Connect jako způsob zadávání v systému Android</string>
   <string name="no_permissions_remotekeyboard_accessibility">Chcete-li přijímat stisky kláves, musíte udělit oprávnění pro usnadnění přístupu</string>
   <string name="send_ping">Poslat ping</string>
   <string name="open_mpris_controls">Ovládání multimédií</string>
   <string name="remotekeyboard_editing_only_title">Ovládat vzdálené klávesy při editaci</string>
   <string name="remotekeyboard_not_connected">Není k dispozici žádné vzdálené připojení klávesnice. Nastavte nějaké pomocí kdeconnect</string>
   <string name="remotekeyboard_connected">Vzdálené připojení klávesnice je aktivní</string>
-  <string name="remotekeyboard_multiple_connections">Je k dispozici více než jedno připojení klávesnice. Vyberte zařízení pro jeho nastavení.</string>
+  <string name="remotekeyboard_multiple_connections">Je k dispozici více než jedno připojení klávesnice. Vyberte zařízení pro jeho nastavení</string>
   <string name="open_mousepad">Vzdálený vstup</string>
   <string name="open_mousepad_tv">Ovladač TV</string>
-  <string name="mousepad_info">Pohybujte prstem po obrazovce pro pohybování kurzorem myši. Ťukněte pro kliknutí a použijte dva/tři prsty jako pravé a prostřední tlačítko. Použijte 2 prsty pro posunování. Pro přetažení dlouze podržte. Funkčnost gyro myš lze povolit v předvolbách modulu.</string>
-  <string name="mousepad_info_double_tap">Pohybem prstu po obrazovce můžete pohybovat kurzorem myši. Klepnutím provedete kliknutí a dvěma či třemi prsty ovládáte pravé a střední tlačítko. Pro posouvání použijte dva prsty. Dvojitým klepnutím provedete přetažení. Funkci gyroskopické myši lze zapnout v nastavení modulu.</string>
+  <string name="mousepad_info">Pohybujte prstem po obrazovce pro pohybování kurzorem myši. Ťukněte pro kliknutí a použijte dva/tři prsty jako pravé a prostřední tlačítko. Použijte 2 prsty pro posunování. Pro přetažení dlouze podržte. Funkčnost gyro myš lze povolit v předvolbách modulu</string>
+  <string name="mousepad_info_double_tap">Pohybem prstu po obrazovce můžete pohybovat kurzorem myši. Klepnutím provedete kliknutí a dvěma či třemi prsty ovládáte pravé a střední tlačítko. Pro posouvání použijte dva prsty. Dvojitým klepnutím provedete přetažení. Funkci gyroskopické myši lze zapnout v nastavení modulu</string>
   <string name="mousepad_info_no_gestures">Pohybujte prstem po obrazovce pro pohybování kurzorem myši, ťukněte pro kliknutí.</string>
   <string name="mousepad_keyboard_input_not_supported">Vstup pomocí klávesnice není spárovaným zařízením podporován</string>
   <string name="mousepad_single_tap_settings_title">Nastavit činnost pro ťuknutí prstem</string>
@@ -151,8 +151,8 @@
   </plurals>
   <plurals name="incoming_files_text">
     <item quantity="one">Soubor: %1s</item>
-    <item quantity="few">(Soubor %2$d of %3$d) : %1$s</item>
-    <item quantity="many">(Soubor %2$d of %3$d) : %1$s</item>
+    <item quantity="few">(Soubor %2$d z %3$d) : %1$s</item>
+    <item quantity="many">(Soubor %2$d z %3$d) : %1$s</item>
     <item quantity="other"/>
   </plurals>
   <plurals name="outgoing_file_title">
@@ -181,8 +181,8 @@
   </plurals>
   <plurals name="sent_files_title">
     <item quantity="one">Soubor byl odeslán do %1$s</item>
-    <item quantity="few">" %2$d soubory byly odeslány do %1$s"</item>
-    <item quantity="many">" %2$d souborů bylo odesláno do %1$s"</item>
+    <item quantity="few">%2$d soubory byly odeslány do %1$s</item>
+    <item quantity="many">%2$d souborů bylo odesláno do %1$s</item>
     <item quantity="other"/>
   </plurals>
   <plurals name="send_files_fail_title">
@@ -229,10 +229,10 @@
   <string name="mpris_notifications_explanation">Oprávnění k upozorněním je potřeba pro zobrazení vzdálených médií v upozorněních</string>
   <string name="mpris_notification_settings_title">Obrazit oznámení pro ovládání médií</string>
   <string name="mpris_notification_settings_summary">Umožnit ovládání přehrávače médií bez otevření KDE Connect</string>
-  <string name="share_to">Sdílet s...</string>
+  <string name="share_to">Sdílet s…</string>
   <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
   <string name="unreachable_device_url_share_text">URL sdílená s nedostupným zařízením budou zaslána jakmile se stane dostupným.\n\n</string>
-  <string name="unreachable_share_toast">URL bude sdílena při příštím připojení zařízení</string>
+  <string name="unreachable_share_toast">URL bude sdílena při příštím připojení zařízení.</string>
   <string name="protocol_version">Verze protokolu:</string>
   <string name="protocol_version_newer">Toto zařízení používá novější verzi protokolu</string>
   <string name="plugin_settings_with_name">Nastavení %s</string>
@@ -267,7 +267,7 @@
   <string name="sftp_storage_preference_display_name_already_used">Tento název obrazovky je již použit</string>
   <string name="sftp_storage_preference_display_name_cannot_be_empty">Název obrazovky nesmí být prázdný</string>
   <string name="sftp_action_mode_menu_delete">Smazat</string>
-  <string name="sftp_no_storage_locations_configured">Nebyla nastavena umístění úložiště.</string>
+  <string name="sftp_no_storage_locations_configured">Nebyla nastavena umístění úložiště</string>
   <string name="sftp_saf_permission_explanation">Pro vzdálený přístup k souborům musíte nastavit umístění úložišť</string>
   <string name="sftp_manage_storage_permission_explanation">Pro umožnění vzdáleného přístupu k souborům na tomto zařízení musíte povolit aplikaci KDE Connect spravovat úložiště.</string>
   <string name="sftp_missing_permission_error">Chybí oprávnění: přístup k souborovému systému</string>
@@ -450,7 +450,7 @@
   <string name="kde">KDE</string>
   <string name="konqi">Konqi</string>
   <string name="click_here_to_type">Pro psaní ťukněte sem</string>
-  <string name="clear_compose">Vyprázdnit</string>
+  <string name="clear_compose">Vymazat</string>
   <string name="send_compose">Odeslat</string>
   <string name="compose_send_title">Odeslat</string>
   <string name="open_compose_send">Napsat text</string>
@@ -487,7 +487,7 @@
   <string name="notification_channel_keepwatching">Pokračovat v přehrávání</string>
   <string name="ping_result">Ping proveden v čase %1$d milisekund</string>
   <string name="ping_failed">Zařízení nelze pingnout</string>
-  <string name="ping_in_progress">Pinguji...</string>
+  <string name="ping_in_progress">Pingování...</string>
   <string name="device_host_invalid">Hostitel je neplatný. Použijte platný název hosta, IPv4 nebo IPv6</string>
   <string name="device_host_duplicate">Hostitel je již na seznamu</string>
   <string name="enable_fullscreen">Povolit celou obrazovku</string>
@@ -499,7 +499,7 @@
   <string name="runcommand_output_no_output_desc">Zde se zobrazí výstup z příkazů.</string>
   <string name="runcommand_output_no_output">Nebyly spuštěny žádné příkazy</string>
   <string name="runcommand_stop">Zastavit aktuální příkaz</string>
-  <string name="runcommand_clear_output">Vyprázdnit výstup</string>
+  <string name="runcommand_clear_output">Vymazat výstup</string>
   <string name="pref_mpris_volume_control_title">Hardwarová tlačítka hlasitosti</string>
   <string name="pref_mpris_volume_control_summary">Pomocí hardwarových tlačítek tohoto telefonu můžete ovládat hlasitost přehrávání médií na připojeném zařízení</string>
 </resources>
