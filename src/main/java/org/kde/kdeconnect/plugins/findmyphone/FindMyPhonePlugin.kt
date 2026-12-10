@@ -32,7 +32,6 @@ import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
-import java.io.IOException
 
 @LoadablePlugin
 class FindMyPhonePlugin : Plugin() {
@@ -61,7 +60,9 @@ class FindMyPhonePlugin : Plugin() {
         audioManager = context.getSystemService<AudioManager>()!!
         powerManager = context.getSystemService<PowerManager>()!!
         flashlightManager = FlashlightManager(context)
+    }
 
+    private fun createMediaPlayer(): MediaPlayer? {
         val ringtoneString = preferences.getString(context.getString(R.string.findmyphone_preference_key_ringtone), "")
 
         // The chosen sound may not be playable (e.g. it was deleted, or the system default
@@ -73,10 +74,11 @@ class FindMyPhonePlugin : Plugin() {
             Settings.System.DEFAULT_NOTIFICATION_URI,
         ).distinct()
 
-        mediaPlayer = ringtoneCandidates.firstNotNullOfOrNull { createMediaPlayer(it) }
-        if (mediaPlayer == null) {
+        val player = ringtoneCandidates.firstNotNullOfOrNull { createMediaPlayer(it) }
+        if (player == null) {
             Log.e(TAG, "No playable ringtone found, FindMyPhone will not play a sound")
         }
+        return player
     }
 
     private fun createMediaPlayer(ringtone: Uri): MediaPlayer? {
@@ -174,8 +176,15 @@ class FindMyPhonePlugin : Plugin() {
         notificationManager.notify(notificationId, notification.build())
     }
 
+    private fun getOrCreateMediaPlayer(): MediaPlayer? {
+        if (mediaPlayer == null) {
+            mediaPlayer = createMediaPlayer()
+        }
+        return mediaPlayer
+    }
+
     fun startPlaying() {
-        val player = mediaPlayer ?: return
+        val player = getOrCreateMediaPlayer() ?: return
         if (!player.isPlaying) {
             previousVolume = audioManager.getStreamVolume(AudioManager.STREAM_ALARM)
             audioManager.setStreamVolume(AudioManager.STREAM_ALARM, audioManager.getStreamMaxVolume(AudioManager.STREAM_ALARM), 0)
@@ -198,11 +207,17 @@ class FindMyPhonePlugin : Plugin() {
             audioManager.setStreamVolume(AudioManager.STREAM_ALARM, previousVolume, 0)
         }
         mediaPlayer?.let { player ->
-            player.stop()
             try {
+                player.stop()
+                // Prepare again so the player can be started the next time
                 player.prepare()
-            } catch (e: IOException) {
-                e.printStackTrace()
+            } catch (e: Exception) {
+                // IllegalStateException if the player is in the Error state (eg: after a playback
+                // error), IOException if the ringtone is no longer readable. Discard the player,
+                // startPlaying() will create a new one when needed.
+                Log.w(TAG, "Could not re-prepare the MediaPlayer, discarding it", e)
+                player.release()
+                mediaPlayer = null
             }
         }
     }
