@@ -87,16 +87,20 @@ class KeyListenerView(
             modifier = true
         }
 
-        if (event.isShiftPressed) {
-            np["shift"] = true
-        }
-
         if (event.isMetaPressed) {
             np["super"] = true
             modifier = true
         }
 
         val specialKey = SpecialKeysMap.get(keyCode, -1)
+
+        // For printable characters the shift state is already applied by getUnicodeChar(),
+        // so only send it along with special keys or other modifiers. Otherwise the desktop
+        // holds Shift while typing the already-shifted character, producing the wrong
+        // symbol on layouts where it sits on a different level (eg: '&' -> '1' on AZERTY)
+        if (event.isShiftPressed && (specialKey != -1 || modifier)) {
+            np["shift"] = true
+        }
 
         if (specialKey != -1) {
             np["specialKey"] = specialKey
