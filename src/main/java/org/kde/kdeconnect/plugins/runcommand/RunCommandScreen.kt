@@ -54,11 +54,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.ui.compose.KdeDropdownMenuItem
 import org.kde.kdeconnect.ui.compose.KdeOverflowMenu
 import org.kde.kdeconnect.ui.compose.KdeTheme
@@ -70,7 +68,9 @@ import kotlin.time.Duration.Companion.seconds
 @Composable
 fun RunCommandScreen(
     plugin: RunCommandPlugin,
-    device: Device,
+    deviceName: String,
+    isReachable: Boolean,
+    canShowOutput: Boolean,
     commandList: SnapshotStateList<CommandInfo>,
     onBackPressedDispatcher: OnBackPressedDispatcher,
     onCopyUrlToClipboard: (CommandInfo) -> Unit,
@@ -96,11 +96,7 @@ fun RunCommandScreen(
         }
     }
 
-    val isReachable by device.isReachableFlow.collectAsStateWithLifecycle()
-    val deviceName by device.nameFlow.collectAsStateWithLifecycle()
-
-    val showOutputCard = commandList.isNotEmpty() &&
-        device.canSendPacketType(RunCommandPlugin.PACKET_TYPE_RUNCOMMAND_OUTPUT)
+    val showOutputCard = canShowOutput && commandList.isNotEmpty()
 
     KdeTheme(context) {
         Scaffold(
@@ -250,7 +246,7 @@ fun RunCommandScreen(
                 }
             }
 
-            DeviceDisconnectedOverlay(device, Modifier.padding(it))
+            DeviceDisconnectedOverlay(isReachable, Modifier.padding(it))
         }
     }
 }
