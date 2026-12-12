@@ -328,6 +328,8 @@
   <string name="presenter_fullscreen">מסך מלא</string>
   <string name="presenter_exit">יציאה ממצגת</string>
   <string name="presenter_change_zoom">שינוי מרחק</string>
+  <string name="presenter_show_timer">הצגת קוצב זמן</string>
+  <string name="presenter_reset_timer">איפוס קוצב הזמן</string>
   <string name="presenter_zoom">תקריב</string>
   <string name="presenter_zoom_in">התקרבות</string>
   <string name="presenter_zoom_out">התרחקות</string>
@@ -348,6 +350,7 @@
   <string name="notification_channel_high_priority">עדיפות גבוהה</string>
   <string name="mpris_stop">עצירת הנגן הנוכחי</string>
   <string name="copy_url_to_clipboard">העתקת כתובת ללוח הגזירים</string>
+  <string name="add_to_home_screen">הוספה למסך הבית</string>
   <string name="clipboard_toast">הועתק ללוח הגזירים</string>
   <string name="runcommand_notreachable">המכשיר לא נגיש</string>
   <string name="runcommand_notpaired">המכשיר לא מצומד</string>

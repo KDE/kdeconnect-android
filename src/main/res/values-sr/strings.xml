@@ -1,17 +1,39 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
+  <string name="kde_connect">КДЕ‑конекција</string>
+  <string name="manifest_label_share">Пошаљи на уређај</string>
+  <string name="foreground_notification_no_devices">Нема повезаних уређаја</string>
+  <string name="foreground_notification_devices">Повезани уређаји: %s</string>
+  <string name="foreground_notification_send_clipboard">Пошаљи клипборд</string>
   <string name="pref_plugin_telephony">Обавештења телефона</string>
+  <string name="pref_plugin_telephony_desc">Шаље обавештења за долазне позиве</string>
   <string name="pref_plugin_battery">Извештај о батерији</string>
   <string name="pref_plugin_battery_desc">Периодично извештава о стању батерије</string>
+  <string name="pref_plugin_connectivity_report">Извештај о повезаности</string>
+  <string name="pref_plugin_connectivity_report_desc">Извештава о јачини и стању мрежног сигнала</string>
+  <string name="pref_plugin_digitizer">Графичка таблица</string>
+  <string name="pref_plugin_digitizer_desc">Користите уређај као графичку таблицу осетљиву на притисак</string>
+  <string name="pref_plugin_sftp">Приступ фајл систему</string>
   <string name="pref_plugin_sftp_desc">Дозвољава даљински приступ фајл систему уређаја</string>
   <string name="pref_plugin_clipboard">Усклађени клипборд</string>
   <string name="pref_plugin_clipboard_desc">Дељење садржаја клипборда</string>
+  <string name="pref_plugin_clipboard_sent">Клипборд је послат</string>
+  <string name="clipboard_preference_title_skip_sensitive">Не усклађуј осетљив садржај клипборда</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Не усклађуј аутоматски лозинке ни други садржај означен као осетљив</string>
   <string name="pref_plugin_mousepad">Даљински унос</string>
+  <string name="pref_plugin_mousepad_desc_nontv">Користите телефон или таблет као додирник и тастатуру</string>
+  <string name="pref_plugin_mousepad_desc_tv">Користите телефон или таблет као даљински управљач телевизора</string>
+  <string name="pref_plugin_presenter">Даљински управљач за презентације</string>
+  <string name="pref_plugin_presenter_desc">Користите уређај за промену слајдова у презентацији</string>
+  <string name="pref_plugin_remotekeyboard_ime">Пријемник тастатуре (преко тастатуре Андроида)</string>
+  <string name="pref_plugin_remotekeyboard_accessibility">Пријемник тастатуре (преко приступачности)</string>
   <string name="pref_plugin_remotekeyboard_desc">Примање тастерских догађаја са удаљених уређаја</string>
   <string name="pref_plugin_mpris">Управљање мултимедијом</string>
   <string name="pref_plugin_mpris_desc">Омогућава даљинско управљање медија плејером</string>
   <string name="pref_plugin_runcommand">Извршавање наредбе</string>
   <string name="pref_plugin_runcommand_desc">Даљински окида наредбе са телефона или таблета</string>
+  <string name="pref_plugin_contacts">Синхронизација контаката</string>
+  <string name="pref_plugin_contacts_desc">Дозвољава синхронизацију контаката са уређаја</string>
   <string name="pref_plugin_ping">Пинг</string>
   <string name="pref_plugin_ping_desc">Шаље и прима пингове</string>
   <string name="pref_plugin_notifications">Усклађена обавештења</string>
@@ -20,11 +42,19 @@
   <string name="pref_plugin_receive_notifications_desc">Прима обавештења са других уређаја и приказује их на Андроиду</string>
   <string name="pref_plugin_sharereceiver">Дели и примај</string>
   <string name="pref_plugin_sharereceiver_desc">Дели фајлове и УРЛ‑ове између уређаја</string>
+  <string name="pref_plugin_inputdevicesreceiver">Дели улазне уређаје</string>
+  <string name="pref_plugin_inputdevicesreceiver_desc">Дели миш и тастатуру са удаљеним уређајем</string>
   <string name="device_list_empty">Нема уређаја</string>
   <string name="ok">У реду</string>
+  <string name="sad_ok">У реду :(</string>
   <string name="cancel">Откажи</string>
   <string name="open_settings">Отвори поставке</string>
+  <string name="open_accessibility_settings">Отвори поставке приступачности</string>
+  <string name="open_input_settings">Отвори поставке тастатуре</string>
   <string name="no_permissions">Морате дати дозволу за приступ обавештењима</string>
+  <string name="no_permission_mprisreceiver">Да бисте могли да управљате медија плејерима, морате дати приступ обавештењима</string>
+  <string name="no_permissions_remotekeyboard_ime">Да бисте примали притиске тастера, морате укључити метод уноса „Даљинска тастатура КДЕ‑конекције“ на Андроиду</string>
+  <string name="no_permissions_remotekeyboard_accessibility">Да бисте примали притиске тастера, морате дати дозволе приступачности</string>
   <string name="send_ping">Пошаљи пинг</string>
   <string name="open_mpris_controls">Контрола мултимедије</string>
   <string name="remotekeyboard_editing_only_title">Користи даљинске дугмиће само при уређивању</string>
@@ -32,15 +62,30 @@
   <string name="remotekeyboard_connected">Веза даљинске тастатуре је активна</string>
   <string name="remotekeyboard_multiple_connections">Постоји више од једне везе даљинске тастатуре. Изаберите уређај да бисте подесили</string>
   <string name="open_mousepad">Даљински унос</string>
+  <string name="open_mousepad_tv">Даљински управљач телевизора</string>
+  <string name="mousepad_info">Померајте прст по екрану да бисте померали показивач миша. Тапните за клик или користите два/три прста за десни или средњи клик. Са два прста клизате. Притисните и држите за превлачење. Жироскопски миш можете укључити у поставкама прикључка</string>
+  <string name="mousepad_info_double_tap">Померајте прст по екрану да бисте померали показивач миша. Тапните за клик или користите два/три прста за десни или средњи клик. Са два прста клизате. Двапут тапните за превлачење. Жироскопски миш можете укључити у поставкама прикључка</string>
+  <string name="mousepad_info_no_gestures">Померајте прст по екрану да бисте померали показивач миша, тапните за клик.</string>
+  <string name="mousepad_keyboard_input_not_supported">Упарени уређај не подржава унос тастатуром</string>
+  <string name="mousepad_single_tap_settings_title">Радња за додир једним прстом</string>
   <string name="mousepad_double_tap_settings_title">Радња за додир са два прста</string>
   <string name="mousepad_triple_tap_settings_title">Радња за додир са три прста</string>
   <string name="mousepad_sensitivity_settings_title">Постави осетљивост додирника</string>
+  <string name="mousepad_mouse_buttons_title">Прикажи дугмад миша</string>
+  <string name="mousepad_acceleration_profile_settings_title">Постави убрзање показивача</string>
   <string name="mousepad_scroll_direction_title">Обрни смер клизања</string>
+  <string name="mousepad_scroll_sensitivity_title">Осетљивост клизања</string>
+  <string name="gyro_mouse_enabled_title">Укључи жироскопски миш</string>
+  <string name="gyro_mouse_sensitivity_title">Осетљивост жироскопа</string>
+  <string name="bigscreen_hide_mouse_input">Сакриј дугме за даљински унос мишем и тастатуром</string>
+  <string name="bigscreen_show_home_title">Прикажи дугме „Домаћи екран“</string>
+  <string name="bigscreen_show_back_title">Прикажи дугме „Назад“</string>
+  <string name="bigscreen_show_close_title">Прикажи дугме „Затвори“</string>
   <string-array name="mousepad_tap_entries">
-    <item>Left click</item>
-    <item>Right click</item>
-    <item>Middle click</item>
-    <item>Nothing</item>
+    <item>леви клик</item>
+    <item>десни клик</item>
+    <item>средњи клик</item>
+    <item>ништа</item>
   </string-array>
   <string-array name="mousepad_sensitivity_entries">
     <item>најспорије</item>
@@ -50,43 +95,122 @@
     <item>најбрже</item>
   </string-array>
   <string-array name="mousepad_acceleration_profile_entries">
-    <item>No Acceleration</item>
-    <item>Weakest</item>
-    <item>Weaker</item>
-    <item>Medium</item>
-    <item>Stronger</item>
-    <item>Strongest</item>
+    <item>без убрзања</item>
+    <item>најслабије</item>
+    <item>слабије</item>
+    <item>средње</item>
+    <item>јаче</item>
+    <item>најјаче</item>
   </string-array>
+  <string name="sendkeystrokes_send_to">Пошаљи притиске тастера на</string>
+  <string name="sendkeystrokes_textbox_hint">Пошаљи притиске тастера домаћину</string>
+  <string name="sendkeystrokes_disabled_toast">Слање притисака тастера је искључено — укључите га у поставкама</string>
+  <string name="sendkeystrokes_wrong_data">Лош МИМЕ тип — мора бити „text/x-keystrokes“</string>
+  <string name="sendkeystrokes_sent_text">„%1$s“ послато на уређај %2$s</string>
+  <string name="sendkeystrokes_pref_category_summary">Овај модул омогућава другим програмима да деле делове текста као притиске тастера, који се шаљу повезаном домаћину</string>
+  <string name="sendkeystrokes_pref_category_title">Слање притисака тастера</string>
+  <string name="sendkeystrokes_pref_enabled">Укључи слање притисака тастера</string>
+  <string name="sendkeystrokes_pref_enabled_summary">Ослушкуј податке МИМЕ типа „text/x-keystrokes“</string>
+  <string name="sendkeystrokes_safe_text_enabled">Одмах шаљи безбедан текст</string>
+  <string name="sendkeystrokes_safe_text_enabled_summary">Шаљи кратке нумеричке низове без потврде</string>
+  <string name="pref_plugin_mousepad_send_keystrokes">Пошаљи као притиске тастера</string>
+  <string name="mouse_receiver_plugin_description">Пријем даљинског померања миша</string>
+  <string name="mouse_receiver_plugin_name">Пријемник миша</string>
+  <string name="mouse_receiver_no_permissions">Да бисте даљински примали додирни унос, морате дати дозволе приступачности</string>
+  <string name="mouse_keyboard_receiver_service_description">Пријем даљинског померања миша и уноса тастатуром</string>
+  <string name="view_status_title">Стање</string>
+  <string name="battery_status_format">Батерија: %d%%</string>
+  <string name="battery_status_low_format">Батерија: %d%%, при крају</string>
+  <string name="battery_status_charging_format">Батерија: %d%%, пуни се</string>
   <string name="category_connected_devices">Повезани уређаји</string>
   <string name="category_not_paired_devices">Доступни уређаји</string>
   <string name="category_remembered_devices">Упамћени уређаји</string>
   <string name="device_menu_plugins">Поставке прикључака</string>
   <string name="device_menu_unpair">Распари</string>
   <string name="pair_new_device">Упари нов уређај</string>
+  <string name="cancel_pairing">Откажи упаривање</string>
   <string name="unknown_device">Непознат уређај</string>
+  <string name="unknown_sender">Непознат пошиљалац</string>
   <string name="error_not_reachable">Уређај није доступан</string>
   <string name="error_already_paired">Уређај је већ упарен</string>
   <string name="error_timed_out">Истекло је време</string>
+  <string name="error_clocks_not_match">Сатови уређаја нису синхронизовани</string>
   <string name="error_canceled_by_user">Корисник отказао</string>
   <string name="error_canceled_by_other_peer">Отказала друга страна</string>
   <string name="encryption_info_title">Подаци о шифровању</string>
+  <string name="my_device_fingerprint">СХА‑256 отисак сертификата вашег уређаја је:</string>
+  <string name="remote_device_fingerprint">СХА‑256 отисак сертификата удаљеног уређаја је:</string>
   <string name="pair_requested">Упаривање је тражено</string>
+  <string name="pair_succeeded">Упаривање је успело</string>
+  <string name="pairing_request_from">Захтев за упаривање са „%1s“</string>
+  <plurals name="incoming_file_title">
+    <item quantity="one">Примам %1$d фајл са %2$s</item>
+    <item quantity="few">Примам %1$d фајла са %2$s</item>
+    <item quantity="other">Примам %1$d фајлова са %2$s</item>
+  </plurals>
+  <plurals name="incoming_files_text">
+    <item quantity="one">(Фајл %2$d од %3$d): %1$s</item>
+    <item quantity="few">(Фајл %2$d од %3$d): %1$s</item>
+    <item quantity="other">(Фајл %2$d од %3$d): %1$s</item>
+  </plurals>
+  <plurals name="outgoing_file_title">
+    <item quantity="one">Шаљем %1$d фајл на %2$s</item>
+    <item quantity="few">Шаљем %1$d фајла на %2$s</item>
+    <item quantity="other">Шаљем %1$d фајлова на %2$s</item>
+  </plurals>
+  <plurals name="outgoing_files_text">
+    <item quantity="one">(Фајл %2$d од %3$d): %1$s</item>
+    <item quantity="few">(Фајл %2$d од %3$d): %1$s</item>
+    <item quantity="other">(Фајл %2$d од %3$d): %1$s</item>
+  </plurals>
+  <plurals name="received_files_title">
+    <item quantity="one">Примљен %2$d фајл са %1$s</item>
+    <item quantity="few">Примљена %2$d фајла са %1$s</item>
+    <item quantity="other">Примљено %2$d фајлова са %1$s</item>
+  </plurals>
+  <plurals name="received_files_fail_title">
+    <item quantity="one">Неуспео пријем фајлова са %1$s: %2$d од %3$d</item>
+    <item quantity="few">Неуспео пријем фајлова са %1$s: %2$d од %3$d</item>
+    <item quantity="other">Неуспео пријем фајлова са %1$s: %2$d од %3$d</item>
+  </plurals>
+  <plurals name="sent_files_title">
+    <item quantity="one">Послат %2$d фајл на %1$s</item>
+    <item quantity="few">Послата %2$d фајла на %1$s</item>
+    <item quantity="other">Послато %2$d фајлова на %1$s</item>
+  </plurals>
+  <plurals name="send_files_fail_title">
+    <item quantity="one">Неуспело слање фајлова на %1$s: %2$d од %3$d</item>
+    <item quantity="few">Неуспело слање фајлова на %1$s: %2$d од %3$d</item>
+    <item quantity="other">Неуспело слање фајлова на %1$s: %2$d од %3$d</item>
+  </plurals>
+  <string name="tap_to_open">Тапните да отворите</string>
   <string name="received_file_text">Тапните да отворите „%1s“</string>
+  <string name="cannot_create_file">Не могу да направим фајл %s</string>
   <string name="tap_to_answer">Тапните да одговорите</string>
+  <string name="left_click">Пошаљи леви клик</string>
   <string name="right_click">Пошаљи десни клик</string>
   <string name="middle_click">Пошаљи средњи клик</string>
   <string name="show_keyboard">Прикажи тастатуру</string>
+  <string name="show_mouse_and_keyboard">Прикажи миш и тастатуру</string>
   <string name="device_not_paired">Уређај није упарен</string>
+  <string name="pairing_missing_local_network_permission">Недостаје дозвола за приступ оближњим уређајима, програм неће радити.</string>
+  <string name="pairing_duplicate_names">Пажња: постоји више уређаја са истим именом.</string>
   <string name="request_pairing">Тражи упаривање</string>
   <string name="pairing_accept">Прихвати</string>
   <string name="pairing_reject">Одбаци</string>
+  <string name="pairing_explanation">Упаривањем два уређаја дајете им међусобан приступ. Упаривајте само своје уређаје.</string>
+  <string name="settings">Поставке</string>
   <string name="mpris_play">Пусти</string>
+  <string name="mpris_pause">Паузирај</string>
   <string name="mpris_previous">Претходно</string>
   <string name="mpris_rew">Премотај</string>
   <string name="mpris_ff">Брзо унапред</string>
   <string name="mpris_next">Следеће</string>
+  <string name="mpris_loop">Понављај</string>
+  <string name="mpris_shuffle">Промешај</string>
   <string name="mpris_volume">Јачина</string>
   <string name="mpris_time_settings_title">Напред/назад дугмад</string>
+  <string name="mpris_time_settings_summary">Подесите време прескакања за напред/назад дугмад</string>
   <string-array name="mpris_time_entries">
     <item>10 секунди</item>
     <item>20 секунди</item>
@@ -94,62 +218,280 @@
     <item>1 минут</item>
     <item>2 минута</item>
   </string-array>
+  <string name="mpris_notifications_explanation">Дозвола за обавештења потребна је за приказ удаљених медијума међу обавештењима</string>
+  <string name="mpris_notification_settings_title">Прикажи обавештења управљања медијумима</string>
+  <string name="mpris_notification_settings_summary">Омогућава управљање медија плејерима без отварања КДЕ‑конекције</string>
+  <string name="share_to">Дели…</string>
+  <string name="unreachable_device_dynamic_shortcut">%s (✕)</string>
+  <string name="unreachable_device_url_share_text">УРЛ‑ови подељени са недоступним уређајем биће му испоручени чим постане доступан.\n\n</string>
+  <string name="unreachable_share_toast">УРЛ ће бити подељен при следећем повезивању уређаја.</string>
+  <string name="protocol_version">Верзија протокола:</string>
   <string name="protocol_version_newer">Овај уређај користи новију верзију протокола</string>
   <string name="plugin_settings_with_name">%s — поставке</string>
   <string name="invalid_device_name">Неисправан назив уређаја</string>
   <string name="shareplugin_text_saved">Примљен текст, сачуван у клипборд</string>
   <string name="custom_devices_settings">Списак посебних уређаја</string>
+  <string name="custom_devices_settings_summary">Ручно додатих уређаја: %d</string>
   <string name="custom_device_list">Додај уређај по ИП адреси</string>
+  <string name="custom_device_deleted">Посебан уређај је обрисан</string>
+  <string name="custom_device_list_help">Ако ваш уређај није аутоматски откривен, можете додати његову ИП адресу или име домаћина кликом на дугме испод</string>
+  <string name="custom_device_fab_hint">Додај уређај</string>
+  <string name="undo">Опозови</string>
   <string name="share_notification_preference">Бучна обавештења</string>
   <string name="share_notification_preference_summary">Вибрирај и пусти звук кад примаш фајл</string>
   <string name="share_destination_customize">Прилагоди одредишну фасциклу</string>
   <string name="share_destination_customize_summary_disabled">Фајлови се смештају у Downloads</string>
   <string name="share_destination_customize_summary_enabled">Фајлови се смештају у фасциклу испод</string>
   <string name="share_destination_folder_preference">Одредишна фасцикла</string>
+  <string name="share">Подели</string>
+  <string name="share_received_file">Подели „%s“</string>
   <string name="filter_apps_info">Обавештења ће се синхронизовати за изабране апликације.</string>
+  <string name="show_notification_if_screen_off">Шаљи обавештења само кад је екран искључен</string>
+  <string name="add_device_dialog_title">Додај уређај</string>
+  <string name="add_device_hint">Име домаћина или ИП адреса</string>
+  <string name="sftp_preference_configured_storage_locations">Подешене локације складишта</string>
+  <string name="sftp_preference_add_storage_location_title">Додај локацију складишта</string>
+  <string name="sftp_preference_edit_storage_location">Уређивање локације складишта</string>
+  <string name="sftp_storage_preference_storage_location">Локација складишта</string>
+  <string name="sftp_storage_preference_storage_location_already_configured">Ова локација је већ подешена</string>
+  <string name="sftp_storage_preference_click_to_select">Кликните за избор</string>
+  <string name="sftp_storage_preference_display_name">Приказно име</string>
+  <string name="sftp_storage_preference_display_name_already_used">Ово приказно име се већ користи</string>
+  <string name="sftp_storage_preference_display_name_cannot_be_empty">Приказно име не може бити празно</string>
+  <string name="sftp_action_mode_menu_delete">Обриши</string>
+  <string name="sftp_no_storage_locations_configured">Нема подешених локација складишта</string>
+  <string name="sftp_saf_permission_explanation">Да бисте даљински приступали фајловима, морате подесити локације складишта</string>
+  <string name="sftp_manage_storage_permission_explanation">Да бисте омогућили даљински приступ фајловима на овом уређају, морате дозволити КДЕ‑конекцији да управља складиштем.</string>
+  <string name="sftp_missing_permission_error">Недостају дозволе: приступ фајл систему</string>
+  <string name="sftp_could_not_determine_ip">Не могу да одредим локалну ИП адресу</string>
   <string name="no_players_connected">Нисам нашао плејере</string>
   <string name="send_files">Пошаљи фајлове</string>
+  <string name="use_digitizer">Користи као графичку таблицу</string>
+  <string name="digitizer_draw_button">Цртај прстом</string>
+  <string name="digitizer_preference_title_hide_draw_button">Сакриј дугме за цртање</string>
+  <string name="digitizer_preference_summary_hide_draw_button">Потпуно скрива дугме за цртање, па цртање прстом постаје немогуће. Укључите ово само ако ваш уређај подржава унос оловком.</string>
+  <string name="digitizer_preference_title_draw_button_side">Страна дугмета „Цртај прстом“</string>
+  <string name="digitizer_preference_title_enable_exit_fullscreen_gesture">Укључи покрет за излазак из целог екрана</string>
+  <string name="digitizer_preference_summary_enable_exit_fullscreen_gesture">Ако је укључено, додир и држање прста на површини за цртање искључује режим целог екрана.</string>
   <string-array name="digitizer_preference_entries_draw_button_side">
-    <item>Top left</item>
-    <item>Top right</item>
-    <item>Bottom left</item>
-    <item>Bottom right</item>
+    <item>горе лево</item>
+    <item>горе десно</item>
+    <item>доле лево</item>
+    <item>доле десно</item>
   </string-array>
+  <string name="block_notification_contents">Блокирај садржај обавештења</string>
+  <string name="block_notification_images">Блокирај слике у обавештењима</string>
   <string name="pairing_title">Уређаји КДЕ‑конекције</string>
   <string name="pairing_description">Други уређаји на вашој мрежи на којима ради КДЕ‑конекција, појавиће се овде.</string>
   <string name="device_rename_title">Преименовање уређаја</string>
   <string name="device_rename_confirm">Преименуј</string>
   <string name="refresh">Освежи</string>
   <string name="unreachable_description">Овај упарени уређај није доступан. Проверите да ли је повезан на исту мрежу.</string>
+  <string name="unreachable_unpaired_description">Уређај није доступан ни упарен</string>
+  <string name="no_wifi">Нисте повезани на вај‑фај мрежу, па можда нећете видети ниједан уређај. Кликните овде да укључите вај‑фај.</string>
+  <string name="on_non_trusted_message">Нисте на поузданој мрежи: аутоматско откривање је искључено.</string>
   <string name="no_file_browser">Нема инсталираних прегледача фајлова.</string>
   <string name="pref_plugin_telepathy">Шаљи СМС</string>
   <string name="pref_plugin_telepathy_desc">Шаљите текстуалне поруке помоћу рачунара</string>
+  <string name="pref_plugin_telepathy_mms">Шаљи ММС</string>
   <string name="findmyphone_title">Нађи мој телефон</string>
   <string name="findmyphone_title_tablet">Нађи мој таблет</string>
+  <string name="findmyphone_title_tv">Нађи мој телевизор</string>
   <string name="findmyphone_description">Активира звоно уређаја како бисте га пронашли</string>
+  <string name="findmyphone_found">Нађен</string>
   <string name="open">Отвори</string>
   <string name="close">Затвори</string>
   <string name="plugins_need_permission">Неки прикључци траже дозволе да би радили (тапните за више информација):</string>
   <string name="permission_explanation">Овај прикључак тражи дозволе да би радио.</string>
+  <string name="all_permissions_granted">Све дозволе су дате 🎉</string>
   <string name="optional_permission_explanation">Морате дати допунске дозволе за активирање свих функција.</string>
   <string name="plugins_need_optional_permission">Неки прикључци имају деактивиране могућности због недостатка дозвола (тапните за више информација):</string>
+  <string name="share_optional_permission_explanation">Да бисте примали фајлове, морате дозволити приступ складишту</string>
+  <string name="share_notifications_explanation">Да бисте видели напредак слања и пријема фајлова, морате дозволити обавештења</string>
   <string name="telepathy_permission_explanation">За читање и писање СМС‑ова на рачунару морате дати дозволу за СМС.</string>
+  <string name="telephony_permission_explanation">Да бисте на рачунару видели телефонске позиве, морате дати дозволу за дневник позива и стање телефона</string>
   <string name="telephony_optional_permission_explanation">Да бисте видели име контакта уместо броја телефона морате дати приступ за контакте на телефону.</string>
+  <string name="contacts_permission_explanation">Да бисте делили контакте са рачунаром, морате дати дозволу за контакте</string>
+  <string name="contacts_per_device_confirmation">Контакти са телефона биће копирани на овај уређај, да би их могли користити СМС програм КДЕ‑конекције и други програми.</string>
+  <string name="select_ringtone">Избор звука звоњења</string>
+  <string name="telephony_pref_blocked_title">Блокирани бројеви</string>
+  <string name="telephony_pref_blocked_dialog_desc">Не приказуј позиве са ових бројева. Задајте један број по реду</string>
+  <string name="mpris_coverart_description">Омот текућег медијума</string>
+  <string name="presenter_fullscreen">Преко целог екрана</string>
+  <string name="presenter_exit">Изађи из презентације</string>
+  <string name="presenter_change_zoom">Промени увеличање</string>
+  <string name="presenter_show_timer">Прикажи штоперицу</string>
+  <string name="presenter_reset_timer">Ресетуј штоперицу</string>
+  <string name="presenter_zoom">Увеличање</string>
+  <string name="presenter_zoom_in">Увеличај</string>
+  <string name="presenter_zoom_out">Умањи</string>
+  <string name="presenter_lock_tip">Можете закључати уређај и тастерима за јачину звука прелазити на претходни/следећи слајд</string>
+  <string name="add_command">Додај наредбу</string>
+  <string name="addcommand_explanation">Нема регистрованих наредаба</string>
+  <string name="addcommand_explanation2">Нове наредбе можете да додате у системским поставкама КДЕ‑конекције</string>
+  <string name="add_command_description">Наредбе можете додати на површи</string>
+  <string name="pref_plugin_mprisreceiver">Управљање медија плејером</string>
+  <string name="pref_plugin_mprisreceiver_desc">Управљајте медија плејерима телефона са другог уређаја</string>
+  <string name="notification_channel_default">Остала обавештења</string>
+  <string name="notification_channel_persistent">Стални показатељ</string>
+  <string name="notification_channel_media_control">Управљање медијумима</string>
+  <string name="notification_channel_filetransfer">Долазни пренос фајла</string>
+  <string name="notification_channel_filetransfer_complete">Завршен долазни пренос фајла</string>
+  <string name="notification_channel_filetransfer_upload">Одлазни пренос фајла</string>
+  <string name="notification_channel_filetransfer_error">Грешка преноса фајла</string>
+  <string name="notification_channel_high_priority">Висок приоритет</string>
+  <string name="mpris_stop">Заустави текући плејер</string>
+  <string name="copy_url_to_clipboard">Копирај УРЛ у клипборд</string>
+  <string name="add_to_home_screen">Додај на домаћи екран</string>
+  <string name="clipboard_toast">Копирано у клипборд</string>
+  <string name="runcommand_notreachable">Уређај није доступан</string>
+  <string name="runcommand_notpaired">Уређај није упарен</string>
+  <string name="runcommand_nosuchdevice">Нема таквог уређаја</string>
+  <string name="runcommand_noruncommandplugin">Овај уређај нема укључен прикључак „Извршавање наредбе“</string>
+  <string name="runcommand_widget_no_device">Кликните на наслов да бисте изабрали уређај.</string>
+  <string name="runcommand_category_device_controls_title">Управљање уређајима</string>
+  <string name="runcommand_device_controls_summary">Ако ваш уређај подржава „Управљање уређајима“, наредбе које сте подесили појавиће се тамо.</string>
+  <string name="set_runcommand_name_as_title">set_runcommand_name_as_title</string>
+  <string name="runcommand_name_as_title_title">Прикажи име као наслов</string>
+  <string name="pref_plugin_findremotedevice">Нађи удаљени уређај</string>
+  <string name="pref_plugin_findremotedevice_desc">Активира звоно удаљеног уређаја</string>
+  <string name="ring">Зазвони</string>
+  <string name="pref_plugin_systemvolume">Јачина звука система</string>
+  <string name="pref_plugin_systemvolume_desc">Управљајте јачином звука система на удаљеном уређају</string>
+  <string name="mute">Утишај</string>
+  <string name="all">Све</string>
+  <string name="devices">Уређаји</string>
+  <string name="settings_rename">Назив уређаја</string>
+  <string name="settings_dark_mode">Тамна тема</string>
+  <string name="settings_export_logs">Извези дневнике КДЕ‑конекције</string>
+  <string name="settings_export_logs_text">Ствара фајл са подацима о извршавању, који могу помоћи у решавању проблема.</string>
+  <string name="settings_more_settings_title">Више поставки</string>
+  <string name="settings_more_settings_text">Поставке по уређају налазе се под „Поставке прикључака“ унутар уређаја.</string>
+  <string name="setting_persistent_notification">Прикажи стално обавештење</string>
+  <string name="setting_persistent_notification_oreo">Стално обавештење</string>
+  <string name="setting_persistent_notification_description">Тапните да укључите/искључите у поставкама обавештења</string>
+  <string name="extra_options">Додатне опције</string>
+  <string name="privacy_options">Опције приватности</string>
+  <string name="set_privacy_options">Подесите опције приватности</string>
+  <string name="block_contents">Блокирај садржај обавештења</string>
+  <string name="block_images">Блокирај слике у обавештењима</string>
+  <string name="notification_channel_receivenotification">Обавештења са других уређаја</string>
+  <string name="findmyphone_preference_title_flashlight">Трепћи батеријском лампом</string>
+  <string name="no_app_for_opening">Нема одговарајућег програма за отварање овог фајла</string>
+  <string name="remote_keyboard_service">Даљинска тастатура КДЕ‑конекције</string>
+  <string name="presenter_pointer">Показивач</string>
+  <string name="trusted_networks">Поуздане мреже</string>
+  <string name="trusted_networks_desc">Ограничи аутоматско откривање на познате мреже</string>
+  <string name="add_trusted_network">Додај %1s</string>
+  <string name="empty_trusted_networks_list_text">Још нисте додали ниједну поуздану мрежу</string>
+  <string name="allow_all_networks_text">Дозволи све</string>
+  <string name="location_permission_needed_title">Потребна је дозвола</string>
+  <string name="bluetooth_permission_needed_desc">КДЕ‑конекцији је потребна дозвола за повезивање са оближњим уређајима, како би уређаји упарени преко блутута били доступни у КДЕ‑конекцији.</string>
+  <string name="location_permission_needed_desc">КДЕ‑конекцији је потребна дозвола за локацију у позадини, да би се знало на коју сте вај‑фај мрежу повезани чак и кад је програм у позадини. Разлог је то што имена вај‑фај мрежа око вас могу послужити за утврђивање ваше локације, иако КДЕ‑конекција то не ради.</string>
+  <string name="mpris_open_url">Настави пуштање овде</string>
+  <string name="cant_open_url">Не могу да отворим УРЛ за наставак пуштања</string>
+  <string name="bigscreen_home">Домаћи екран</string>
+  <string name="bigscreen_close">Затвори</string>
+  <string name="bigscreen_up">Горе</string>
+  <string name="bigscreen_left">Лево</string>
+  <string name="bigscreen_select">Изабери</string>
+  <string name="bigscreen_right">Десно</string>
+  <string name="bigscreen_down">Доле</string>
+  <string name="bigscreen_back">Назад</string>
+  <string name="bigscreen_mic">Микрофон</string>
+  <string name="pref_plugin_bigscreen">Даљински управљач телевизора</string>
+  <string name="pref_plugin_bigscreen_desc">Користите уређај као даљински управљач за Плазму за велики екран</string>
+  <string name="bigscreen_optional_permission_explanation">Да бисте делили улаз микрофона са телефона, морате дати приступ звучном улазу телефона</string>
+  <string name="bigscreen_speech_extra_prompt">Говор</string>
+  <string name="message_reply_label">ОДГОВОРИ</string>
+  <string name="mark_as_read_label">ОЗНАЧИ КАО ПРОЧИТАНО</string>
+  <string name="user_display_name">Ви</string>
+  <string name="set_group_message_as_mms_title">Шаљи групни ММС</string>
+  <string name="set_long_text_as_mms_title">Шаљи дугачак текст као ММС</string>
+  <string name="convert_to_mms_after_title">Претвори у ММС</string>
   <string-array name="convert_to_mms_after_entries">
-    <item>After one message</item>
-    <item>After two messages</item>
-    <item>After three messages</item>
-    <item>After four messages</item>
-    <item>After five messages</item>
+    <item>после једне поруке</item>
+    <item>после две поруке</item>
+    <item>после три поруке</item>
+    <item>после четири поруке</item>
+    <item>после пет порука</item>
   </string-array>
+  <string name="theme_dialog_title">Избор теме</string>
   <string-array name="theme_list">
-    <item>Set by Battery Saver</item>
-    <item>Light</item>
-    <item>Dark</item>
+    <item>по уштеди батерије</item>
+    <item>светла</item>
+    <item>тамна</item>
   </string-array>
   <string-array name="theme_list_v28">
-    <item>System Default</item>
-    <item>Light</item>
-    <item>Dark</item>
+    <item>системски подразумевана</item>
+    <item>светла</item>
+    <item>тамна</item>
   </string-array>
+  <string name="report_bug">Пријави грешку</string>
+  <string name="donate">Донирај</string>
+  <string name="source_code">Изворни код</string>
+  <string name="licenses">Лиценце</string>
+  <string name="website">Веб сајт</string>
+  <string name="about">О програму</string>
+  <string name="authors">Аутори</string>
+  <string name="thanks_to">Захвалнице</string>
+  <string name="easter_egg">Ускршње јаје</string>
+  <string name="version">Верзија %s</string>
+  <string name="about_kde">О КДЕ‑у</string>
+  <string name="kde_be_free">КДЕ — ка слободи!</string>
+  <string name="kde">КДЕ</string>
+  <string name="konqi">Конки</string>
+  <string name="click_here_to_type">Тапните овде за куцање</string>
+  <string name="clear_compose">Очисти</string>
+  <string name="send_compose">Пошаљи</string>
+  <string name="compose_send_title">Састави и пошаљи</string>
+  <string name="open_compose_send">Састави текст</string>
+  <string name="double_tap_to_drag">Двапут тапните за превлачење</string>
+  <string name="hold_to_drag">Задржите за превлачење</string>
+  <string name="about_kde_about">&lt;h1&gt;О КДЕ‑у&lt;/h1&gt; &lt;p&gt;КДЕ је светска заједница софтверских инжењера, графичара, писаца, преводилаца и стваралаца посвећених развоју &lt;a href=https://www.gnu.org/philosophy/free-sw.html&gt;слободног софтвера&lt;/a&gt;. КДЕ ствара окружење површи Плазма, стотине програма и многе софтверске библиотеке које их подржавају.&lt;/p&gt; &lt;p&gt;КДЕ је заједнички подухват: ниједан ентитет не управља његовим смером ни производима. Уместо тога, радимо заједно на заједничком циљу — стварању најбољег слободног софтвера на свету. Сви су добродошли да се &lt;a href=https://community.kde.org/Get_Involved&gt;прикључе и допринесу&lt;/a&gt; КДЕ‑у, укључујући и вас.&lt;/p&gt; Посетите &lt;a href=https://www.kde.org/&gt;https://www.kde.org/&lt;/a&gt; за детаљније информације о заједници КДЕ‑а и софтверу који развијамо.</string>
+  <string name="about_kde_report_bugs_or_wishes">&lt;h1&gt;Пријавите грешке или жеље&lt;/h1&gt; &lt;p&gt;Софтвер увек може бити побољшан, и тим КДЕ‑а постојано ради на томе. Ипак, ви — корисник — морате известити програмере када нешто не ради како је очекивано, или може бити урађено на бољи начин.&lt;/p&gt; &lt;p&gt;КДЕ поседује систем за праћење грешака. Посетите &lt;a href=https://bugs.kde.org/&gt;https://bugs.kde.org/&lt;/a&gt; или употребите дугме „Пријави грешку“ на страници о програму да бисте пријавили грешку.&lt;/p&gt; Уколико имате предлог за побољшање, такође можете искористити систем за праћење грешака да региструјете своју жељу. Не заборавите да тада за озбиљност изаберете „Wishlist“ (списак жеља).</string>
+  <string name="about_kde_join_kde">&lt;h1&gt;Придружите се КДЕ‑у&lt;/h1&gt; &lt;p&gt;Не морате бити програмер да бисте постали члан тима КДЕ‑а. Можете се придружити језичким тимовима који преводе програмска сучеља. Можете цртати графику, теме, снимати звукове, или писати документацију. На вама је да одлучите!&lt;/p&gt; &lt;p&gt;Посетите &lt;a href=https://community.kde.org/Get_Involved&gt;https://community.kde.org/Get_Involved&lt;/a&gt; за детаље о неким пројектима у којима можете учествовати.&lt;/p&gt; Ако вам је потребно још информација или документације, посетите &lt;a href=https://techbase.kde.org/&gt;https://techbase.kde.org/&lt;/a&gt; и пронаћи ћете што вас занима.</string>
+  <string name="about_kde_support_kde">&lt;h1&gt;Подржите КДЕ&lt;/h1&gt; &lt;p&gt;Софтвер КДЕ‑а је доступан бесплатно, и то ће увек бити тако, али се у његово стварање улажу средства.&lt;/p&gt; &lt;p&gt;Ради подршке развоју, заједница КДЕ‑а је оформила КДЕ е.В., непрофитну организацију са седиштем у Немачкој. КДЕ е.В. представља заједницу КДЕ‑а у правним и финансијским питањима. Погледајте &lt;a href=https://ev.kde.org/&gt;https://ev.kde.org/&lt;/a&gt; за информације о КДЕ‑у е.В..&lt;/p&gt; &lt;p&gt;КДЕ‑у значе разноврсни видови подршке, укључујући и финансијску. Новчаним средствима покривамо издатке настале током доприношења, члановима и другима. Средства се такође користе за законску заштиту и организовање конференција и сусрета.&lt;/p&gt; &lt;p&gt;Желимо да вас подстакнемо да подржите КДЕ новчаном донацијом, на један од начина описаних на &lt;a href=https://www.kde.org/community/donations/&gt;https://www.kde.org/community/donations/&lt;/a&gt;.&lt;/p&gt; Унапред вам се захваљујемо на подршци.</string>
+  <string name="maintainer_and_developer">Одржавалац и програмер</string>
+  <string name="developer">Програмер</string>
+  <string name="apple_support">Подршка за МекОС. Ради на подршци за iOS</string>
+  <string name="bug_fixes_and_general_improvements">Исправке грешака и општа побољшања</string>
+  <string name="samoilenko_yuri_task">Изведба СФТП‑а, исправке грешака и општа побољшања</string>
+  <string name="aniket_kumar_task">Побољшања СМС прикључка</string>
+  <string name="alex_fiestas_task">Побољшања прикључка за контакте</string>
+  <string name="maxim_leshchenko_task">Побољшања корисничког сучеља и ова страница о програму</string>
+  <string name="holger_kaelberer_task">Прикључак даљинске тастатуре и исправке грешака</string>
+  <string name="saikrishna_arcot_task">Подршка за тастатуру у прикључку даљинског уноса, исправке грешака и општа побољшања</string>
+  <string name="shellwen_chen_task">Побољшана безбедност СФТП‑а, лакше одржавање пројекта, исправке грешака и општа побољшања</string>
+  <string name="everyone_else">Сви остали који су годинама доприносили КДЕ‑конекцији</string>
+  <string name="send_clipboard">Пошаљи клипборд</string>
+  <string name="tap_to_execute">Тапните да извршите</string>
+  <string name="plugin_stats">Статистика прикључака</string>
+  <string name="enable_bluetooth">Укључи блутут (бета)</string>
+  <string name="receive_notifications_permission_explanation">Обавештења морају бити дозвољена да бисте их примали са других уређаја</string>
+  <string name="findmyphone_notifications_explanation">Дозвола за обавештења потребна је да би телефон могао да звони кад је програм у позадини</string>
+  <string name="findmyphone_camera_explanation">Дозвола за камеру омогућава трептање батеријске лампе при тражењу телефона</string>
+  <string name="findmyphone_open_settings_for_camera">Дајте дозволу за камеру у поставкама програма да бисте користили батеријску лампу</string>
+  <string name="no_notifications">Обавештења су искључена, нећете добијати обавештења о долазним захтевима за упаривање.</string>
+  <string name="mpris_keepwatching">Настави пуштање</string>
+  <string name="mpris_keepwatching_settings_title">Настави пуштање</string>
+  <string name="mpris_keepwatching_settings_summary">Прикажи тихо обавештење за наставак пуштања на овом уређају после затварања медијума</string>
+  <string name="notification_channel_keepwatching">Наставак пуштања</string>
+  <string name="ping_result">Време пинга: %1$d ms</string>
+  <string name="ping_failed">Не могу да пингујем уређај</string>
+  <string name="ping_in_progress">Пингујем…</string>
+  <string name="device_host_invalid">Домаћин није исправан. Употребите исправно име домаћина, ИПв4 или ИПв6 адресу</string>
+  <string name="device_host_duplicate">Домаћин већ постоји на списку</string>
+  <string name="enable_fullscreen">Укључи режим целог екрана</string>
+  <string name="pref_presenter_enable_volume_keys_title">Тастери за јачину звука мењају слајдове</string>
+  <string name="pref_presenter_sensitivity_title">Осетљивост показивача</string>
+  <string name="pref_presenter_enable_volume_keys_summary">У стању приправности није подржано на верзијама Андроида од 13 до 15</string>
+  <string name="presenter_volume_keys_foreground_tip">Можете оставити екран укључен да бисте тастерима за јачину звука прелазили на претходни/следећи слајд</string>
+  <string name="presenter_volume_keys_tip">Можете оставити екран укључен или закључати уређај да бисте тастерима за јачину звука прелазили на претходни/следећи слајд</string>
+  <string name="runcommand_output_no_output_desc">Излаз наредби ће се појавити овде.</string>
+  <string name="runcommand_output_no_output">Нема извршених наредби</string>
+  <string name="runcommand_stop">Заустави текућу наредбу</string>
+  <string name="runcommand_clear_output">Очисти излаз</string>
+  <string name="pref_mpris_volume_control_title">Хардверски тастери за јачину звука</string>
+  <string name="pref_mpris_volume_control_summary">Управљајте јачином звука медијума на повезаном уређају хардверским дугмадима овог телефона</string>
 </resources>
