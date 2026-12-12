@@ -40,8 +40,7 @@ import org.kde.kdeconnect_tp.R
  * disconnected, blocking any interaction with what's below. Shows nothing while it's reachable.
  */
 @Composable
-fun DeviceDisconnectedOverlay(device: Device, modifier: Modifier = Modifier) {
-    val isReachable by device.isReachableFlow.collectAsStateWithLifecycle()
+fun DeviceDisconnectedOverlay(isReachable: Boolean, modifier: Modifier = Modifier) {
     if (isReachable) return
 
     Column(
@@ -83,7 +82,8 @@ fun CoordinatorLayout.addDeviceDisconnectedOverlay(device: Device) {
     val overlay = ComposeView(context).apply {
         setContent {
             KdeTheme(context) {
-                DeviceDisconnectedOverlay(device)
+                val isReachable by device.isReachableFlow.collectAsStateWithLifecycle()
+                DeviceDisconnectedOverlay(isReachable)
             }
         }
         // Draw on top of elevated views, like buttons

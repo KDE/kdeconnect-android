@@ -14,10 +14,12 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.toClipEntry
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
@@ -46,10 +48,14 @@ class RunCommandActivity : AppCompatActivity() {
 
         setContent {
             val clipboardManager = LocalClipboard.current
+            val deviceName by plugin.device.nameFlow.collectAsStateWithLifecycle()
+            val isReachable by plugin.device.isReachableFlow.collectAsStateWithLifecycle()
 
             RunCommandScreen(
                 plugin = plugin,
-                device = plugin.device,
+                deviceName = deviceName,
+                isReachable = isReachable,
+                canShowOutput = plugin.device.canSendPacketType(RunCommandPlugin.PACKET_TYPE_RUNCOMMAND_OUTPUT),
                 commandList = commandList,
                 onBackPressedDispatcher = onBackPressedDispatcher,
                 onCopyUrlToClipboard = {
