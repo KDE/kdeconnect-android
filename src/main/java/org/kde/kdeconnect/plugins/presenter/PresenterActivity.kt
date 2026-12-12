@@ -48,6 +48,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -119,7 +120,10 @@ class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPref
         prefs.registerOnSharedPreferenceChangeListener(this)
         applyPrefs()
 
-        setContent { PresenterScreen(plugin.device.name, plugin.device) }
+        setContent {
+            val deviceName by plugin.device.nameFlow.collectAsStateWithLifecycle()
+            PresenterScreen(deviceName, plugin.device)
+        }
         createMediaSession()
     }
 

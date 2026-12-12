@@ -25,7 +25,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.getSystemService
 import androidx.core.view.MenuProvider
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.Device
@@ -172,11 +176,15 @@ class DeviceFragment : BaseFragment<ActivityDeviceBinding>() {
         super.onViewCreated(view, savedInstanceState)
         binding.deviceView.setupBottomPadding()
         device?.apply {
-            setActionBarText(name)
             removePairingCallback(pairingCallback)
             addPairingCallback(pairingCallback)
             removePluginsChangedListener(pluginsChangedListener)
             addPluginsChangedListener(pluginsChangedListener)
+            viewLifecycleOwner.lifecycleScope.launch {
+                viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                    nameFlow.collect { setActionBarTitle(it) }
+                }
+            }
         } ?: run { // device is null
             Log.e(TAG, "Trying to display a device fragment but the device is not present")
             (activity as? MainActivity)?.onDeviceSelected(null)
