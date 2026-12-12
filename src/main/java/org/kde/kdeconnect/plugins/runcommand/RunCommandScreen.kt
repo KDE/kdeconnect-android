@@ -97,6 +97,7 @@ fun RunCommandScreen(
     }
 
     val isReachable by device.isReachableFlow.collectAsStateWithLifecycle()
+    val deviceName by device.nameFlow.collectAsStateWithLifecycle()
 
     val showOutputCard = commandList.isNotEmpty() &&
         device.canSendPacketType(RunCommandPlugin.PACKET_TYPE_RUNCOMMAND_OUTPUT)
@@ -106,7 +107,7 @@ fun RunCommandScreen(
             modifier = Modifier.safeDrawingPadding(),
             topBar = {
                 RunCommandAppBar(
-                    subTitle = device.name,
+                    subTitle = deviceName,
                     onBackPressedDispatcher = onBackPressedDispatcher,
                     showClearOutput = showOutputCard,
                     onClearOutput = { plugin.clearOutput() },

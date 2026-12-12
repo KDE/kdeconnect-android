@@ -6,6 +6,10 @@
 
 package org.kde.kdeconnect.plugins.mousepad
 
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.launch
 import android.content.Intent
 import android.content.SharedPreferences
 import android.hardware.Sensor
@@ -140,7 +144,11 @@ class MousePadActivity :
         plugin = KdeConnect.getInstance().getDevicePlugin<MousePadPlugin>(intent.getStringExtra(EXTRA_DEVICE_ID))
             ?: return finish()
         binding.root.addDeviceDisconnectedOverlay(plugin.device)
-        supportActionBar?.subtitle = plugin.device.name
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                plugin.device.nameFlow.collect { supportActionBar?.subtitle = it }
+            }
+        }
 
         window.decorView.isHapticFeedbackEnabled = true
 
