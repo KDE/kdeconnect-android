@@ -116,9 +116,12 @@ class KeyListenerView(
             // Since getDisplayLabel will always have a value, we have to check for special keys before
             val keyCharacter = event.displayLabel
             np["key"] = keyCharacter.toString().lowercase()
-        } else {
+        } else if (event.unicodeChar != 0) {
             // A normal key, but still not handled by the KeyInputConnection (happens with numbers)
             np["key"] = event.unicodeChar.toChar().toString()
+        } else {
+            // No character to send (eg: a modifier key on its own)
+            return true
         }
 
         sendKeyPressPacket(np)
