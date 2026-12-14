@@ -6,16 +6,20 @@
 
 package org.kde.kdeconnect.plugins.share
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.ActionBar
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.preference.PreferenceManager
 import org.kde.kdeconnect.BackgroundService
@@ -41,6 +45,18 @@ class ShareActivity : BaseActivity<ActivityShareBinding>() {
     private var uiDevices by mutableStateOf<List<DeviceUiModel>>(value = emptyList())
     private var intentHasUrl by mutableStateOf(value = false)
     private var shareStarted = false
+
+    // Sharing can be the first use of the app, before MainActivity asked for it
+    private val localNetworkPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                BackgroundService.ForceRefreshConnections(context = this)
+            }
+        }
+
+    private fun hasLocalNetworkPermission(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.CINNAMON_BUN
+            || ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_LOCAL_NETWORK) == PERMISSION_GRANTED
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         val inflater = menuInflater
@@ -150,6 +166,10 @@ class ShareActivity : BaseActivity<ActivityShareBinding>() {
                 )
             }
         }
+
+        if (savedInstanceState == null && !hasLocalNetworkPermission()) {
+            localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
+        }
     }
 
     override fun onStart() {
@@ -161,7 +181,8 @@ class ShareActivity : BaseActivity<ActivityShareBinding>() {
             deviceId = intent.getStringExtra(Intent.EXTRA_SHORTCUT_ID)
         }
 
-        if (deviceId != null) {
+        // Without the permission no device is reachable yet, so list them instead
+        if (deviceId != null && hasLocalNetworkPermission()) {
             shareToDeviceAndFinish(deviceId, intent)
         } else {
             KdeConnect.getInstance().addDeviceListChangedCallback("ShareActivity") {
