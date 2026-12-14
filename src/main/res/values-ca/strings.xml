@@ -472,7 +472,7 @@
   <string name="ping_result">S\'ha fet «ping» en %1$d mil·lisegons</string>
   <string name="ping_failed">No s\'ha pogut fer «ping» al dispositiu</string>
   <string name="ping_in_progress">S\'està fent «ping»…</string>
-  <string name="device_host_invalid">L\'ordinador no és vàlid. Useu un nom d\'ordinador, IPv4 o IPv6 vàlids</string>
+  <string name="device_host_invalid">L\'ordinador no és vàlid. Useu un nom d\'ordinador, IPv4 o IPv6 vàlid</string>
   <string name="device_host_duplicate">L\'ordinador ja existeix a la llista</string>
   <string name="enable_fullscreen">Activa la pantalla completa</string>
   <string name="pref_presenter_enable_volume_keys_title">Les tecles de volum canvien les dispositives</string>
