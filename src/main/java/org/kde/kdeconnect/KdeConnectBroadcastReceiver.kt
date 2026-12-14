@@ -5,12 +5,15 @@
  */
 package org.kde.kdeconnect
 
+import android.app.ActivityManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.wifi.WifiManager
+import android.os.Build
 import android.util.Log
+import androidx.core.content.getSystemService
 
 class KdeConnectBroadcastReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -24,6 +27,10 @@ class KdeConnectBroadcastReceiver : BroadcastReceiver() {
 
             Intent.ACTION_BOOT_COMPLETED -> {
                 Log.i("KdeConnect", "KdeConnectBroadcastReceiver")
+                if (wasForceStopped(context)) {
+                    Log.i("KdeConnect", "Not starting after a force stop")
+                    return
+                }
                 BackgroundService.Start(context)
             }
 
@@ -38,5 +45,15 @@ class KdeConnectBroadcastReceiver : BroadcastReceiver() {
 
             else -> Log.i("BroadcastReceiver", "Ignoring broadcast event: ${intent.action}")
         }
+    }
+
+    // Since Android 15, BOOT_COMPLETED is also sent when the app leaves the stopped state. After a force
+    // stop that happens right away, because the system always rebinds our NotificationListenerService.
+    private fun wasForceStopped(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            return false
+        }
+        val activityManager = context.getSystemService<ActivityManager>() ?: return false
+        return activityManager.getHistoricalProcessStartReasons(1).firstOrNull()?.wasForceStopped() == true
     }
 }
