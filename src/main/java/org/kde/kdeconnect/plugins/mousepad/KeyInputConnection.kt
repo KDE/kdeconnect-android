@@ -13,6 +13,22 @@ internal class KeyInputConnection(private val view: KeyListenerView, fullEditor:
 
     override fun commitText(text: CharSequence, newCursorPosition: Int): Boolean {
         view.sendChars(text)
+        // Committing replaces any composing text, which was never sent
+        editable?.clear()
+        return true
+    }
+
+    // Voice input shows partial results as composing text and then finishes it instead of
+    // committing it, so send whatever is being composed at that point.
+    override fun finishComposingText(): Boolean {
+        val content = editable ?: return super.finishComposingText()
+        val start = getComposingSpanStart(content)
+        val end = getComposingSpanEnd(content)
+        if (start != -1 && end != -1 && start != end) {
+            view.sendChars(content.subSequence(minOf(start, end), maxOf(start, end)))
+        }
+        super.finishComposingText()
+        content.clear()
         return true
     }
 
