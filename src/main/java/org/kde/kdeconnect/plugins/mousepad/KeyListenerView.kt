@@ -44,6 +44,12 @@ class KeyListenerView(
             ?.sendText(chars.toString())
     }
 
+    fun sendSpecialKey(keyCode: Int) {
+        val np = NetworkPacket(MousePadPlugin.PACKET_TYPE_MOUSEPAD_REQUEST)
+        np["specialKey"] = SpecialKeysMap.get(keyCode)
+        sendKeyPressPacket(np)
+    }
+
     private fun sendKeyPressPacket(np: NetworkPacket) {
         KdeConnect.getInstance().getDevicePlugin<MousePadPlugin>(deviceId)
             ?.sendPacket(np)
