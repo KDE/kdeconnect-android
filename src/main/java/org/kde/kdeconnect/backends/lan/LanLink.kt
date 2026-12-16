@@ -23,6 +23,7 @@ import org.kde.kdeconnect.backends.lan.LanLinkProvider.Companion.openServerSocke
 import org.kde.kdeconnect.extensions.closeSafe
 import org.kde.kdeconnect.helpers.LineTooLongException
 import org.kde.kdeconnect.helpers.ThreadHelper
+import org.kde.kdeconnect.helpers.TrustedDevices
 import org.kde.kdeconnect.helpers.readLineBounded
 import org.kde.kdeconnect.helpers.security.SslHelper.convertToSslSocket
 import java.io.BufferedInputStream
@@ -70,9 +71,14 @@ class LanLink(
             try {
                 val stream = BufferedInputStream(currentSocket.inputStream)
                 while (true) {
+                    val isTrusted = TrustedDevices.isTrustedDevice(context, deviceId)
+                    val maxSize = if (isTrusted) MAX_PACKET_SIZE else MAX_UNPAIRED_PACKET_SIZE
                     val packet: String = try {
-                        readLineBounded(stream, MAX_PACKET_SIZE)
-                    } catch (_: LineTooLongException) {
+                        readLineBounded(stream, maxSize)
+                    } catch (e: LineTooLongException) {
+                        if (!isTrusted) {
+                            throw e
+                        }
                         continue
                     } catch (_: SocketTimeoutException) {
                         continue
@@ -255,6 +261,7 @@ class LanLink(
     companion object {
         private const val TAG = "LanLink"
         private const val MAX_PACKET_SIZE: Int = 32 * 1024 * 1024
+        private const val MAX_UNPAIRED_PACKET_SIZE: Int = 64 * 1024
         private const val PAYLOAD_BUFFER_SIZE: Int = 256 * 1024
     }
 }
