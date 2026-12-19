@@ -401,11 +401,13 @@
     <item>Inställt för att spara batteri</item>
     <item>Ljus</item>
     <item>Mörk</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Systemstandard</item>
     <item>Ljus</item>
     <item>Mörk</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Rapportera fel</string>
   <string name="donate">Ge ett bidrag</string>

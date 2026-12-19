@@ -399,11 +399,13 @@
     <item>Valt av straumsparar</item>
     <item>Lyst</item>
     <item>Mørkt</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Systemstandard</item>
     <item>Lyst</item>
     <item>Mørk</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Meld frå om feil</string>
   <string name="donate">Gje pengegåve</string>

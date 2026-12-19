@@ -401,11 +401,13 @@
     <item>Ezarri bateria aurrezteko</item>
     <item>Argia</item>
     <item>Iluna</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Sistemako lehenetsia</item>
     <item>Argia</item>
     <item>Iluna</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Akats baten berri eman</string>
   <string name="donate">Egin dohaintza</string>

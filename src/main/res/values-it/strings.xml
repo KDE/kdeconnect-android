@@ -413,11 +413,13 @@
     <item>Impostato dal risparmio batteria</item>
     <item>Chiaro</item>
     <item>Scuro</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Predefinito di sistema</item>
     <item>Chiaro</item>
     <item>Scuro</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Segnala un errore</string>
   <string name="donate">Fai una donazione</string>

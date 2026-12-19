@@ -356,11 +356,13 @@
     <item>Agordita de Bateria Ŝparanto</item>
     <item>Lumo</item>
     <item>Mallumo</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Sistema Defaŭlto</item>
     <item>Lumo</item>
     <item>Mallumo</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Raporti Cimon</string>
   <string name="donate">Doni</string>

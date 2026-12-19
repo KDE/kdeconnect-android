@@ -405,11 +405,13 @@
     <item>由省電功能決定</item>
     <item>亮色</item>
     <item>暗色</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>系統預設值</item>
     <item>亮色</item>
     <item>暗色</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">回報問題</string>
   <string name="donate">贊助</string>

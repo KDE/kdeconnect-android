@@ -429,11 +429,13 @@
     <item>הגדרה על ידי חוסך בסוללה</item>
     <item>בהיר</item>
     <item>כהה</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>ברירת מחדל המערכת</item>
     <item>בהיר</item>
     <item>כהה</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">דיווח על תקלה</string>
   <string name="donate">תרומה</string>

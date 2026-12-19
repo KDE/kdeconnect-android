@@ -413,11 +413,13 @@
     <item>Pil Koruyucu tarafından ayarlandı</item>
     <item>Açık</item>
     <item>Koyu</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Sistem Varsayılanı</item>
     <item>Açık</item>
     <item>Koyu</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Hata Bildir</string>
   <string name="donate">Bağış yap</string>

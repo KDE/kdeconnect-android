@@ -283,11 +283,13 @@
     <item>დაყენებულია ელემენტის მომვლელის მიერ</item>
     <item>ღია</item>
     <item>ბნელი</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>სისტემის ნაგულისხმები</item>
     <item>ღია</item>
     <item>ბნელი</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">შეცდომის ანგარიში</string>
   <string name="donate">შემოწირულობა</string>

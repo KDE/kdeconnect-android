@@ -290,10 +290,12 @@
     <item>Määratud akusäästja poolt</item>
     <item>Hele</item>
     <item>Tume</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Süsteemi vaikeväärtus</item>
     <item>Hele</item>
     <item>Tume</item>
+    <item>Black</item>
   </string-array>
 </resources>

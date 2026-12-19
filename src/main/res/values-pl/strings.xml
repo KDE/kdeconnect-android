@@ -417,11 +417,13 @@
     <item>Ustaw przy oszczędzaniu energii</item>
     <item>Jasny</item>
     <item>Ciemny</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Zgodny z systemowym</item>
     <item>Jasny</item>
     <item>Ciemny</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Zgłoś błąd</string>
   <string name="donate">Darowizna</string>

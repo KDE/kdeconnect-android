@@ -334,11 +334,13 @@
     <item>Definido pela Poupança da Bateria</item>
     <item>Claro</item>
     <item>Escuro</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Predefinição do Sistema</item>
     <item>Claro</item>
     <item>Escuro</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Comunicar um Erro</string>
   <string name="donate">Doar</string>

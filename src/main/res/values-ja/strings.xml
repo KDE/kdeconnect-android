@@ -366,11 +366,13 @@
     <item>バッテリセーバによる設定</item>
     <item>ライト</item>
     <item>ダーク</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>デフォルト</item>
     <item>ライト</item>
     <item>ダーク</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">バグを報告</string>
   <string name="donate">寄付</string>

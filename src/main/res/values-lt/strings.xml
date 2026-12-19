@@ -340,11 +340,13 @@
     <item>Nustatytas akumuliatoriaus energijos taupymo</item>
     <item>Šviesus</item>
     <item>Tamsus</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Sistemos numatytasis</item>
     <item>Šviesus</item>
     <item>Tamsus</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Pranešti apie programos klaidą</string>
   <string name="donate">Paaukoti</string>

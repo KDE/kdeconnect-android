@@ -344,11 +344,13 @@
     <item>Batareyaya Qənaət tərəfindən təyin edilr</item>
     <item>İşıqlı</item>
     <item>Qaranlıq</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Standart Sistem</item>
     <item>İşıqlı</item>
     <item>Qaranlıq</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Xəta hesabatı</string>
   <string name="donate">Maddi Dəstək</string>

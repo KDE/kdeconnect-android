@@ -413,11 +413,13 @@
     <item>Establert per l\'estalvi de bateria</item>
     <item>Clar</item>
     <item>Fosc</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Predeterminat del sistema</item>
     <item>Clar</item>
     <item>Fosc</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Informeu d\'un error</string>
   <string name="donate">Donació de diners</string>

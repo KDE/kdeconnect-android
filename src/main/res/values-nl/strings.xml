@@ -413,11 +413,13 @@
     <item>Op batterijbesparing instellen</item>
     <item>Licht</item>
     <item>Donker</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Systeemstandaard</item>
     <item>Licht</item>
     <item>Donker</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Bug rapporteren</string>
   <string name="donate">Doneren</string>

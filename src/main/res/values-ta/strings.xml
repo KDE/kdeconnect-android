@@ -344,11 +344,13 @@
     <item>மின்கல சேமிப்பை பொறுத்து அமை</item>
     <item>வெளிர்ந்தது</item>
     <item>கருமையானது</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>இயங்குதள இயல்பிருப்பு</item>
     <item>வெளிர்ந்தது</item>
     <item>கருமையானது</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">பிழையை தெரிவி</string>
   <string name="donate">நன்கொடை அளி</string>

@@ -393,11 +393,13 @@
     <item>Stabilită de economizorul de acumulator</item>
     <item>Luminoasă</item>
     <item>Întunecată</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Implicit de sistem</item>
     <item>Luminoasă</item>
     <item>Întunecată</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Raportează defect</string>
   <string name="donate">Donează</string>

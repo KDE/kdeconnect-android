@@ -364,11 +364,13 @@
     <item>Зададено от Пестене на батерията</item>
     <item>Лек</item>
     <item>Тъмно</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Системни настройки по подразбиране</item>
     <item>Слаб</item>
     <item>Тъмна</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Подаване на сигнал за грешка</string>
   <string name="donate">Дарение</string>

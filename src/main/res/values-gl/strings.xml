@@ -362,11 +362,13 @@
     <item>Definir polo aforrador de batería</item>
     <item>Claro</item>
     <item>Escuro</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Predeterminado do sistema</item>
     <item>Claro</item>
     <item>Escuro</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Informar dun fallo</string>
   <string name="donate">Doar</string>

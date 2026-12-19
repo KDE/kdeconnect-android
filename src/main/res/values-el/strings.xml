@@ -318,11 +318,13 @@
     <item>Ρύθμιση με την εξοικονόμηση μπαταρίας</item>
     <item>Φωτεινό</item>
     <item>Σκούρο</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Προκαθορισμένο συστήματος</item>
     <item>Φωτεινό</item>
     <item>Σκούρο</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Αναφορά σφάλματος</string>
   <string name="donate">Δωρεές</string>

@@ -319,11 +319,13 @@
     <item>Atur berdasarkan Hemat Baterai</item>
     <item>Terang</item>
     <item>Gelap</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Sistem Default</item>
     <item>Terang</item>
     <item>Gelap</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Laporkan Kutu</string>
   <string name="donate">Donasi</string>

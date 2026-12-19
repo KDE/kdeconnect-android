@@ -402,11 +402,13 @@
     <item>배터리 세이버에 의해 설정됨</item>
     <item>밝음</item>
     <item>어두움</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>시스템 기본값</item>
     <item>밝음</item>
     <item>어두움</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">버그 보고</string>
   <string name="donate">기부하기</string>

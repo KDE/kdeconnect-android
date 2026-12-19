@@ -429,11 +429,13 @@
     <item>Встановлена зберігачем акумулятора</item>
     <item>Світла</item>
     <item>Темна</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Типова для системи</item>
     <item>Світла</item>
     <item>Темна</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Повідомити про ваду</string>
   <string name="donate">Підтримати фінансово</string>

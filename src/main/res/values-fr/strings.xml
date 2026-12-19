@@ -413,11 +413,13 @@
     <item>Défini par l\'économiseur de batterie</item>
     <item>Clair</item>
     <item>Sombre</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Valeur par défaut du système</item>
     <item>Clair</item>
     <item>Sombre</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Signaler un bogue</string>
   <string name="donate">Faire un don</string>

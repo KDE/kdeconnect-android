@@ -181,11 +181,13 @@
     <item>Fixate per le sparnio de batteria</item>
     <item>Legier</item>
     <item>Obscur</item>
+    <item>Black</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Predefinite de systema</item>
     <item>Legier</item>
     <item>Obscur</item>
+    <item>Black</item>
   </string-array>
   <string name="report_bug">Reporta Bug</string>
   <string name="donate">Dona</string>
