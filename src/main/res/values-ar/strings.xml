@@ -445,13 +445,13 @@
     <item>معينة بواسطة حافظ البطارية</item>
     <item>فاتح</item>
     <item>مظلمة</item>
-    <item>Black</item>
+    <item>أسود</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>مبدئيات النظام</item>
     <item>فاتح</item>
     <item>مظلم</item>
-    <item>Black</item>
+    <item>أسود</item>
   </string-array>
   <string name="report_bug">أبلغ عن علة</string>
   <string name="donate">تبرّع</string>
