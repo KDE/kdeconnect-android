@@ -75,6 +75,9 @@ class MdnsDiscovery {
             handler.postDelayed(stopDiscoveryRunnable, DISCOVERY_TIMEOUT_MILLIS)
             try {
                 mNsdManager.discoverServices(SERVICE_TYPE, NsdManager.PROTOCOL_DNS_SD, listener)
+            } catch (e: SecurityException) {
+                Log.w(TAG, "Couldn't start MDNS discovery: ${e.message}")
+                clearDiscovery(listener)
             } catch (e: RuntimeException) {
                 clearDiscovery(listener)
                 throw e
@@ -125,8 +128,13 @@ class MdnsDiscovery {
                 Log.w(TAG, "Couldn't start announcing via MDNS: ${e.message}")
                 return
             }
-            registrationListener = createRegistrationListener()
-            mNsdManager.registerService(serviceInfo, NsdManager.PROTOCOL_DNS_SD, registrationListener)
+            val listener = createRegistrationListener()
+            try {
+                mNsdManager.registerService(serviceInfo, NsdManager.PROTOCOL_DNS_SD, listener)
+                registrationListener = listener
+            } catch (e: SecurityException) {
+                Log.w(TAG, "Couldn't start announcing via MDNS: ${e.message}")
+            }
         }
     }
 

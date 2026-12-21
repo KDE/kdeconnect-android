@@ -97,7 +97,7 @@ class MdnsDiscoveryTest {
     @Test
     fun synchronousStartExceptionReleasesLockAndAllowsRetry() {
         every { nsd.discoverServices(any<String>(), any(), any<NsdManager.DiscoveryListener>()) } throws SecurityException("denied")
-        assertThrows(SecurityException::class.java) { discovery.startDiscovering() }
+        discovery.startDiscovering()
         assertFalse(held)
         advance(30)
         verify(exactly = 0) { nsd.stopServiceDiscovery(any()) }
