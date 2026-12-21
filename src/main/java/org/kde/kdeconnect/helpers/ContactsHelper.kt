@@ -63,7 +63,7 @@ object ContactsHelper {
                     return PhoneNumberLookupResult(name, photoId)
                 }
             }
-        } catch (ignore: Exception) {
+        } catch (_: Exception) {
         }
         return PhoneNumberLookupResult()
     }
@@ -149,12 +149,9 @@ object ContactsHelper {
 
         val databaseValues = accessContactsDatabase(context, projection, null, null, null)
 
-        val timestamps: Map<uID, Long> = databaseValues.keys.associateWith { contactId ->
-            val data = databaseValues[contactId]!!
-            data[ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP]!!.toLong()
+        return databaseValues.mapValues { [_, data] ->
+            data[ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP]?.toLongOrNull() ?: 0L
         }
-
-        return timestamps
     }
 
     /**
@@ -167,29 +164,24 @@ object ContactsHelper {
      */
     @Throws(ContactNotFoundException::class)
     fun getContactTimestamp(context: Context, contactID: uID): Long {
-        val projection =
-            arrayOf(uID.COLUMN, ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP)
+        val projection = arrayOf(uID.COLUMN, ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP)
         val selection = uID.COLUMN + " = ?"
         val selectionArgs = arrayOf(contactID.toString())
 
-        val databaseValue =
-            accessContactsDatabase(context, projection, selection, selectionArgs, null)
+        val databaseValue = accessContactsDatabase(context, projection, selection, selectionArgs, null)
 
         if (databaseValue.isEmpty()) {
             throw ContactNotFoundException("Querying for contact with id $contactID returned no results.")
         }
 
         if (databaseValue.size != 1) {
-            Log.w(
-                TAG,
-                "Received an improper number of return values from the database in getContactTimestamp: ${databaseValue.size}"
-            )
+            Log.w(TAG, "Received an improper number of return values from the database in getContactTimestamp: ${databaseValue.size}")
         }
 
-        val timestamp =
-            databaseValue[contactID]!![ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP]!!.toLong()
+        val data = databaseValue[contactID]
+            ?: throw ContactNotFoundException("Query returned contacts but not with the expected ID: $contactID")
 
-        return timestamp
+        return data[ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP]?.toLongOrNull() ?: 0L
     }
 
     /**
@@ -208,10 +200,10 @@ object ContactsHelper {
         selection: String?,
         selectionArgs: Array<String>?,
         sortOrder: String?
-    ): Map<uID, Map<String, String>> {
+    ): Map<uID, Map<String, String?>> {
         val contactsUri = ContactsContract.Contacts.CONTENT_URI
 
-        val toReturn = HashMap<uID, Map<String, String>>()
+        val toReturn = HashMap<uID, Map<String, String?>>()
 
         context.contentResolver.query(
             contactsUri,
@@ -222,10 +214,15 @@ object ContactsHelper {
         ).use { contactsCursor ->
             if (contactsCursor != null && contactsCursor.moveToFirst()) {
                 do {
-                    val requestedData: MutableMap<String, String> = HashMap()
-
                     val uIDIndex = contactsCursor.getColumnIndexOrThrow(uID.COLUMN)
-                    val uID = uID(contactsCursor.getString(uIDIndex)!!)
+                    val lookupKey: String? = contactsCursor.getString(uIDIndex)
+                    if (lookupKey == null) {
+                        Log.w(TAG, "Got a contact without a lookup key, skipping it")
+                        continue
+                    }
+                    val uID = uID(lookupKey)
+
+                    val requestedData: MutableMap<String, String?> = HashMap()
 
                     // For each column, collect the data from that column
                     for (column in projection) {
@@ -237,7 +234,7 @@ object ContactsHelper {
                             continue
                         }
                         // Since we might be getting various kinds of data, Object is the best we can do
-                        val data = contactsCursor.getString(index)
+                        val data: String? = contactsCursor.getString(index)
 
                         requestedData[column] = data
                     }
