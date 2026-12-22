@@ -1,0 +1,11 @@
+1.37.8:
+- Fix remote filesystem access
+- Add a black theme
+
+1.37.7:
+- Remote keyboard: Fix wrong keys being sent in non-QWERTY layouts
+- Remote keyboard: Fix input from Google Voice Typing
+- Remote keyboard: Fix backspace on SwiftKey
+- Remote keyboard: Fix input not working after a special key was pressed
+- Remote mouse: Ignore the gyroscope while touching the screen
+- File share: Fix files being sent with the wrong date from certain photo apps
