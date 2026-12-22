@@ -15,7 +15,6 @@ import androidx.core.content.edit
 import androidx.fragment.app.DialogFragment
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.ContactsHelper
-import org.kde.kdeconnect.helpers.ContactsHelper.ContactNotFoundException
 import org.kde.kdeconnect.helpers.ContactsHelper.VCardBuilder
 import org.kde.kdeconnect.helpers.ContactsHelper.uID
 import org.kde.kdeconnect.helpers.ThreadHelper
@@ -85,16 +84,14 @@ class ContactsPlugin : Plugin() {
      *
      * @param vcard vcard to apply metadata to
      * @param uID   uID to which the vcard corresponds
-     * @throws ContactNotFoundException If the given ID for some reason does not match a contact
+     * @param timestamp last-changed timestamp of the contact
      * @return The same VCard as was passed in, but now with KDE Connect-specific fields
      */
-    @Throws(ContactNotFoundException::class)
-    private fun addVCardMetadata(vcard: VCardBuilder, uID: uID): VCardBuilder {
+    private fun addVCardMetadata(vcard: VCardBuilder, uID: uID, timestamp: Long): VCardBuilder {
         // Append the device ID line
         // Unclear if the deviceID forms a valid name per the vcard spec. Worry about that later..
         vcard.appendLine("X-KDECONNECT-ID-DEV-${device.deviceId}", uID.toString())
 
-        val timestamp: Long = ContactsHelper.getContactTimestamp(context, uID)
         vcard.appendLine("REV", timestamp.toString())
 
         return vcard
@@ -136,6 +133,8 @@ class ContactsPlugin : Plugin() {
             return
         }
 
+        // Fetch all timestamps with a single query instead of one query per contact
+        val uIDsToTimestamps: Map<uID, Long> = ContactsHelper.getAllContactTimestamps(context)
         val uIDsToVCards: Sequence<Pair<uID, VCardBuilder>> = ContactsHelper.getVCardsForContactIDs(context, storedUIDs)
 
         val reply = NetworkPacket(PACKET_TYPE_CONTACTS_RESPONSE_VCARDS).apply {
@@ -143,15 +142,16 @@ class ContactsPlugin : Plugin() {
             // The sequence is lazy: each VCardBuilder becomes garbage as soon as it's been turned into a String, so only one is alive at a time
             val uIDsAsStrings = mutableListOf<String>()
             for ((uID: uID, vcard: VCardBuilder) in uIDsToVCards) {
-                try {
-                    val vcardWithMetadata = addVCardMetadata(vcard, uID)
-                    // Store this as a valid uID
-                    uIDsAsStrings.add(uID.toString())
-                    // Add the uid -> vcard pairing to the packet
-                    set(uID.toString(), vcardWithMetadata.toString())
-                } catch (_: ContactNotFoundException) {
+                val timestamp = uIDsToTimestamps[uID]
+                if (timestamp == null) {
                     Log.e("ContactsPlugin", "handleRequestVCardsByUIDs failed to find contact with uID $uID")
+                    continue
                 }
+                val vcardWithMetadata = addVCardMetadata(vcard, uID, timestamp)
+                // Store this as a valid uID
+                uIDsAsStrings.add(uID.toString())
+                // Add the uid -> vcard pairing to the packet
+                set(uID.toString(), vcardWithMetadata.toString())
             }
             set(PACKET_UIDS_KEY, uIDsAsStrings)
         }

@@ -6,7 +6,6 @@
  */
 package org.kde.kdeconnect.helpers
 
-import android.content.ContentResolver
 import android.content.Context
 import android.net.Uri
 import android.provider.ContactsContract
@@ -154,103 +153,19 @@ object ContactsHelper {
      * @return map of contact uID to last-modified timestamp.
      */
     fun getAllContactTimestamps(context: Context): Map<uID, Long> {
-        val projection =
-            arrayOf(uID.COLUMN, ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP)
-
-        val databaseValues = accessContactsDatabase(context, projection, null, null, null)
-
-        return databaseValues.mapValues { [_, data] ->
-            data[ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP]?.toLongOrNull() ?: 0L
-        }
-    }
-
-    /**
-     * Get the last-modified timestamp for the specified contact.
-     *
-     * @param context [android.content.Context] running the request.
-     * @param contactID contact uID to read.
-     * @throws ContactNotFoundException if the given ID for some reason does not match a contact.
-     * @return last-modified timestamp of the contact.
-     */
-    @Throws(ContactNotFoundException::class)
-    fun getContactTimestamp(context: Context, contactID: uID): Long {
         val projection = arrayOf(uID.COLUMN, ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP)
-        val selection = uID.COLUMN + " = ?"
-        val selectionArgs = arrayOf(contactID.toString())
-
-        val databaseValue = accessContactsDatabase(context, projection, selection, selectionArgs, null)
-
-        if (databaseValue.isEmpty()) {
-            throw ContactNotFoundException("Querying for contact with id $contactID returned no results.")
-        }
-
-        if (databaseValue.size != 1) {
-            Log.w(TAG, "Received an improper number of return values from the database in getContactTimestamp: ${databaseValue.size}")
-        }
-
-        val data = databaseValue[contactID]
-            ?: throw ContactNotFoundException("Query returned contacts but not with the expected ID: $contactID")
-
-        return data[ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP]?.toLongOrNull() ?: 0L
-    }
-
-    /**
-     * Return a mapping of contact IDs to a map of the requested data from the Contacts database.
-     *
-     * @param context [android.content.Context] running the request.
-     * @param projection list of column names to extract, defined in [ContactsContract.Contacts], must contain [uID.COLUMN].
-     * @param selection parameterizable filter to use with the [ContentResolver] query.
-     * @param selectionArgs parameters for selection.
-     * @param sortOrder sort order to request from the [ContentResolver] query.
-     * @return map of contact uIDs to desired values, which are a mapping of column names to the data contained there.
-     */
-    private fun accessContactsDatabase(
-        context: Context,
-        projection: Array<String>,
-        selection: String?,
-        selectionArgs: Array<String>?,
-        sortOrder: String?
-    ): Map<uID, Map<String, String?>> {
-        val contactsUri = ContactsContract.Contacts.CONTENT_URI
-
-        val toReturn = HashMap<uID, Map<String, String?>>()
-
-        context.contentResolver.query(
-            contactsUri,
-            projection,
-            selection,
-            selectionArgs,
-            sortOrder
-        ).use { contactsCursor ->
-            if (contactsCursor != null && contactsCursor.moveToFirst()) {
-                do {
-                    val uIDIndex = contactsCursor.getColumnIndexOrThrow(uID.COLUMN)
-                    val lookupKey: String? = contactsCursor.getString(uIDIndex)
-                    if (lookupKey == null) {
-                        Log.w(TAG, "Got a contact without a lookup key, skipping it")
-                        continue
-                    }
-                    val uID = uID(lookupKey)
-
-                    val requestedData: MutableMap<String, String?> = HashMap()
-
-                    // For each column, collect the data from that column
-                    for (column in projection) {
-                        val index = contactsCursor.getColumnIndex(column)
-                        if (index == -1) {
-                            // This contact didn't have the requested column? Something is very wrong.
-                            // If you are experiencing this, please open a bug report indicating how you got here
-                            Log.e(TAG, "Got a contact which does not have a requested column")
-                            continue
-                        }
-                        // Since we might be getting various kinds of data, Object is the best we can do
-                        val data: String? = contactsCursor.getString(index)
-
-                        requestedData[column] = data
-                    }
-
-                    toReturn[uID] = requestedData
-                } while (contactsCursor.moveToNext())
+        val toReturn = HashMap<uID, Long>()
+        context.contentResolver.query(ContactsContract.Contacts.CONTENT_URI, projection, null, null, null)?.use { cursor ->
+            val uIDIndex = cursor.getColumnIndexOrThrow(uID.COLUMN)
+            val timestampIndex = cursor.getColumnIndexOrThrow(ContactsContract.Contacts.CONTACT_LAST_UPDATED_TIMESTAMP)
+            while (cursor.moveToNext()) {
+                val lookupKey: String? = cursor.getString(uIDIndex)
+                if (lookupKey == null) {
+                    Log.w(TAG, "Got a contact without a lookup key, skipping it")
+                    continue
+                }
+                val timestamp = if (cursor.isNull(timestampIndex)) 0L else cursor.getLong(timestampIndex)
+                toReturn[uID(lookupKey)] = timestamp
             }
         }
         return toReturn
@@ -339,14 +254,5 @@ object ContactsHelper {
              */
             const val COLUMN: String = ContactsContract.Contacts.LOOKUP_KEY
         }
-    }
-
-    /**
-     * Exception to indicate that a specified contact was not found.
-     */
-    class ContactNotFoundException : Exception {
-        constructor(contactId: uID) : super("Unable to find contact with ID $contactId")
-
-        constructor(message: String?) : super(message)
     }
 }
