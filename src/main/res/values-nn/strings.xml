@@ -28,7 +28,7 @@
   <string name="pref_plugin_remotekeyboard_ime">Tastatatur-mottakar (via Android-tastatur)</string>
   <string name="pref_plugin_remotekeyboard_accessibility">Tastatatur-mottakar (via tilgjengelegheit)</string>
   <string name="pref_plugin_remotekeyboard_desc">Ta imot tastetrykk frå eksterne einingar</string>
-  <string name="pref_plugin_mpris">Mediekontrollar</string>
+  <string name="pref_plugin_mpris">Medieavspelingsstyring</string>
   <string name="pref_plugin_mpris_desc">Gje fjernkontroll til mediespelarar</string>
   <string name="pref_plugin_runcommand">Køyr kommando</string>
   <string name="pref_plugin_runcommand_desc">Utløys fjernkommandoar frå telefonen eller nettbrettet</string>
@@ -54,7 +54,7 @@
   <string name="no_permissions">Du må gje tilgang til lesing av varslingar</string>
   <string name="no_permission_mprisreceiver">Du må gje tilgang til varslingar for å kunne kontrollera mediespelarar</string>
   <string name="send_ping">Send pingsignal</string>
-  <string name="open_mpris_controls">Mediekontroll</string>
+  <string name="open_mpris_controls">Medieavspelingsstyring</string>
   <string name="remotekeyboard_editing_only_title">Handter eksterne tastetrykk berre ved redigering</string>
   <string name="remotekeyboard_not_connected">Det finst ikkje noko verksamt tastatursamband (må setjast opp i KDE Connect)</string>
   <string name="remotekeyboard_connected">Eksternt tastatursamband er verksamt</string>
@@ -314,7 +314,7 @@
   <string name="pref_plugin_mprisreceiver_desc">Kontroller mediespelarar på telefonen din frå ei anna eining</string>
   <string name="notification_channel_default">Andre varslingar</string>
   <string name="notification_channel_persistent">Evigvarande varsling</string>
-  <string name="notification_channel_media_control">Mediestyring</string>
+  <string name="notification_channel_media_control">Medieavspelingsstyring</string>
   <string name="notification_channel_filetransfer">Innkommande filoverføring</string>
   <string name="notification_channel_filetransfer_complete">Innkommande filoverføring fullført</string>
   <string name="notification_channel_filetransfer_upload">Utgåande filoverføring</string>
