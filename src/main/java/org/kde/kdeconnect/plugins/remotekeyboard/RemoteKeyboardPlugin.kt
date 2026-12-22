@@ -135,7 +135,7 @@ class RemoteKeyboardPlugin : Plugin() {
 
     private fun handleKey(np: NetworkPacket): Boolean {
         val key = np.getString("key")
-        val sKey = np.getInt("specialKey")
+        val sKey = np.getInt("specialKey", 0)
 
         if (key == "" && sKey == 0) {
             return false
