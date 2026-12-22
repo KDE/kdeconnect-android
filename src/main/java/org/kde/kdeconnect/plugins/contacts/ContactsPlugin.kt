@@ -92,7 +92,8 @@ class ContactsPlugin : Plugin() {
         // Unclear if the deviceID forms a valid name per the vcard spec. Worry about that later..
         vcard.appendLine("X-KDECONNECT-ID-DEV-${device.deviceId}", uID.toString())
 
-        vcard.appendLine("REV", timestamp.toString())
+        // Not REV: that must be a date-time per the vCard spec, and the desktop and GSConnect read this field
+        vcard.appendLine("X-KDECONNECT-TIMESTAMP", timestamp.toString())
 
         return vcard
     }
