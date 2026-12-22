@@ -12,6 +12,7 @@ import kotlinx.serialization.json.put
 import org.junit.Assert
 import org.junit.Test
 import org.kde.kdeconnect.NetworkPacket.Companion.unserialize
+import java.io.ByteArrayOutputStream
 import java.security.cert.Certificate
 
 class NetworkPacketTest {
@@ -63,6 +64,24 @@ class NetworkPacketTest {
         val noPayload = NetworkPacket("com.test").serialize()
         Assert.assertFalse(noPayload.contains("payloadSize"))
         Assert.assertFalse(noPayload.contains("payloadTransferInfo"))
+    }
+
+    @Test
+    fun testSerializeTo() {
+        val np = NetworkPacket("com.test")
+        np["name"] = "J\u00f6rg \u4f60\u597d"
+        np["list"] = listOf("a", "b")
+
+        val out = ByteArrayOutputStream()
+        np.serializeTo(out)
+        val serialized = out.toString(Charsets.UTF_8.name())
+        Assert.assertTrue(serialized.endsWith("}\n"))
+        Assert.assertEquals(1, serialized.count { it == '\n' })
+
+        val np2 = unserialize(serialized)
+        Assert.assertEquals("com.test", np2.type)
+        Assert.assertEquals("J\u00f6rg \u4f60\u597d", np2.getString("name"))
+        Assert.assertEquals(listOf("a", "b"), np2.getStringList("list"))
     }
 
     @Test

@@ -28,7 +28,6 @@ import org.kde.kdeconnect.helpers.readLineBounded
 import org.kde.kdeconnect.helpers.security.SslHelper.convertToSslSocket
 import java.io.BufferedInputStream
 import java.io.IOException
-import java.io.OutputStream
 import java.net.InetSocketAddress
 import java.net.ServerSocket
 import java.net.Socket
@@ -46,6 +45,8 @@ class LanLink(
 ) : BaseLink(context, linkProvider) {
 
     override val name = "LanLink"
+
+    private val writeLock = Any()
 
     override fun disconnect() {
         Log.i(TAG, "Disconnect socket: ${socket.hashCode()}")
@@ -126,9 +127,10 @@ class LanLink(
 
             // Send body of the network packet
             try {
-                val writer: OutputStream = socket.outputStream
-                writer.write(np.serialize().toByteArray(Charsets.UTF_8))
-                writer.flush()
+                // Lock so packets sent from different threads don't interleave
+                synchronized(writeLock) {
+                    np.serializeTo(socket.outputStream)
+                }
             } catch (e: Exception) {
                 disconnect() // main socket is broken, disconnect
                 server?.closeSafe()

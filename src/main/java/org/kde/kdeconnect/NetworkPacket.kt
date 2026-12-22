@@ -14,11 +14,15 @@ import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.encodeToStream
 import org.kde.kdeconnect.extensions.closeSafe
 import org.kde.kdeconnect.helpers.JsonHelper.json
+import java.io.BufferedOutputStream
 import java.io.ByteArrayInputStream
 import java.io.Closeable
+import java.io.IOException
 import java.io.InputStream
+import java.io.OutputStream
 import java.net.Socket
 
 class NetworkPacket private constructor(
@@ -203,21 +207,42 @@ class NetworkPacket private constructor(
         return has(key)
     }
 
-    @Throws(SerializationException::class)
-    fun serialize(): String {
+    private fun toSerializedPacket(): SerializedPacket {
         val hasPayload = hasPayload()
-        val serialized = SerializedPacket(
+        return SerializedPacket(
             id = System.currentTimeMillis(),
             type = type,
             body = JsonObject(mBody),
             payloadSize = if (hasPayload) payload!!.payloadSize else null,
             payloadTransferInfo = if (hasPayload) payloadTransferInfo else null,
         )
+    }
+
+    @Throws(SerializationException::class)
+    fun serialize(): String {
         try {
-            return json.encodeToString(serialized) + "\n"
+            return json.encodeToString(toSerializedPacket()) + "\n"
         } catch (e : OutOfMemoryError) {
             throw RuntimeException("OOM serializing packet of type $type", e)
         }
+    }
+
+    /**
+     * Writes the packet followed by a newline to [out], without building it in memory first.
+     * If this throws, part of the packet may have been written already, so the stream should be closed.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    @Throws(SerializationException::class, IOException::class)
+    fun serializeTo(out: OutputStream) {
+        // Buffer, or each small chunk would be sent as its own TLS record or Bluetooth frame
+        val buffered = BufferedOutputStream(out)
+        try {
+            json.encodeToStream(toSerializedPacket(), buffered)
+        } catch (e : OutOfMemoryError) {
+            throw RuntimeException("OOM serializing packet of type $type", e)
+        }
+        buffered.write('\n'.code)
+        buffered.flush()
     }
 
     val payloadSize: Long

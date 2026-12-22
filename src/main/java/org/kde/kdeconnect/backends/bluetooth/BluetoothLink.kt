@@ -84,10 +84,14 @@ class BluetoothLink(
         (linkProvider as BluetoothLinkProvider).disconnectedLink(this, remoteAddress)
     }
 
+    private val writeLock = Any()
+
     @Throws(SerializationException::class, IOException::class)
     private fun sendMessage(np: NetworkPacket) {
-        val message = np.serialize().toByteArray(Charsets.UTF_8)
-        output.write(message)
+        // Lock so packets sent from different threads don't interleave
+        synchronized(writeLock) {
+            np.serializeTo(output)
+        }
     }
 
     @WorkerThread
@@ -103,7 +107,12 @@ class BluetoothLink(
                     put("uuid", JsonPrimitive(transferUuid.toString()))
                 }
             }
-            sendMessage(np)
+            try {
+                sendMessage(np)
+            } catch (e: Exception) {
+                disconnect() // part of the packet may have been written
+                throw e
+            }
             if (transferUuid != null) {
                 try {
                     connection.getChannelOutputStream(transferUuid).use { payloadStream ->
