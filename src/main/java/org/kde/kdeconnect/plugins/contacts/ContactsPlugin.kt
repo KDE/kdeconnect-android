@@ -136,10 +136,11 @@ class ContactsPlugin : Plugin() {
             return
         }
 
-        val uIDsToVCards: Map<uID, VCardBuilder> = ContactsHelper.getVCardsForContactIDs(context, storedUIDs)
+        val uIDsToVCards: Sequence<Pair<uID, VCardBuilder>> = ContactsHelper.getVCardsForContactIDs(context, storedUIDs)
 
         val reply = NetworkPacket(PACKET_TYPE_CONTACTS_RESPONSE_VCARDS).apply {
             // ContactsHelper.getVCardsForContactIDs(..) is allowed to reply without some of the requested uIDs if they were not in the database, so update our list
+            // The sequence is lazy: each VCardBuilder becomes garbage as soon as it's been turned into a String, so only one is alive at a time
             val uIDsAsStrings = mutableListOf<String>()
             for ((uID: uID, vcard: VCardBuilder) in uIDsToVCards) {
                 try {

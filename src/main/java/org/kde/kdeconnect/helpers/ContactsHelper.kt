@@ -103,10 +103,11 @@ object ContactsHelper {
      *
      * @param context [android.content.Context] running the request.
      * @param ids collection of uIDs to look up.
-     * @return map of uIDs to the corresponding VCard.
+     * @return lazy sequence of uIDs paired with the corresponding VCard. Each VCard is only read
+     * when the sequence reaches it, so callers that consume it one by one never hold every VCard in memory.
      */
-    private fun getVCardsSlow(context: Context, ids: Collection<uID>): Map<uID, VCardBuilder> {
-        return ids.mapNotNull { id ->
+    private fun getVCardsSlow(context: Context, ids: Collection<uID>): Sequence<Pair<uID, VCardBuilder>> {
+        return ids.asSequence().mapNotNull { id ->
             val lookupKey = id.toString()
             val vcardURI =
                 Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_VCARD_URI, lookupKey)
@@ -117,13 +118,22 @@ object ContactsHelper {
                         Log.w("Contacts", "ContentResolver did not give us a stream for the VCard for uID $id")
                         return@mapNotNull null
                     }
-                    id to VCardBuilder(input.bufferedReader().readText())
+                    val vcard = StringBuilder()
+                    input.reader().use { reader ->
+                        val buffer = CharArray(DEFAULT_BUFFER_SIZE)
+                        while (true) {
+                            val read = reader.read(buffer)
+                            if (read < 0) break
+                            vcard.appendRange(buffer, 0, read)
+                        }
+                    }
+                    id to VCardBuilder(vcard)
                 }
             } catch (e: Exception) {
                 Log.e("Contacts", "Exception while fetching vcards", e)
                 null
             }
-        }.toMap()
+        }
     }
 
     /**
@@ -131,9 +141,9 @@ object ContactsHelper {
      *
      * @param context [android.content.Context] running the request.
      * @param ids collection of raw contact IDs to look up.
-     * @return map of raw contact IDs to the corresponding VCard.
+     * @return lazy sequence of raw contact IDs paired with the corresponding VCard.
      */
-    fun getVCardsForContactIDs(context: Context, ids: Collection<uID>): Map<uID, VCardBuilder> {
+    fun getVCardsForContactIDs(context: Context, ids: Collection<uID>): Sequence<Pair<uID, VCardBuilder>> {
         return getVCardsSlow(context, ids)
     }
 
@@ -254,14 +264,17 @@ object ContactsHelper {
      * The main similarity is the usage of .toString() to produce the finalized VCard and the
      * usage of .appendLine(String, String) to add stuff to the vcard.
      *
-     * @param vcard the vcard to build upon.
+     * @param vcardBody the vcard to build upon. It is taken over (and modified) rather than copied,
+     * so the caller must not use it afterwards.
      */
-    class VCardBuilder internal constructor(vcard: String) {
-        private val vcardBody: StringBuilder = StringBuilder(
-            // Remove the end tag. We will add it back on in .toString()
+    class VCardBuilder internal constructor(private val vcardBody: StringBuilder) {
+        init {
+            // Remove the end tag in place. We will add it back on in .toString()
             // Throws if VCARD_END is missing, so a malformed vcard fails closed rather than being silently accepted.
-            vcard.substring(0, vcard.indexOf(VCARD_END))
-        )
+            val endIndex = vcardBody.indexOf(VCARD_END)
+            require(endIndex >= 0) { "VCard is missing $VCARD_END" }
+            vcardBody.setLength(endIndex)
+        }
 
         /**
          * Appends one line with a given property name and value.
@@ -287,7 +300,13 @@ object ContactsHelper {
          *
          * @return the VCard in standard VCard format.
          */
-        override fun toString(): String = vcardBody.toString() + VCARD_END
+        override fun toString(): String {
+            // Temporarily append the end tag so the final String is produced with a single copy,
+            // instead of copying the body and then copying it again to concatenate VCARD_END.
+            val bodyLength = vcardBody.length
+            vcardBody.append(VCARD_END)
+            return vcardBody.toString().also { vcardBody.setLength(bodyLength) }
+        }
 
         companion object {
             const val VCARD_END: String = "END:VCARD" // Written to terminate the vcard
