@@ -137,26 +137,51 @@ class ContactsPlugin : Plugin() {
         val uIDsToTimestamps: Map<uID, Long> = ContactsHelper.getAllContactTimestamps(context)
         val uIDsToVCards: Sequence<Pair<uID, VCardBuilder>> = ContactsHelper.getVCardsForContactIDs(context, storedUIDs)
 
-        val reply = NetworkPacket(PACKET_TYPE_CONTACTS_RESPONSE_VCARDS).apply {
-            // ContactsHelper.getVCardsForContactIDs(..) is allowed to reply without some of the requested uIDs if they were not in the database, so update our list
-            // The sequence is lazy: each VCardBuilder becomes garbage as soon as it's been turned into a String, so only one is alive at a time
-            val uIDsAsStrings = mutableListOf<String>()
-            for ((uID: uID, vcard: VCardBuilder) in uIDsToVCards) {
-                val timestamp = uIDsToTimestamps[uID]
-                if (timestamp == null) {
-                    Log.e("ContactsPlugin", "handleRequestVCardsByUIDs failed to find contact with uID $uID")
-                    continue
-                }
-                val vcardWithMetadata = addVCardMetadata(vcard, uID, timestamp)
-                // Store this as a valid uID
-                uIDsAsStrings.add(uID.toString())
-                // Add the uid -> vcard pairing to the packet
-                set(uID.toString(), vcardWithMetadata.toString())
-            }
-            set(PACKET_UIDS_KEY, uIDsAsStrings)
+        // ContactsHelper.getVCardsForContactIDs(..) is allowed to reply without some of the requested uIDs if they were not in the database,
+        // so we build our own list of the uIDs actually sent.
+        // The sequence is lazy: each VCardBuilder becomes garbage as soon as it's been turned into a String, so only one is alive at a time.
+        // To bound memory use (and stay below the receiver's maximum packet size), the reply is split into several packets when needed.
+        // Each packet is sent (blocking) before the next one is built, so at most one packet's worth of vCards is held in memory.
+        var uIDsAsStrings = mutableListOf<String>()
+        var reply = NetworkPacket(PACKET_TYPE_CONTACTS_RESPONSE_VCARDS)
+        var replySize = 0
+
+        fun sendReply(): Boolean {
+            reply[PACKET_UIDS_KEY] = uIDsAsStrings
+            return device.sendPacketBlocking(reply)
         }
 
-        device.sendPacket(reply)
+        for ((uID: uID, vcard: VCardBuilder) in uIDsToVCards) {
+            val timestamp = uIDsToTimestamps[uID]
+            if (timestamp == null) {
+                Log.e("ContactsPlugin", "handleRequestVCardsByUIDs failed to find contact with uID $uID")
+                continue
+            }
+            val uIDString = uID.toString()
+            val vcardString = addVCardMetadata(vcard, uID, timestamp).toString()
+
+            // Rough estimate of the serialized size: vCards are mostly ASCII (photos are base64), and
+            // the margin below the desktop's limit absorbs JSON escaping and multibyte characters.
+            // The uID appears twice: as the key and in the uids list.
+            val entrySize = vcardString.length + 2 * uIDString.length
+            if (uIDsAsStrings.isNotEmpty() && replySize + entrySize > MAX_VCARDS_PACKET_SIZE) {
+                if (!sendReply()) {
+                    // Most likely the device disconnected, don't waste time reading the rest of the vCards
+                    Log.w("ContactsPlugin", "handleRequestVCardsByUIDs failed to send a packet, aborting")
+                    return
+                }
+                uIDsAsStrings = mutableListOf()
+                reply = NetworkPacket(PACKET_TYPE_CONTACTS_RESPONSE_VCARDS)
+                replySize = 0
+            }
+
+            uIDsAsStrings.add(uIDString)
+            reply[uIDString] = vcardString
+            replySize += entrySize
+        }
+
+        // Always send the last packet, even if empty, so the other end gets a reply
+        sendReply()
     }
 
     override fun onPacketReceived(np: NetworkPacket): Boolean = when (np.type) {
@@ -180,6 +205,13 @@ class ContactsPlugin : Plugin() {
 
     companion object {
         private const val PACKET_UIDS_KEY: String = "uids"
+
+        /**
+         * Approximate maximum size of the vCards in a single response packet, in characters.
+         * The desktop drops packets over 32MB, so leave a generous margin since we only estimate the size.
+         * A single vCard bigger than this is still sent, alone in its own packet.
+         */
+        private const val MAX_VCARDS_PACKET_SIZE: Int = 20 * 1024 * 1024
 
         /**
          * Used to request the device send the unique ID of every contact
