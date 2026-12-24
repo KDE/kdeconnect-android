@@ -129,7 +129,7 @@ object SMSHelper {
         }
         val smsSelectionArgs: MutableList<String> = ArrayList(2)
         smsSelectionArgs.add(startTimestamp.toString())
-        val mmsSelectionArgs: MutableList<String> = ArrayList(2)
+        val mmsSelectionArgs: MutableList<String> = ArrayList(3)
         mmsSelectionArgs.add((startTimestamp / 1000).toString())
         if (threadID != null) {
             selection += " AND " + Message.THREAD_ID + " = ?"
@@ -146,12 +146,23 @@ object SMSHelper {
             sortOrder,
             numberToGet
         )
+
+        // If we already have enough SMSes, any MMS older than all of them would be dropped below.
+        // Don't fetch those, since parsing an MMS is slow and generating thumbnails uses a lot of memory.
+        var mmsSelection = selection
+        if (numberToGet != null && allMessages.size >= numberToGet) {
+            allMessages.minOfOrNull { it.date }?.let { oldestSmsTimestamp ->
+                mmsSelection += " AND " + Message.DATE + " >= ?"
+                mmsSelectionArgs.add((oldestSmsTimestamp / 1000).toString())
+            }
+        }
+
         allMessages.addAll(
             getMessages(
                 Telephony.Mms.CONTENT_URI,
                 context,
                 allMmsColumns,
-                selection,
+                mmsSelection,
                 mmsSelectionArgs.toTypedArray<String>(),
                 sortOrder,
                 numberToGet
