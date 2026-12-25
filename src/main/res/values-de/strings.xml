@@ -15,15 +15,19 @@
   <string name="pref_plugin_digitizer_desc">Verwenden Sie ihr Gerät als druckempfindliches Grafiktablett</string>
   <string name="pref_plugin_sftp">Dateisystemzugriff</string>
   <string name="pref_plugin_sftp_desc">Ermöglicht den verbundenen Geräten das Durchsuchen des Dateisystems dieses Geräts</string>
-  <string name="pref_plugin_clipboard">Abgleich der Zwischenablage</string>
+  <string name="pref_plugin_clipboard">Synchronisierung der Zwischenablage</string>
   <string name="pref_plugin_clipboard_desc">Den Inhalt der Zwischenablage teilen</string>
   <string name="pref_plugin_clipboard_sent">Zwischenablage versendet</string>
+  <string name="clipboard_preference_title_skip_sensitive">Sensible Inhalte der Zwischenablage überspringen</string>
+  <string name="clipboard_preference_summary_skip_sensitive">Passwörter oder andere als sensibel markierte Inhalte nicht automatisch synchronisieren</string>
   <string name="pref_plugin_mousepad">Ferneingabe</string>
   <string name="pref_plugin_mousepad_desc_nontv">Verwenden Sie Ihr Telefon oder Tablet als Touchpad und Tastatur</string>
   <string name="pref_plugin_mousepad_desc_tv">Verwenden Sie Ihr Telefon oder Tablet als TV-Fernbedienung</string>
   <string name="pref_plugin_presenter">Präsentationsfernbedienung</string>
   <string name="pref_plugin_presenter_desc">Verwenden Sie Ihr Gerät zum Folienwechsel in einer Präsentation</string>
-  <string name="pref_plugin_remotekeyboard_desc">Tasteneingaben entfernter Geräte empfangen</string>
+  <string name="pref_plugin_remotekeyboard_ime">Tastaturempfänger (über Android-Tastatur)</string>
+  <string name="pref_plugin_remotekeyboard_accessibility">Tastaturempfänger (über Eingabehilfen)</string>
+  <string name="pref_plugin_remotekeyboard_desc">Tasteneingaben ferner Geräte empfangen</string>
   <string name="pref_plugin_mpris">Medienkontrolle</string>
   <string name="pref_plugin_mpris_desc">Die Medienwiedergabe verbundener Geräte steuern</string>
   <string name="pref_plugin_runcommand">Befehl ausführen</string>
@@ -45,17 +49,22 @@
   <string name="sad_ok">OK :(</string>
   <string name="cancel">Abbrechen</string>
   <string name="open_settings">Einstellungen öffnen</string>
+  <string name="open_accessibility_settings">Eingabehilfen-Einstellungen öffnen</string>
+  <string name="open_input_settings">Tastatureinstellungen öffnen</string>
   <string name="no_permissions">Sie müssen die Berechtigung zum Zugriff auf Benachrichtigungen erteilen</string>
   <string name="no_permission_mprisreceiver">Um die Medienwiedergabe steuern zu können, müssen Sie Zugriff auf die Benachrichtigungen gewähren</string>
+  <string name="no_permissions_remotekeyboard_ime">Um Tasteneingaben empfangen zu können, muss die KDE-Connect-Tastatur als Android-Eingabemethode aktiviert werden</string>
+  <string name="no_permissions_remotekeyboard_accessibility">Um Tasteneingaben empfangen zu können, müssen Sie Eingabehilfen-Berechtigungen gewähren</string>
   <string name="send_ping">Ping senden</string>
   <string name="open_mpris_controls">Medienkontrolle</string>
   <string name="remotekeyboard_editing_only_title">Entfernte Tasteneingaben nur empfangen, wenn ein Textfeld ausgewählt ist</string>
-  <string name="remotekeyboard_not_connected">Es besteht keine Verbindung zu einer entfernten Tastatur. Bitte stellen Sie eine Verbindung in KDE Connect her.</string>
-  <string name="remotekeyboard_connected">Verbindung zu entfernter Tastatur ist aktiv</string>
-  <string name="remotekeyboard_multiple_connections">Es besteht mehr als eine Verbindung zu einer entfernten Tastatur. Um Ihre Konfiguration anzupassen, wählen Sie bitte ein Gerät aus</string>
+  <string name="remotekeyboard_not_connected">Es besteht keine Verbindung zu einer fernen Tastatur. Bitte stellen Sie eine Verbindung in KDE Connect her.</string>
+  <string name="remotekeyboard_connected">Verbindung zu ferner Tastatur ist aktiv</string>
+  <string name="remotekeyboard_multiple_connections">Es besteht mehr als eine Verbindung zu einer fernen Tastatur. Um Ihre Konfiguration anzupassen, wählen Sie bitte ein Gerät aus</string>
   <string name="open_mousepad">Ferneingabe</string>
   <string name="open_mousepad_tv">TV-Fernbedienung</string>
   <string name="mousepad_info">Bewegen Sie Ihren Finger über den Bildschirm, um den Mauszeiger zu bewegen. Tippen Sie auf den Bildschirm, um einen Klick zu simulieren und verwenden Sie entsprechend zwei/drei Finger für einen Rechts-/Mittelklick. Verwenden Sie zwei Finger, um zu scrollen und einen langen Druck für „Ziehen und Ablegen“. Gyroskop-Maus-Funktionen können Sie in den Modul-Einstellungen aktivieren.</string>
+  <string name="mousepad_info_double_tap">Bewegen Sie Ihren Finger über den Bildschirm, um den Mauszeiger zu bewegen. Tippen Sie auf den Bildschirm, um einen Klick zu simulieren und verwenden Sie zwei/drei Finger für einen Rechts-/Mittelklick. Verwenden Sie zwei Finger, um zu scrollen und tippen Sie doppelt für „Ziehen und Ablegen“. Gyroskop-Maus-Funktionen können Sie in den Modul-Einstellungen aktivieren.</string>
   <string name="mousepad_info_no_gestures">Bewegen Sie den Finger auf dem Bildschirm, um den Mauszeiger zu bewegen. Tippen Sie, um zu klicken.</string>
   <string name="mousepad_keyboard_input_not_supported">Das gekoppelte Gerät unterstützt keine Tasteneingaben</string>
   <string name="mousepad_single_tap_settings_title">Aktion für Tippen mit einem Finger festlegen</string>
@@ -68,9 +77,10 @@
   <string name="mousepad_scroll_sensitivity_title">Bildlaufgeschwindigkeit</string>
   <string name="gyro_mouse_enabled_title">Gyroskop-Maus aktivieren</string>
   <string name="gyro_mouse_sensitivity_title">Gyroskop-Empfindlichkeit</string>
-  <string name="bigscreen_hide_mouse_input">Knopf für entfernte Maus- und Tastatureingaben ausblenden</string>
+  <string name="bigscreen_hide_mouse_input">Knopf für ferne Maus- und Tastatureingaben ausblenden</string>
   <string name="bigscreen_show_home_title">Home-Knopf anzeigen</string>
   <string name="bigscreen_show_back_title">Zurück-Knopf anzeigen</string>
+  <string name="bigscreen_show_close_title">„Schließen“-Knopf anzeigen</string>
   <string-array name="mousepad_tap_entries">
     <item>Linksklick</item>
     <item>Rechtsklick</item>
@@ -104,8 +114,10 @@
   <string name="sendkeystrokes_safe_text_enabled">Sicheren Text sofort senden</string>
   <string name="sendkeystrokes_safe_text_enabled_summary">Kurze Ziffernfolgen ohne Bestätigung senden</string>
   <string name="pref_plugin_mousepad_send_keystrokes">Als Tasteneingaben senden</string>
-  <string name="mouse_receiver_plugin_description">Entfernte Mausbewegungen empfangen</string>
+  <string name="mouse_receiver_plugin_description">Ferne Mausbewegungen empfangen</string>
   <string name="mouse_receiver_plugin_name">Maus-Empfänger</string>
+  <string name="mouse_receiver_no_permissions">Um ferne Touch-Eingaben zu empfangen, müssen Sie Eingabehilfen-Berechtigungen gewähren</string>
+  <string name="mouse_keyboard_receiver_service_description">Ferne Mausbewegungen und Tastatureingaben empfangen</string>
   <string name="view_status_title">Status</string>
   <string name="battery_status_format">Akku: %d%%</string>
   <string name="battery_status_low_format">Akku: %d%% Niedriger Ladestand</string>
@@ -118,6 +130,7 @@
   <string name="pair_new_device">Neues Gerät koppeln</string>
   <string name="cancel_pairing">Kopplung abbrechen</string>
   <string name="unknown_device">Unbekanntes Gerät</string>
+  <string name="unknown_sender">Unbekannter Sender</string>
   <string name="error_not_reachable">Gerät nicht erreichbar</string>
   <string name="error_already_paired">Gerät bereits gekoppelt</string>
   <string name="error_timed_out">Zeitüberschreitung</string>
@@ -172,6 +185,7 @@
   <string name="show_keyboard">Tastatur anzeigen</string>
   <string name="show_mouse_and_keyboard">Maus und Tastatur anzeigen</string>
   <string name="device_not_paired">Gerät nicht gekoppelt</string>
+  <string name="pairing_missing_local_network_permission">Die Berechtigung, auf Geräte in der Nähe zuzugreifen, fehlt. Die App wird nicht funktionieren.</string>
   <string name="pairing_duplicate_names">Achtung: Es gibt mehrere Geräte mit dem gleichen Namen.</string>
   <string name="request_pairing">Kopplung anfordern</string>
   <string name="pairing_accept">Annehmen</string>
@@ -196,7 +210,7 @@
     <item>1 Minute</item>
     <item>2 Minuten</item>
   </string-array>
-  <string name="mpris_notifications_explanation">Die Berechtigung für Benachrichtigungen ist notwendig, um entfernte Medien im Benachrichtigungsfenster anzuzeigen.</string>
+  <string name="mpris_notifications_explanation">Die Berechtigung für Benachrichtigungen ist notwendig, um ferne Medien im Benachrichtigungsfenster anzuzeigen.</string>
   <string name="mpris_notification_settings_title">Benachrichtigung zur Medienkontrolle anzeigen</string>
   <string name="mpris_notification_settings_summary">Die Steuerung der Medienwiedergabe auch dann erlauben, wenn KDE Connect nicht geöffnet ist</string>
   <string name="share_to">Teilen mit …</string>
@@ -223,7 +237,7 @@
   <string name="share_destination_folder_preference">Zielordner</string>
   <string name="share">Teilen</string>
   <string name="share_received_file">„%s“ teilen</string>
-  <string name="filter_apps_info">Benachrichtigungen der ausgewählten Apps werden abgeglichen.</string>
+  <string name="filter_apps_info">Benachrichtigungen der ausgewählten Apps werden synchronisiert.</string>
   <string name="show_notification_if_screen_off">Nur bei ausgeschaltetem Bildschirm Benachrichtigungen senden</string>
   <string name="add_device_dialog_title">Gerät hinzufügen</string>
   <string name="add_device_hint">Rechnername oder IP-Adresse</string>
@@ -241,6 +255,7 @@
   <string name="sftp_saf_permission_explanation">Um aus der Ferne auf Ihre Dateien zugreifen zu können, müssen Sie Speicherorte einrichten</string>
   <string name="sftp_manage_storage_permission_explanation">Um Fernzugriff auf Dateien auf diesem Gerät zu erlauben, müssen Sie KDE Connect erlauben, den Speicher zu verwalten.</string>
   <string name="sftp_missing_permission_error">Fehlende Berechtigung: Dateisystemzugriff</string>
+  <string name="sftp_could_not_determine_ip">Lokale IP-Adresse kann nicht ermittelt werden</string>
   <string name="no_players_connected">Keine Medienspieler gefunden</string>
   <string name="send_files">Dateien senden</string>
   <string name="use_digitizer">Als Zeichentablett verwenden</string>
@@ -264,6 +279,7 @@
   <string name="device_rename_confirm">Umbenennen</string>
   <string name="refresh">Aktualisieren</string>
   <string name="unreachable_description">Dieses gekoppelte Gerät ist nicht erreichbar. Stellen Sie sicher, dass es mit demselben Netzwerk verbunden ist.</string>
+  <string name="unreachable_unpaired_description">Gerät ist nicht erreichbar und nicht gekoppelt</string>
   <string name="no_wifi">Sie sind nicht mit einem WLAN-Netzwerk verbunden, weshalb womöglich keine anderen Geräte angezeigt werden können. Klicken Sie hier, um WLAN zu aktivieren.</string>
   <string name="on_non_trusted_message">Kein vertrauenswürdiges Netzwerk: Automatische Erkennung ist deaktiviert.</string>
   <string name="no_file_browser">Es sind keine Dateiverwaltungsprogramme installiert.</string>
@@ -291,9 +307,16 @@
   <string name="contacts_per_device_confirmation">Ihre Telefonkontakte werden auf dieses Gerät übertragen, damit sie von der „KDE Connect“-SMS-App und anderen Apps verwendet werden können.</string>
   <string name="select_ringtone">Einen Klingelton auswählen</string>
   <string name="telephony_pref_blocked_title">Blockierte Nummern</string>
+  <string name="telephony_pref_blocked_dialog_desc">Keine Anrufe von diesen Telefonnummern anzeigen. Bitte geben Sie eine Nummer pro Zeile ein</string>
   <string name="mpris_coverart_description">Coverbild des aktuellen Mediums</string>
   <string name="presenter_fullscreen">Vollbild</string>
   <string name="presenter_exit">Präsentation beenden</string>
+  <string name="presenter_change_zoom">Skalierung ändern</string>
+  <string name="presenter_show_timer">Timer anzeigen</string>
+  <string name="presenter_reset_timer">Timer zurücksetzen</string>
+  <string name="presenter_zoom">Skalierung</string>
+  <string name="presenter_zoom_in">Vergrößern</string>
+  <string name="presenter_zoom_out">Verkleinern</string>
   <string name="presenter_lock_tip">Sie können Ihr Gerät sperren und mithilfe der Lauter-/Leiser-Taste zur vorherigen/nächsten Folie wechseln</string>
   <string name="add_command">Einen Befehl hinzufügen</string>
   <string name="addcommand_explanation">Es sind keine Befehle eingerichtet</string>
@@ -311,16 +334,18 @@
   <string name="notification_channel_high_priority">Hohe Priorität</string>
   <string name="mpris_stop">Die aktuelle Medienwiedergabe beenden</string>
   <string name="copy_url_to_clipboard">Adresse in die Zwischenablage kopieren</string>
+  <string name="add_to_home_screen">Zu Startbildschirm hinzufügen</string>
   <string name="clipboard_toast">In die Zwischenablage kopiert</string>
   <string name="runcommand_notreachable">Das Gerät ist nicht erreichbar</string>
   <string name="runcommand_notpaired">Das Gerät ist nicht gekoppelt</string>
   <string name="runcommand_nosuchdevice">Ein solches Gerät existiert nicht</string>
   <string name="runcommand_noruncommandplugin">Dieses Gerät hat das Modul zum Ausführen von Befehlen nicht aktiviert</string>
+  <string name="runcommand_widget_no_device">Klicken Sie auf den Titel, um ein Gerät auszuwählen.</string>
   <string name="runcommand_category_device_controls_title">Gerätesteuerung</string>
   <string name="runcommand_device_controls_summary">Wenn Ihr Gerät die Gerätesteuerung unterstützt, erscheinen Ihre eingerichteten Befehle dort.</string>
   <string name="runcommand_name_as_title_title">Den Namen als Titel anzeigen</string>
-  <string name="pref_plugin_findremotedevice">Entferntes Gerät finden</string>
-  <string name="pref_plugin_findremotedevice_desc">Entferntes Gerät anklingeln</string>
+  <string name="pref_plugin_findremotedevice">Fernes Gerät finden</string>
+  <string name="pref_plugin_findremotedevice_desc">Fernes Gerät anklingeln</string>
   <string name="ring">Klingeln</string>
   <string name="pref_plugin_systemvolume">Systemlaustärke</string>
   <string name="pref_plugin_systemvolume_desc">Die Systemlautstärke verbundener Geräte steuern</string>
@@ -344,7 +369,7 @@
   <string name="notification_channel_receivenotification">Benachrichtigungen von anderen Geräten</string>
   <string name="findmyphone_preference_title_flashlight">Blitz blinken lassen</string>
   <string name="no_app_for_opening">Es wurde keine passende App zum Öffnen dieser Datei gefunden</string>
-  <string name="remote_keyboard_service">Entfernte Tastatur für KDE Connect</string>
+  <string name="remote_keyboard_service">Ferne Tastatur für KDE Connect</string>
   <string name="presenter_pointer">Laserpointer</string>
   <string name="trusted_networks">Vertrauenswürdige Netzwerke</string>
   <string name="trusted_networks_desc">Automatische Erkennung auf bekannte Netzwerke beschränken</string>
@@ -357,6 +382,7 @@
   <string name="mpris_open_url">Wiedergabe hier fortsetzen</string>
   <string name="cant_open_url">Die URL zum Fortsetzen der Wiedergabe kann nicht geöffnet werden</string>
   <string name="bigscreen_home">Startseite</string>
+  <string name="bigscreen_close">Schließen</string>
   <string name="bigscreen_up">Oben</string>
   <string name="bigscreen_left">Links</string>
   <string name="bigscreen_select">Auswählen</string>
@@ -386,13 +412,13 @@
     <item>Von Energiespareinstellungen festgelegt</item>
     <item>Hell</item>
     <item>Dunkel</item>
-    <item>Black</item>
+    <item>Schwarz</item>
   </string-array>
   <string-array name="theme_list_v28">
     <item>Systemvoreinstellung</item>
     <item>Hell</item>
     <item>Dunkel</item>
-    <item>Black</item>
+    <item>Schwarz</item>
   </string-array>
   <string name="report_bug">Fehler melden</string>
   <string name="donate">Spenden</string>
@@ -426,7 +452,7 @@
   <string name="aniket_kumar_task">Verbesserungen am SMS-Modul</string>
   <string name="alex_fiestas_task">Verbesserungen am Kontakte-Modul</string>
   <string name="maxim_leshchenko_task">UI-Verbesserungen und diese Infoseite</string>
-  <string name="holger_kaelberer_task">Modul „Entfernte Tastatur“ und Fehlerbehebungen</string>
+  <string name="holger_kaelberer_task">Modul „Ferne Tastatur“ und Fehlerbehebungen</string>
   <string name="saikrishna_arcot_task">Tastaturunterstützung im Ferneingabemodul, Fehlerbehebungen und allgemeine Verbesserungen</string>
   <string name="shellwen_chen_task">Verbesserung der SFTP-Sicherheit und der Wartbarkeit dieses Projekts, Fehlerbehebungen und allgemeine Verbesserungen</string>
   <string name="everyone_else">Jeder, der über die Jahre noch zu KDE Connect beigetragen hat</string>
@@ -454,4 +480,10 @@
   <string name="pref_presenter_enable_volume_keys_summary">Unter den Android-Versionen 13–15 im Standby-Modus nicht unterstützt</string>
   <string name="presenter_volume_keys_foreground_tip">Sie können den Bildschirm aktiviert lassen, um mithilfe der Lautstärketasten zur vorherigen/nächsten Folie zu wechseln</string>
   <string name="presenter_volume_keys_tip">Sie können Ihr Gerät sperren oder den Bildschirm aktiviert lassen, während Sie mithilfe der Lautstärketasten zur vorherigen/nächsten Folie wechseln</string>
+  <string name="runcommand_output_no_output_desc">Die Befehlsausgaben erscheinen hier.</string>
+  <string name="runcommand_output_no_output">Keine Befehle ausgeführt</string>
+  <string name="runcommand_stop">Den aktuellen Befehl abbrechen</string>
+  <string name="runcommand_clear_output">Ausgabe leeren</string>
+  <string name="pref_mpris_volume_control_title">Hardware-Lautstärketasten</string>
+  <string name="pref_mpris_volume_control_summary">Die Medienlautstärke des verbundenen Geräts mit den Hardware-Tasten dieses Smartphones steuern</string>
 </resources>
