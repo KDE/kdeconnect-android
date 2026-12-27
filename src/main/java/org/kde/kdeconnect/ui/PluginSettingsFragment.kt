@@ -15,7 +15,8 @@ import org.kde.kdeconnect.plugins.PluginFactory
 import org.kde.kdeconnect_tp.R
 
 open class PluginSettingsFragment : PreferenceFragmentCompat() {
-    private lateinit var pluginKey: String
+    lateinit var pluginKey: String
+        private set
     private lateinit var layouts: IntArray
 
     protected lateinit var device: Device
