@@ -6,6 +6,7 @@
 package org.kde.kdeconnect.plugins.mpris
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
@@ -433,7 +434,10 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
                 setCallback(mediaSessionCallback, Handler(context.mainLooper))
             }
             configureRemotePlayback(mediaSession)
-            mediaSession.setMetadata(metadata.build())
+            // HyperOS 2 pauses our session when another app starts playing, unless it has no metadata. The system
+            // media controls will use the title, text and icon of the notification instead, but won't have a seek bar.
+            // TODO: Remove when Xiaomi fixes it. See https://bugs.kde.org/530731
+            mediaSession.setMetadata(if (isHyperOs) MediaMetadataCompat.Builder().build() else metadata.build())
             mediaSession.setPlaybackState(playbackState.build())
             mediaStyle.setMediaSession(mediaSession.sessionToken)
             notification.setStyle(mediaStyle)
@@ -523,6 +527,14 @@ class MprisMediaSession : OnSharedPreferenceChangeListener, NotificationReceiver
         private const val MPRIS_MEDIA_SESSION_TAG = "org.kde.kdeconnect_tp.media_session"
 
         private const val SPOTIFY_PACKAGE_NAME = "com.spotify.music"
+
+        @delegate:SuppressLint("PrivateApi")
+        private val isHyperOs: Boolean by lazy {
+            runCatching {
+                val getProperty = Class.forName("android.os.SystemProperties").getMethod("get", String::class.java)
+                (getProperty.invoke(null, "ro.mi.os.version.name") as String).startsWith("OS")
+            }.getOrDefault(false)
+        }
 
         val instance: MprisMediaSession by lazy { MprisMediaSession() }
 
