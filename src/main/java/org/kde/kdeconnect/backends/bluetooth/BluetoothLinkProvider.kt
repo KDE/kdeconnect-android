@@ -50,8 +50,8 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
     private var clientRunnable: ClientRunnable? = null
 
     @Throws(CertificateException::class)
-    private fun addLink(identityPacket: NetworkPacket, link: BluetoothLink) {
-        val deviceId = identityPacket.getString("deviceId")
+    private fun addLink(link: BluetoothLink) {
+        val deviceId = link.deviceId
         Log.i("BluetoothLinkProvider", "addLink to $deviceId")
         val oldLink = visibleDevices[deviceId]
         if (oldLink == link) {
@@ -61,7 +61,6 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
         synchronized(visibleDevices) { visibleDevices.put(deviceId, link) }
         onConnectionReceived(link)
         link.startListening()
-        link.packetReceived(identityPacket)
         if (oldLink != null) {
             Log.i("BluetoothLinkProvider", "Removing old connection to same device")
             oldLink.disconnect()
@@ -261,7 +260,7 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
                         inputStream, outputStream, socket.remoteDevice,
                         deviceInfo, this@BluetoothLinkProvider)
                 Log.i("BTLinkProvider/Server", "About to addLink")
-                addLink(identityPacket, link)
+                addLink(link)
                 Log.i("BTLinkProvider/Server", "Link Added")
             } catch (e: Exception) {
                 Log.i("BTLinkProvider/Server", "Exception thrown, removing socket", e)
@@ -491,7 +490,7 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
                 link.sendPacket(np2, object : Device.SendPacketStatusCallback() {
                     override fun onSuccess() {
                         try {
-                            addLink(identityPacket, link)
+                            addLink(link)
                         } catch (e: CertificateException) {
                             e.printStackTrace()
                         }
