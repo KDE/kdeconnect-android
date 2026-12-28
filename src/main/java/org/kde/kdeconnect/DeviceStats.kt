@@ -27,6 +27,7 @@ object DeviceStats {
     private val eventsByDevice: MutableMap<String, PacketStats> = HashMap<String, PacketStats>()
     private var nextCleanup = SystemClock.elapsedRealtime() + CLEANUP_INTERVAL_MILLIS
 
+    @Synchronized
     @RequiresApi(api = Build.VERSION_CODES.N)
     fun getStatsForDevice(deviceId: String): String {
         cleanupIfNeeded()
@@ -59,53 +60,40 @@ object DeviceStats {
         }
     }
 
+    @Synchronized
     @SuppressLint("NewApi") // We use core library desugar
     fun countReceived(deviceId: String, packetType: String) {
-        synchronized(DeviceStats::class.java) {
-            eventsByDevice
-                .computeIfAbsent(deviceId) { PacketStats() }
-                .receivedByType
-                .computeIfAbsent(packetType) { ArrayList() }
-                .add(SystemClock.elapsedRealtime())
-        }
+        eventsByDevice
+            .computeIfAbsent(deviceId) { PacketStats() }
+            .receivedByType
+            .computeIfAbsent(packetType) { ArrayList() }
+            .add(SystemClock.elapsedRealtime())
         cleanupIfNeeded()
     }
 
+    @Synchronized
     @SuppressLint("NewApi") // We use core library desugar
     fun countSent(deviceId: String, packetType: String, success: Boolean) {
-        if (success) {
-            synchronized(DeviceStats::class.java) {
-                eventsByDevice
-                    .computeIfAbsent(deviceId) { PacketStats() }
-                    .sentSuccessfulByType
-                    .computeIfAbsent(packetType) { ArrayList() }
-                    .add(SystemClock.elapsedRealtime())
-            }
-        } else {
-            synchronized(DeviceStats::class.java) {
-                eventsByDevice
-                    .computeIfAbsent(deviceId) { PacketStats() }
-                    .sentFailedByType
-                    .computeIfAbsent(packetType) { ArrayList() }
-                    .add(SystemClock.elapsedRealtime())
-            }
-        }
+        val packetStats = eventsByDevice.computeIfAbsent(deviceId) { PacketStats() }
+        val sentByType = if (success) packetStats.sentSuccessfulByType else packetStats.sentFailedByType
+        sentByType
+            .computeIfAbsent(packetType) { ArrayList() }
+            .add(SystemClock.elapsedRealtime())
         cleanupIfNeeded()
     }
 
+    @Synchronized
     private fun cleanupIfNeeded() {
-        val cutoutTimestamp = SystemClock.elapsedRealtime() - EVENT_KEEP_WINDOW_MILLIS
-        if (SystemClock.elapsedRealtime() > nextCleanup) {
-            synchronized(DeviceStats::class.java) {
-                Log.i("PacketStats", "Doing periodic cleanup")
-                for (de in eventsByDevice.values) {
-                    removeOldEvents(de.receivedByType, cutoutTimestamp)
-                    removeOldEvents(de.sentFailedByType, cutoutTimestamp)
-                    removeOldEvents(de.sentSuccessfulByType, cutoutTimestamp)
-                }
-                nextCleanup = SystemClock.elapsedRealtime() + CLEANUP_INTERVAL_MILLIS
-            }
+        val now = SystemClock.elapsedRealtime()
+        if (now <= nextCleanup) return
+        Log.i("PacketStats", "Doing periodic cleanup")
+        val cutoutTimestamp = now - EVENT_KEEP_WINDOW_MILLIS
+        for (de in eventsByDevice.values) {
+            removeOldEvents(de.receivedByType, cutoutTimestamp)
+            removeOldEvents(de.sentFailedByType, cutoutTimestamp)
+            removeOldEvents(de.sentSuccessfulByType, cutoutTimestamp)
         }
+        nextCleanup = now + CLEANUP_INTERVAL_MILLIS
     }
 
     @VisibleForTesting
