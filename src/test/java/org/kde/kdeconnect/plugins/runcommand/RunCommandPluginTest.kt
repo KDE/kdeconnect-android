@@ -214,7 +214,11 @@ class RunCommandPluginTest {
             addBasicCommandList(this)
         }
 
+        var valueSeenByCallback: Boolean? = null
+        runCommandPlugin.addCommandsUpdatedCallback { valueSeenByCallback = runCommandPlugin.canAddCommand() }
+
         assertTrue(runCommandPlugin.onPacketReceived(canAddCommandPacket))
+        assertEquals(true, valueSeenByCallback)
         assertTrue(runCommandPlugin.canAddCommand())
 
         val cannotAddCommandPacket = NetworkPacket("kdeconnect.runcommand").apply {

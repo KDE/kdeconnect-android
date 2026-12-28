@@ -25,6 +25,7 @@ import org.kde.kdeconnect.plugins.Plugin
 import org.kde.kdeconnect.plugins.PluginFactory.LoadablePlugin
 import org.kde.kdeconnect.ui.PluginSettingsFragment
 import org.kde.kdeconnect_tp.R
+import java.util.concurrent.CopyOnWriteArrayList
 
 @Serializable
 private class RemoteCommand(val name: String, val command: String)
@@ -35,7 +36,7 @@ class RunCommandPlugin : Plugin() {
     @Volatile
     var commandList: List<CommandInfo> = emptyList()
         private set
-    private val callbacks = ArrayList<CommandsChangedCallback>()
+    private val callbacks = CopyOnWriteArrayList<CommandsChangedCallback>()
     val output = SnapshotStateList<RunCommandOutput>()
 
     // Ids of the commands that are currently running on the remote device. Currently only
@@ -103,6 +104,8 @@ class RunCommandPlugin : Plugin() {
 
     override fun onPacketReceived(np: NetworkPacket): Boolean {
         if (np.has("commandList")) {
+            canAddCommand = np.getBoolean("canAddCommand", false)
+
             try {
                 val commandMap = json.decodeFromString<Map<String, JsonObject>>(np.getString("commandList"))
                 val newCommandList = ArrayList<CommandInfo>()
@@ -136,8 +139,6 @@ class RunCommandPlugin : Plugin() {
             }
 
             device.onPluginsChanged()
-
-            canAddCommand = np.getBoolean("canAddCommand", false)
 
             return true
         } else if (np.has("commandStarted")) {
