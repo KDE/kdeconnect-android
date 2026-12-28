@@ -124,7 +124,7 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
     fun disconnectedLink(link: BluetoothLink, remoteAddress: BluetoothDevice?) {
         Log.i("BluetoothLinkProvider", "disconnectedLink called")
         synchronized(sockets) { sockets.remove(remoteAddress) }
-        synchronized(visibleDevices) { visibleDevices.remove(link.deviceId) }
+        synchronized(visibleDevices) { visibleDevices.remove(link.deviceId, link) } // Do not let an old link remove its replacement
         onConnectionLost(link)
     }
 
