@@ -31,7 +31,7 @@ import androidx.core.content.getSystemService
 import androidx.core.graphics.createBitmap
 import androidx.fragment.app.DialogFragment
 import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.add
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.addJsonObject
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.put
@@ -45,6 +45,7 @@ import org.kde.kdeconnect_tp.R
 import java.io.ByteArrayOutputStream
 import java.security.MessageDigest
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
 
 @LoadablePlugin
@@ -55,7 +56,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
     private val notificationsIcons = HashMap<String, String>()
     private val postedNotifications = HashSet<String>()
     private val pendingIntents = HashMap<String, RepliableNotification>()
-    private val pendingActions = mutableMapOf<String, MutableList<Notification.Action>>()
+    private val pendingActions = ConcurrentHashMap<String, List<Notification.Action>>()
     @Volatile
     private var serviceReady = false
     // Set when the remote asked for the current notifications before the listener service was ready
@@ -366,28 +367,19 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
     private fun extractActions(notification: Notification, key: String): JsonArray? {
         val notiActions = notification.actions
         if (notiActions.isNullOrEmpty()) {
+            pendingActions.remove(key)
             return null
         }
 
-        return buildJsonArray {
-            for (action in notiActions) {
-                val title = action.title
-                    ?: continue
-
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && action.actionIntent?.isActivity == true) {
-                    continue
-                }
-
-                // Check whether it is a reply action. We have special treatment for them
-                if (action.remoteInputs?.isNotEmpty() == true) {
-                    continue
-                }
-
-                add(title.toString())
-
-                pendingActions.getOrPut(key) { mutableListOf() }.add(action)
-            }
+        val actions = notiActions.filter { action ->
+            val opensActivity = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && action.actionIntent?.isActivity == true
+            // Reply actions have remote inputs. We have special treatment for them
+            val isReply = action.remoteInputs?.isNotEmpty() == true
+            action.title != null && !opensActivity && !isReply
         }
+        pendingActions[key] = actions
+
+        return JsonArray(actions.map { JsonPrimitive(it.title.toString()) })
     }
 
     private fun extractConversation(messagingStyle: NotificationCompat.MessagingStyle?): JsonArray {
