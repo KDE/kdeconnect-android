@@ -19,6 +19,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.decodeFromJsonElement
+import org.kde.kdeconnect.BackgroundService
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.JsonHelper.json
 import org.kde.kdeconnect.plugins.Plugin
@@ -100,6 +101,9 @@ class RunCommandPlugin : Plugin() {
         // We won't get commandFinished for the commands that were running, so stop tracking them
         runningProcesses.clear()
         commandRunning.value = false
+
+        // Remove the button to run commands
+        BackgroundService.instance?.updateForegroundNotification()
     }
 
     override fun onPacketReceived(np: NetworkPacket): Boolean {
@@ -138,7 +142,8 @@ class RunCommandPlugin : Plugin() {
                 aCallback.update()
             }
 
-            device.onPluginsChanged()
+            // It only has a button to run commands if there are any
+            BackgroundService.instance?.updateForegroundNotification()
 
             return true
         } else if (np.has("commandStarted")) {
