@@ -81,10 +81,6 @@ object DeviceHelper {
                 val url = URL(DEVICE_DATABASE)
                 val connection = url.openConnection()
 
-                // If we get here we managed to download the file. Mark that as done so we don't try again even if we don't end up finding a name.
-                val preferences = PreferenceManager.getDefaultSharedPreferences(context)
-                preferences.edit { putBoolean(KEY_DEVICE_NAME_FETCHED_FROM_THE_INTERNET, true) }
-
                 BufferedReader(
                     InputStreamReader(connection.getInputStream(), StandardCharsets.UTF_16)
                 ).use { reader ->
@@ -110,6 +106,10 @@ object DeviceHelper {
                         Log.e("DeviceHelper", "Didn't find a device name for ${Build.MODEL}")
                     }
                 }
+
+                // If we get here we managed to download the file. Mark that as done so we don't try again even if we don't end up finding a name.
+                val preferences = PreferenceManager.getDefaultSharedPreferences(context)
+                preferences.edit { putBoolean(KEY_DEVICE_NAME_FETCHED_FROM_THE_INTERNET, true) }
             } catch (e: IOException) {
                 e.printStackTrace()
             } catch (e: TextParsingException) {
