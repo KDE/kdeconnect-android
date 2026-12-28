@@ -269,11 +269,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
 
             identityPacketReceived(identityPacket, socket, ConnectionStarted.Remotely, deviceTrusted)
             socket = null // The SSL socket now owns the underlying socket, or it was rejected and closed.
-        } catch (e: IOException) {
-            Log.e("LanLinkProvider", "Exception receiving incoming UDP connection", e)
-        } catch (e: CertificateException) {
-            Log.e("LanLinkProvider", "Exception receiving incoming UDP connection", e)
-        } catch (e: SerializationException) {
+        } catch (e: Exception) {
             Log.e("LanLinkProvider", "Exception receiving incoming UDP connection", e)
         } finally {
             socket?.closeSafe()
@@ -491,10 +487,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
                     ThreadHelper.runOnNewThread {
                         try {
                             tcpPacketReceived(socket)
-                        } catch (e: IOException) {
-                            socket.closeSafe()
-                            Log.e("LanLinkProvider", "Exception receiving incoming TCP connection", e)
-                        } catch (e: CertificateException) {
+                        } catch (e: Exception) {
                             socket.closeSafe()
                             Log.e("LanLinkProvider", "Exception receiving incoming TCP connection", e)
                         }
