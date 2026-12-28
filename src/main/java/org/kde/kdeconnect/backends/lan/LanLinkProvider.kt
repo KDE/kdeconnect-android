@@ -715,20 +715,19 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
         @Throws(IOException::class)
         fun openServerSocketOnFreePort(minPort: Int): ServerSocket {
             var tcpPort = minPort
-            while (tcpPort <= MAX_PORT) {
+            while (true) {
                 try {
                     val candidateServer = ServerSocket(tcpPort)
                     Log.i("KDE/LanLink", "Using port $tcpPort")
                     return candidateServer
                 } catch (e: IOException) {
                     tcpPort++
-                    if (tcpPort == MAX_PORT) {
+                    if (tcpPort > MAX_PORT) {
                         Log.e("KDE/LanLink", "No ports available")
                         throw e //Propagate exception
                     }
                 }
             }
-            throw RuntimeException("This should not be reachable")
         }
     }
 }
