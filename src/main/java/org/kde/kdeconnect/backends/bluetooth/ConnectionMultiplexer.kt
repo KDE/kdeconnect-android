@@ -36,7 +36,7 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
             return if (read(b, 0, 1) == -1) {
                 -1
             } else {
-                b[0].toInt()
+                b[0].toInt() and 0xff
             }
         }
 
