@@ -20,6 +20,7 @@ import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect.helpers.FilesHelper
 import org.kde.kdeconnect.helpers.MediaStoreHelper
+import org.kde.kdeconnect_tp.BuildConfig
 import org.kde.kdeconnect_tp.R
 import java.io.BufferedOutputStream
 import java.io.File
@@ -368,16 +369,12 @@ class CompositeReceiveFileJob(device: Device, onFinished: (ShareJob) -> Unit)
 
     private fun openFile(fileDocument: DocumentFile) {
         val mimeType = FilesHelper.getMimeTypeFromFile(fileDocument.name)
+        // Nougat and later require "content://" uris instead of "file://" uris
+        val file = File(fileDocument.uri.path ?: "")
+        val contentUri = FileProvider.getUriForFile(device.context, BuildConfig.APPLICATION_ID + ".fileprovider", file)
         val intent = Intent(Intent.ACTION_VIEW)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            // Nougat and later require "content://" uris instead of "file://" uris
-            val file = File(fileDocument.uri.path ?: "")
-            val contentUri = FileProvider.getUriForFile(device.context, "org.kde.kdeconnect_tp.fileprovider", file)
-            intent.setDataAndType(contentUri, mimeType)
-            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
-        } else {
-            intent.setDataAndType(fileDocument.uri, mimeType)
-        }
+        intent.setDataAndType(contentUri, mimeType)
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
 
         // Open files for KDE Itinerary explicitly because Android's activity resolution sucks
         if (fileDocument.name?.endsWith(".itinerary") == true) {
