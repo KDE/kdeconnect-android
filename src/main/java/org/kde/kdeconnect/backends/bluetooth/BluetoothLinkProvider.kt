@@ -32,12 +32,11 @@ import org.kde.kdeconnect.extensions.getParcelableExtraCompat
 import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.helpers.ThreadHelper
 import org.kde.kdeconnect.helpers.TrustedDevices
+import org.kde.kdeconnect.helpers.readLineBounded
 import org.kde.kdeconnect.helpers.security.SslHelper
 import org.kde.kdeconnect.ui.SettingsFragment
 import java.io.Closeable
 import java.io.IOException
-import java.io.InputStreamReader
-import java.io.Reader
 import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
 import java.util.UUID
@@ -238,14 +237,7 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
                 Log.i("BTLinkProvider/Server", "Sent identity packet")
 
                 // Listen for the response
-                val sb = StringBuilder()
-                val reader: Reader = InputStreamReader(inputStream, UTF_8)
-                var charsRead = 0
-                val buf = CharArray(512)
-                while (sb.lastIndexOf("\n") == -1 && reader.read(buf).also { charsRead = it } != -1) {
-                    sb.append(buf, 0, charsRead)
-                }
-                val response = sb.toString().substringBefore('\n') // the last chunk may contain the start of the next packet
+                val response = readLineBounded(inputStream, MAX_IDENTITY_PACKET_SIZE)
                 val identityPacket = NetworkPacket.unserialize(response)
                 if (!DeviceInfo.isValidIdentityPacket(identityPacket)) {
                     Log.w("BTLinkProvider/Server", "Invalid identity packet received.")
@@ -450,14 +442,8 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
                 connection = ConnectionMultiplexer(socket)
                 val outputStream = connection.defaultOutputStream
                 val inputStream = connection.defaultInputStream
-                Log.i("BTLinkProvider/Client","Device: ${device.address} Before inputStream.read()")
-                var character = 0
-                val sb = StringBuilder()
-                while (sb.lastIndexOf("\n") == -1 && inputStream.read().also { character = it } != -1) {
-                    sb.append(character.toChar())
-                }
-                Log.i("BTLinkProvider/Client", "Device: ${device.address} Before sb.toString()")
-                val message = sb.toString()
+                Log.i("BTLinkProvider/Client","Device: ${device.address} Before reading the identity packet")
+                val message = readLineBounded(inputStream, MAX_IDENTITY_PACKET_SIZE)
                 Log.i("BTLinkProvider/Client", "Device: ${device.address} Before unserialize (message: '$message')")
                 val identityPacket = NetworkPacket.unserialize(message)
                 Log.i("BTLinkProvider/Client", "Device: ${device.address} After unserialize")
@@ -521,6 +507,7 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
     }
 
     companion object {
+        private const val MAX_IDENTITY_PACKET_SIZE = 512 * 1024
         private val SERVICE_UUID = UUID.fromString("185f3df4-3268-4e3f-9fca-d4d5059915bd")
         private val BYTE_REVERSED_SERVICE_UUID = UUID(java.lang.Long.reverseBytes(SERVICE_UUID.leastSignificantBits), java.lang.Long.reverseBytes(SERVICE_UUID.mostSignificantBits))
     }
