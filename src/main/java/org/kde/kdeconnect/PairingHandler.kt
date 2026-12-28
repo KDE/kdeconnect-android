@@ -88,7 +88,7 @@ class PairingHandler(private val device: Device, private val callback: PairingCa
 
                     pairingScope.launch {
                         delay(25.seconds)
-                        Log.w("PairingHandler", "Unpairing (timeout after we started pairing)")
+                        Log.w("PairingHandler", "Unpairing (timeout after receiving pair request)")
                         this@PairingHandler.state = PairState.NotPaired
                         callback.pairingFailed(device.context.getString(R.string.error_timed_out))
                     } // Time to show notification, waiting for user to accept (peer will timeout in 30 seconds)
@@ -151,7 +151,7 @@ class PairingHandler(private val device: Device, private val callback: PairingCa
 
         pairingScope.launch {
             delay(30.seconds)
-            Log.w("PairingHandler", "Unpairing (timeout after receiving pair request)")
+            Log.w("PairingHandler", "Unpairing (timeout after we started pairing)")
             this@PairingHandler.state = PairState.NotPaired
             callback.pairingFailed(device.context.getString(R.string.error_timed_out))
         } // Time to wait for the other to accept
