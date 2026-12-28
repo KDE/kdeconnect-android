@@ -244,7 +244,7 @@ class LanLink(
             try {
                 val tcpPort = np.payloadTransferInfo.getValue("port").jsonPrimitive.int
                 val deviceAddress = socket.remoteSocketAddress as InetSocketAddress
-                payloadSocket.connect(InetSocketAddress(deviceAddress.address, tcpPort))
+                payloadSocket.connect(InetSocketAddress(deviceAddress.address, tcpPort), 10 * 1000)
                 LanLinkProvider.enableKeepAlive(payloadSocket)
                 payloadSocket = convertToSslSocket(context, payloadSocket, deviceId,
                     isDeviceTrusted = true,
