@@ -7,10 +7,8 @@ package org.kde.kdeconnect.plugins.notifications
 
 import android.app.PendingIntent
 import android.app.RemoteInput
-import java.util.UUID
 
 internal data class RepliableNotification(
-    val id: String = UUID.randomUUID().toString(),
     var pendingIntent: PendingIntent,
     val remoteInputs: List<RemoteInput>,
     var packageName: String,

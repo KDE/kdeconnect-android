@@ -55,7 +55,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
     // Here we will map every notification to it's icon(hash)
     private val notificationsIcons = HashMap<String, String>()
     private val postedNotifications = HashSet<String>()
-    private val pendingIntents = HashMap<String, RepliableNotification>()
+    private val pendingIntents = ConcurrentHashMap<String, RepliableNotification>()
     private val pendingActions = ConcurrentHashMap<String, List<Notification.Action>>()
     @Volatile
     private var serviceReady = false
@@ -125,6 +125,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
         }
 
         pendingActions.remove(id)
+        pendingIntents.remove(id)
 
         if (!appDatabase.isEnabled(statusBarNotification.packageName)) {
             currentNotifications.remove(id)
@@ -274,8 +275,10 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
         if (!appDatabase.getPrivacy(packageName, AppDatabase.PrivacyOptions.BLOCK_CONTENTS)) {
             val rn = extractRepliableNotification(statusBarNotification)
             if (rn != null) {
-                np["requestReplyId"] = rn.id
-                pendingIntents[rn.id] = rn
+                np["requestReplyId"] = key
+                pendingIntents[key] = rn
+            } else {
+                pendingIntents.remove(key)
             }
 
             np["ticker"] = getTickerText(notification)
@@ -420,7 +423,7 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
     }
 
     private fun replyToNotification(id: String, message: String) {
-        val repliableNotification = pendingIntents[id]
+        val repliableNotification = pendingIntents.remove(id)
         if (repliableNotification == null) {
             Log.e(TAG, "No such notification")
             return
@@ -441,7 +444,6 @@ class NotificationsPlugin : Plugin(), NotificationReceiver.NotificationListener 
         } catch (e: PendingIntent.CanceledException) {
             Log.e(TAG, "replyToNotification error: ${e.message}")
         }
-        pendingIntents.remove(id)
     }
 
     private fun extractRepliableNotification(statusBarNotification: StatusBarNotification): RepliableNotification? {
