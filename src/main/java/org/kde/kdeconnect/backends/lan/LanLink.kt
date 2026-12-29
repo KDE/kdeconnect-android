@@ -7,6 +7,8 @@
 package org.kde.kdeconnect.backends.lan
 
 import android.content.Context
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.VisibleForTesting
@@ -50,6 +52,10 @@ class LanLink(
     override val name = "LanLink"
 
     private val writeLock = Any()
+    private val receiveLock = Any()
+
+    /** Connections we don't send packets to anymore, but that the other device might still be using. See [closeWhenUnused] */
+    private val oldSockets = mutableListOf<SSLSocket>()
 
     /** The number of the connection we are using, see [shouldKeepCurrentConnection] */
     @Volatile
@@ -63,15 +69,53 @@ class LanLink(
         } catch (e: IOException) {
             Log.e(TAG, "Disconnect error", e)
         }
+        closeOldSockets()
     }
 
     fun reset(newSocket: SSLSocket, newConnectionNumber: Long, newDeviceInfo: DeviceInfo) {
         deviceInfo = newDeviceInfo
         val oldSocket = socket
+        val bothHaveNumber = connectionNumber != 0L && newConnectionNumber != 0L
         socket = newSocket
         connectionNumber = newConnectionNumber
-        oldSocket.closeSafe() // This should cancel the readThread
+        if (bothHaveNumber) {
+            closeWhenUnused(oldSocket) // Its read thread is still running
+        } else {
+            oldSocket.closeSafe() // This should cancel the readThread
+        }
         startListening()
+    }
+
+    /** Call this instead of [reset] if [shouldKeepCurrentConnection] returned true for the new connection */
+    fun rejectConnection(newSocket: SSLSocket) {
+        closeWhenUnused(newSocket)
+        startListening(newSocket)
+    }
+
+    /**
+     * The other device can choose a different connection until it finishes both handshakes, and send packets through it meanwhile.
+     * To not lose them, we keep reading from the connection we don't use until the other device closes it. Since it could be
+     * waiting for us to do the same, we close it anyway after a while.
+     */
+    private fun closeWhenUnused(oldSocket: SSLSocket) {
+        val excess = synchronized(oldSockets) {
+            oldSockets.add(oldSocket)
+            if (oldSockets.size > MAX_OLD_SOCKETS) oldSockets.removeAt(0) else null
+        }
+        excess?.closeSafe()
+        Handler(Looper.getMainLooper()).postDelayed({
+            ThreadHelper.runOnNewThread { closeOldSocket(oldSocket) } // Closing it uses the network
+        }, OLD_SOCKET_TIMEOUT_MILLIS)
+    }
+
+    private fun closeOldSocket(oldSocket: SSLSocket) {
+        synchronized(oldSockets) { oldSockets.remove(oldSocket) }
+        oldSocket.closeSafe()
+    }
+
+    private fun closeOldSockets() {
+        val sockets = synchronized(oldSockets) { oldSockets.toList().also { oldSockets.clear() } }
+        sockets.forEach { it.closeSafe() }
     }
 
     /** Returns true if the new connection has to be closed instead of replacing our current one */
@@ -79,8 +123,9 @@ class LanLink(
         return !socket.isClosed && shouldKeepCurrentConnection(connectionNumber, newNumber)
     }
 
-    fun startListening() {
-        val currentSocket = socket
+    fun startListening() = startListening(socket)
+
+    private fun startListening(currentSocket: SSLSocket) {
         // Create a thread to take care of incoming data for the socket
         ThreadHelper.runOnNewThread {
             try {
@@ -102,11 +147,11 @@ class LanLink(
                         continue
                     }
                     val np = NetworkPacket.unserialize(packet)
-                    receivedNetworkPacket(np)
+                    receivedNetworkPacket(np, currentSocket)
                 }
             } catch (e: Exception) {
                 Log.i(TAG, "Socket closed: ${currentSocket.hashCode()}. Reason: ${e.message}")
-                currentSocket.closeSafe()
+                closeOldSocket(currentSocket)
 
                 // Wait a bit because we might receive a new socket meanwhile
                 try { Thread.sleep(300) } catch (_: InterruptedException) { }
@@ -114,6 +159,7 @@ class LanLink(
                 val thereIsaANewSocket = (currentSocket !== socket)
                 if (!thereIsaANewSocket) {
                     Log.i(TAG, "Socket closed and there's no new socket, disconnecting device")
+                    closeOldSockets()
                     linkProvider.onConnectionLost(this@LanLink)
                 }
             }
@@ -253,12 +299,12 @@ class LanLink(
         }
     }
 
-    private fun receivedNetworkPacket(np: NetworkPacket) {
+    private fun receivedNetworkPacket(np: NetworkPacket, fromSocket: SSLSocket) {
         if (np.hasPayloadTransferInfo()) {
             var payloadSocket = Socket()
             try {
                 val tcpPort = np.payloadTransferInfo.getValue("port").jsonPrimitive.int
-                val deviceAddress = socket.remoteSocketAddress as InetSocketAddress
+                val deviceAddress = fromSocket.remoteSocketAddress as InetSocketAddress
                 payloadSocket.connect(InetSocketAddress(deviceAddress.address, tcpPort), 10 * 1000)
                 LanLinkProvider.enableKeepAlive(payloadSocket)
                 payloadSocket = convertToSslSocket(context, payloadSocket, deviceId,
@@ -272,13 +318,21 @@ class LanLink(
             }
         }
 
-        packetReceived(np)
+        // We can be reading from more than one socket, but the receivers expect one packet at a time
+        synchronized(receiveLock) {
+            packetReceived(np)
+        }
     }
 
     companion object {
         private const val TAG = "LanLink"
         private const val MAX_PACKET_SIZE: Int = 32 * 1024 * 1024
         private const val MAX_UNPAIRED_PACKET_SIZE: Int = 64 * 1024
+
+        // Same as the timeout for the reads during the handshake, after which the other device has either finished it or failed
+        @VisibleForTesting
+        internal const val OLD_SOCKET_TIMEOUT_MILLIS: Long = 10 * 1000
+        private const val MAX_OLD_SOCKETS: Int = 2
 
         private const val PAYLOAD_BUFFER_SIZE: Int = 256 * 1024
 

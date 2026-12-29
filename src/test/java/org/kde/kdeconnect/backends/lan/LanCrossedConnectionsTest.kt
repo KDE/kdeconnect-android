@@ -35,12 +35,14 @@ import org.kde.kdeconnect.helpers.TrustedDevices
 import org.kde.kdeconnect.helpers.TrustedNetworkHelper
 import org.kde.kdeconnect.helpers.security.SslHelper
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.shadows.ShadowLooper
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.OutputStream
 import java.net.DatagramPacket
 import java.net.InetAddress
 import java.security.cert.Certificate
+import java.time.Duration
 import javax.net.SocketFactory
 import javax.net.ssl.HandshakeCompletedListener
 import javax.net.ssl.SSLSocket
@@ -94,6 +96,12 @@ class LanCrossedConnectionsTest {
         return link.captured
     }
 
+    private fun waitForOldSocketTimeout() {
+        threads.clear() // Don't run the read threads
+        ShadowLooper.shadowMainLooper().idleFor(Duration.ofMillis(LanLink.OLD_SOCKET_TIMEOUT_MILLIS))
+        threads.forEach { it.run() }
+    }
+
     private fun assertKept(kept: SSLSocket, closed: SSLSocket) {
         assertFalse(kept.isClosed)
         assertTrue(closed.isClosed)
@@ -108,6 +116,8 @@ class LanCrossedConnectionsTest {
         val lower = createSocket()
         addLink(higher, 2)
         addLink(lower, 1)
+        assertFalse(lower.isClosed) // The other device could be using it
+        waitForOldSocketTimeout()
         assertKept(higher, closed = lower)
     }
 
@@ -117,7 +127,79 @@ class LanCrossedConnectionsTest {
         val lower = createSocket()
         addLink(lower, 1)
         addLink(higher, 2)
+        assertFalse(lower.isClosed) // The other device could be using it
+        waitForOldSocketTimeout()
         assertKept(higher, closed = lower)
+    }
+
+    @Test
+    fun replacedConnectionWithoutNumberIsClosedImmediately() {
+        for ((oldNumber, newNumber) in listOf(0L to 0L, 0L to 1L, 1L to 0L)) {
+            val old = createSocket()
+            addLink(createSocket(), 0) // So the one from the previous iteration doesn't matter
+            addLink(old, oldNumber)
+            addLink(createSocket(), newNumber)
+            assertTrue("$oldNumber $newNumber", old.isClosed)
+        }
+    }
+
+    /** Adds two connections, and checks that we get a packet sent through the one we don't use */
+    private fun assertPacketIsReceivedFromUnused(unusedNumber: Long, isUnusedFirst: Boolean) {
+        mockkObject(TrustedDevices)
+        every { TrustedDevices.isTrustedDevice(any(), any()) } returns true
+        val used = createSocket()
+        val unused = createSocket()
+        every { unused.inputStream } returns NetworkPacket("kdeconnect.ping").serialize().byteInputStream()
+
+        val sockets = listOf(unused to unusedNumber, used to 2L)
+        for ((socket, number) in if (isUnusedFirst) sockets else sockets.reversed()) {
+            addLink(socket, number)
+        }
+        val received = mutableListOf<String>()
+        getLink().addPacketReceiver { received.add(it.type) }
+
+        assertEquals(2, threads.size)
+        threads[if (isUnusedFirst) 0 else 1].run() // Reads the packet and then finds that the other device closed it
+        assertEquals(listOf("kdeconnect.ping"), received)
+        assertKept(used, closed = unused)
+    }
+
+    @Test
+    fun packetsFromReplacedConnectionAreReceived() = assertPacketIsReceivedFromUnused(1, isUnusedFirst = true)
+
+    @Test
+    fun packetsFromRejectedConnectionAreReceived() = assertPacketIsReceivedFromUnused(1, isUnusedFirst = false)
+
+    @Test
+    fun disconnectClosesTheOldConnections() {
+        val sockets = List(3) { createSocket() }
+        addLink(sockets[0], 1)
+        addLink(sockets[1], 3)
+        addLink(sockets[2], 2)
+        assertTrue(sockets.none { it.isClosed })
+        getLink().disconnect()
+        assertTrue(sockets.all { it.isClosed })
+    }
+
+    @Test
+    fun losingTheConnectionClosesTheOldOnes() {
+        val old = createSocket()
+        val current = createSocket()
+        every { current.inputStream } returns "".byteInputStream()
+        mockkObject(TrustedDevices)
+        every { TrustedDevices.isTrustedDevice(any(), any()) } returns true
+        addLink(old, 1)
+        addLink(current, 2)
+        threads[1].run()
+        assertTrue(old.isClosed)
+        verify(exactly = 1) { receiver.onConnectionLost(any()) }
+    }
+
+    @Test
+    fun oldConnectionsAreLimited() {
+        val sockets = List(4) { createSocket() }
+        sockets.forEachIndexed { i, socket -> addLink(socket, i + 1L) }
+        assertEquals(listOf(true, false, false, false), sockets.map { it.isClosed })
     }
 
     @Test

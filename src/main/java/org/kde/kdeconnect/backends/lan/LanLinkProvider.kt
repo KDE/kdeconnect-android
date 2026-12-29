@@ -437,7 +437,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
             }
             if (link.shouldKeepCurrentConnection(connectionNumber)) {
                 Log.i("KDE/LanLinkProvider", "Both devices connected at the same time, keeping the current connection to ${deviceInfo.id}")
-                socket.closeSafe()
+                link.rejectConnection(socket)
                 return
             }
             Log.d("KDE/LanLinkProvider", "Reusing same link for device ${deviceInfo.id}")
