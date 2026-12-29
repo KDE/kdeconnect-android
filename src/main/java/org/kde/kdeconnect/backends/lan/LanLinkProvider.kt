@@ -175,10 +175,12 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
             return
         }
 
-        // We might be connecting to them already because of their UDP packet, and only the tie-break can handle simultaneous connections
+        // Always update the time, so we don't connect to them if we also receive their UDP packet from another address
         val deviceId = identityPacket.getString("deviceId")
-        if (!identityPacket.getBoolean("supportsTieBreak", false) &&
-            (isRecent(lastUdpTimeByIp, address) || rateLimit(lastConnectionTimeByDeviceId, deviceId))) {
+        val isSameDeviceTooQuickly = rateLimit(lastConnectionTimeByDeviceId, deviceId)
+
+        // We might be connecting to them already because of their UDP packet, and only the tie-break can handle simultaneous connections
+        if (!identityPacket.getBoolean("supportsTieBreak", false) && (isRecent(lastUdpTimeByIp, address) || isSameDeviceTooQuickly)) {
             Log.i("LanLinkProvider", "Discarding second connection from the same device $deviceId received too quickly")
             socket.closeSafe()
             return

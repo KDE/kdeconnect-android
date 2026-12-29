@@ -11,6 +11,7 @@ import androidx.core.content.getSystemService
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.mockkStatic
 import io.mockk.slot
 import io.mockk.unmockkAll
 import io.mockk.verify
@@ -40,6 +41,7 @@ import java.io.OutputStream
 import java.net.DatagramPacket
 import java.net.InetAddress
 import java.security.cert.Certificate
+import javax.net.SocketFactory
 import javax.net.ssl.HandshakeCompletedListener
 import javax.net.ssl.SSLSocket
 
@@ -258,10 +260,10 @@ class LanCrossedConnectionsTest {
         })
     }
 
-    private fun receiveUdp(address: String) {
-        // Use another id, to only be rate limited by IP
-        val identity = createIdentity("0".repeat(32))
-        identity["tcpPort"] = 1 // Not a valid port, so we don't try to connect to it
+    // By default, use another id to only be rate limited by IP, and an invalid port so we don't try to connect to it
+    private fun receiveUdp(address: String, id: String = "0".repeat(32), tcpPort: Int = 1) {
+        val identity = createIdentity(id)
+        identity["tcpPort"] = tcpPort
         val data = identity.serialize().toByteArray()
         provider.udpPacketReceived(DatagramPacket(data, data.size, InetAddress.getByName(address), 1716))
     }
@@ -304,6 +306,24 @@ class LanCrossedConnectionsTest {
         receiveUdp("192.168.0.2")
         receiveTcp("192.168.0.2", supportsTieBreak = false)
         assertEquals(0, handshakes)
+    }
+
+    // A device with two addresses can connect to us from one of them and send us a UDP packet from the other
+    @Test
+    fun udpPacketAfterConnectionFromTheSameDeviceIsIgnored() {
+        mockOurIdentity()
+        val factory = mockk<SocketFactory> {
+            every { createSocket(any<InetAddress>(), any<Int>()) } returns mockk(relaxed = true)
+        }
+        mockkStatic(SocketFactory::class)
+        every { SocketFactory.getDefault() } returns factory
+
+        receiveTcp("192.168.0.2", supportsTieBreak = true)
+        receiveUdp("192.168.0.3", peerId, 1716)
+        verify(exactly = 0) { factory.createSocket(any<InetAddress>(), any<Int>()) }
+
+        receiveUdp("192.168.0.4", "0".repeat(32), 1716) // We do connect to another device
+        verify(exactly = 1) { factory.createSocket(any<InetAddress>(), any<Int>()) }
     }
 
     /** Does the handshake of a connection, and returns our encrypted identity packet */
