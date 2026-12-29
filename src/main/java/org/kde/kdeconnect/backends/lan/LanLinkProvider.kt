@@ -64,7 +64,8 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
     private val mdnsDiscovery = MdnsDiscovery(context, this)
 
     private val lastConnectionTimeByDeviceId = ConcurrentHashMap<String, Long>()
-    private val lastConnectionTimeByIp = ConcurrentHashMap<InetAddress, Long>()
+    private val lastUdpTimeByIp = ConcurrentHashMap<InetAddress, Long>()
+    private val lastTcpTimeByIp = ConcurrentHashMap<InetAddress, Long>()
 
     private val customDevicePreferences: SharedPreferences =
         context.getSharedPreferences(context.packageName + "_preferences", Context.MODE_PRIVATE)
@@ -145,7 +146,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
     internal fun tcpPacketReceived(socket: Socket) {
         val address = socket.inetAddress
 
-        if (rateLimitByIp(address)) {
+        if (rateLimit(lastTcpTimeByIp, address)) {
             Log.i("LanLinkProvider", "Discarding second TCP packet from the same ip $address received too quickly" )
             socket.closeSafe()
             return
@@ -174,10 +175,11 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
             return
         }
 
-        // Devices that support the tie-break can handle simultaneous connections
+        // We might be connecting to them already because of their UDP packet, and only the tie-break can handle simultaneous connections
         val deviceId = identityPacket.getString("deviceId")
-        if (!identityPacket.getBoolean("supportsTieBreak", false) && rateLimitByDeviceId(deviceId)) {
-            Log.i("LanLinkProvider", "Discarding second TCP connection from the same device $deviceId received too quickly")
+        if (!identityPacket.getBoolean("supportsTieBreak", false) &&
+            (isRecent(lastUdpTimeByIp, address) || rateLimit(lastConnectionTimeByDeviceId, deviceId))) {
+            Log.i("LanLinkProvider", "Discarding second connection from the same device $deviceId received too quickly")
             socket.closeSafe()
             return
         }
@@ -204,38 +206,31 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
         return isPrivateAddress(address) || customDeviceAddresses.contains(address)
     }
 
-    fun rateLimitByIp(address: InetAddress): Boolean {
-        val now = SystemClock.elapsedRealtime()
-        val last = lastConnectionTimeByIp[address]
-        if (last != null && (last + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE > now)) {
-            return true
-        }
-        lastConnectionTimeByIp[address] = now
-        if (lastConnectionTimeByIp.size > MAX_RATE_LIMIT_ENTRIES) {
-            lastConnectionTimeByIp.entries.removeIf { it.value + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE < now }
-        }
-        return false
+    private fun <K : Any> isRecent(lastTimes: ConcurrentHashMap<K, Long>, key: K): Boolean {
+        val last = lastTimes[key]
+        return last != null && (last + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE > SystemClock.elapsedRealtime())
     }
 
-    fun rateLimitByDeviceId(deviceId: String): Boolean {
-        val now = SystemClock.elapsedRealtime()
-        val last = lastConnectionTimeByDeviceId[deviceId]
-        if (last != null && (last + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE > now)) {
+    private fun <K : Any> rateLimit(lastTimes: ConcurrentHashMap<K, Long>, key: K): Boolean {
+        if (isRecent(lastTimes, key)) {
             return true
         }
-        lastConnectionTimeByDeviceId[deviceId] = now
-        if (lastConnectionTimeByDeviceId.size > MAX_RATE_LIMIT_ENTRIES) {
-            lastConnectionTimeByDeviceId.entries.removeIf { it.value + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE < now }
+        val now = SystemClock.elapsedRealtime()
+        lastTimes[key] = now
+        if (lastTimes.size > MAX_RATE_LIMIT_ENTRIES) {
+            lastTimes.entries.removeIf { it.value + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE < now }
         }
         return false
     }
 
     //I've received their broadcast and should connect to their TCP socket and send my identity.
     @WorkerThread
-    private fun udpPacketReceived(packet: DatagramPacket) {
+    @VisibleForTesting
+    internal fun udpPacketReceived(packet: DatagramPacket) {
         val address = packet.address
 
-        if (rateLimitByIp(address)) {
+        // If they are already connecting to us, we don't need to connect to them
+        if (isRecent(lastTcpTimeByIp, address) || rateLimit(lastUdpTimeByIp, address)) {
             Log.i("LanLinkProvider", "Discarding second UDP packet from the same ip $address received too quickly")
             return
         }
@@ -251,7 +246,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
             ?: return
 
         val deviceId = identityPacket.getString("deviceId")
-        if (rateLimitByDeviceId(deviceId)) {
+        if (rateLimit(lastConnectionTimeByDeviceId, deviceId)) {
             Log.i("LanLinkProvider", "Discarding second UDP packet from the same device $deviceId received too quickly")
             return
         }

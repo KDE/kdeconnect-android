@@ -34,6 +34,7 @@ import org.kde.kdeconnect.helpers.TrustedNetworkHelper
 import org.kde.kdeconnect.helpers.security.SslHelper
 import org.robolectric.RobolectricTestRunner
 import java.io.ByteArrayOutputStream
+import java.net.DatagramPacket
 import java.net.InetAddress
 import java.security.cert.Certificate
 import javax.net.ssl.HandshakeCompletedListener
@@ -223,6 +224,14 @@ class LanCrossedConnectionsTest {
         })
     }
 
+    private fun receiveUdp(address: String) {
+        // Use another id, to only be rate limited by IP
+        val identity = createIdentity("0".repeat(32))
+        identity["tcpPort"] = 1 // Not a valid port, so we don't try to connect to it
+        val data = identity.serialize().toByteArray()
+        provider.udpPacketReceived(DatagramPacket(data, data.size, InetAddress.getByName(address), 1716))
+    }
+
     @Test
     fun incomingConnectionsAreNotRateLimitedByDeviceIdWithTieBreak() {
         mockHandshakes()
@@ -245,6 +254,22 @@ class LanCrossedConnectionsTest {
         receiveTcp("192.168.0.2", supportsTieBreak = true)
         receiveTcp("192.168.0.2", supportsTieBreak = true)
         assertEquals(1, handshakes)
+    }
+
+    @Test
+    fun connectionAfterUdpPacketIsAcceptedWithTieBreak() {
+        mockHandshakes()
+        receiveUdp("192.168.0.2")
+        receiveTcp("192.168.0.2", supportsTieBreak = true)
+        assertEquals(1, handshakes)
+    }
+
+    @Test
+    fun connectionAfterUdpPacketIsRejectedWithoutTieBreak() {
+        mockHandshakes()
+        receiveUdp("192.168.0.2")
+        receiveTcp("192.168.0.2", supportsTieBreak = false)
+        assertEquals(0, handshakes)
     }
 
     /** Does the handshake of a connection, and returns our encrypted identity packet */
