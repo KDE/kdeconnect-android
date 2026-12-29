@@ -9,6 +9,7 @@ package org.kde.kdeconnect.backends.lan
 import android.content.Context
 import android.os.SystemClock
 import android.util.Log
+import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonObject
@@ -36,17 +37,24 @@ import java.security.cert.CertificateException
 import javax.net.ssl.SSLHandshakeException
 import javax.net.ssl.SSLSocket
 import kotlin.concurrent.Volatile
+import kotlin.random.Random
 
 class LanLink(
     context: Context,
     linkProvider: BaseLinkProvider,
     override var deviceInfo: DeviceInfo,
-    @Volatile private var socket: SSLSocket
+    @Volatile private var socket: SSLSocket,
+    connectionNumber: Long
 ) : BaseLink(context, linkProvider) {
 
     override val name = "LanLink"
 
     private val writeLock = Any()
+
+    /** The number of the connection we are using, see [shouldKeepCurrentConnection] */
+    @Volatile
+    var connectionNumber: Long = connectionNumber
+        private set
 
     override fun disconnect() {
         Log.i(TAG, "Disconnect socket: ${socket.hashCode()}")
@@ -57,12 +65,18 @@ class LanLink(
         }
     }
 
-    fun reset(newSocket: SSLSocket, newDeviceInfo: DeviceInfo) {
+    fun reset(newSocket: SSLSocket, newConnectionNumber: Long, newDeviceInfo: DeviceInfo) {
         deviceInfo = newDeviceInfo
         val oldSocket = socket
         socket = newSocket
+        connectionNumber = newConnectionNumber
         oldSocket.closeSafe() // This should cancel the readThread
         startListening()
+    }
+
+    /** Returns true if the new connection has to be closed instead of replacing our current one */
+    fun shouldKeepCurrentConnection(newNumber: Long): Boolean {
+        return !socket.isClosed && shouldKeepCurrentConnection(connectionNumber, newNumber)
     }
 
     fun startListening() {
@@ -264,6 +278,37 @@ class LanLink(
         private const val TAG = "LanLink"
         private const val MAX_PACKET_SIZE: Int = 32 * 1024 * 1024
         private const val MAX_UNPAIRED_PACKET_SIZE: Int = 64 * 1024
+
         private const val PAYLOAD_BUFFER_SIZE: Int = 256 * 1024
+
+        internal const val MAX_CONNECTION_NUMBER: Long = (1L shl 53) - 1 // Larger integers aren't exact in JSON
+        internal const val MAX_CONNECTION_NUMBER_STEP: Long = 1L shl 31
+
+        /** Returns a random number higher than [currentNumber], or 0 if it would be too large */
+        internal fun generateConnectionNumber(currentNumber: Long): Long {
+            val number = currentNumber + Random.nextLong(1, MAX_CONNECTION_NUMBER_STEP + 1)
+            return if (number <= MAX_CONNECTION_NUMBER) number else 0
+        }
+
+        /** Returns the number of a connection given the ones sent by each device, or 0 if any of them isn't valid */
+        internal fun combineConnectionNumbers(sent: Long, received: Long): Long {
+            if (sent <= 0 || received !in 1..MAX_CONNECTION_NUMBER) {
+                return 0
+            }
+            return maxOf(sent, received)
+        }
+
+        /**
+         * When two devices connect to each other at the same time, each can see a different socket as the newest and close the other.
+         * To avoid it, both keep the connection with the highest number. In each connection, both devices send a random number higher
+         * than the number of the connection they are using, if any, and the highest of the two is the number of the new connection.
+         * This way a connection started later always has a higher number. The desktop and iOS apps must follow the same rules.
+         *
+         * Connections have no number (0) if the other device doesn't support this. In that case we use the newest.
+         */
+        @VisibleForTesting
+        internal fun shouldKeepCurrentConnection(currentNumber: Long, newNumber: Long): Boolean {
+            return newNumber != 0L && currentNumber > newNumber
+        }
     }
 }
