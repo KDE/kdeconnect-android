@@ -140,15 +140,16 @@ class LanLink(
             }
 
             // Send body of the network packet
-            try {
-                // Lock so packets sent from different threads don't interleave
-                synchronized(writeLock) {
-                    np.serializeTo(socket.outputStream)
+            // Lock so packets sent from different threads don't interleave
+            synchronized(writeLock) {
+                val currentSocket = socket
+                try {
+                    np.serializeTo(currentSocket.outputStream)
+                } catch (e: Exception) {
+                    currentSocket.closeSafe() // It's broken. Don't use disconnect(), since we might have a new socket already
+                    server?.closeSafe()
+                    throw e
                 }
-            } catch (e: Exception) {
-                disconnect() // main socket is broken, disconnect
-                server?.closeSafe()
-                throw e
             }
 
             // Send payload

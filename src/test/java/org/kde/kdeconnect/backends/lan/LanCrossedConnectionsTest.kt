@@ -25,6 +25,7 @@ import org.kde.kdeconnect.DeviceInfo
 import org.kde.kdeconnect.DeviceType
 import org.kde.kdeconnect.MockContext
 import org.kde.kdeconnect.NetworkPacket
+import org.kde.kdeconnect.backends.BaseLink
 import org.kde.kdeconnect.backends.BaseLinkProvider.ConnectionReceiver
 import org.kde.kdeconnect.backends.lan.LanLinkProvider.ConnectionStarted
 import org.kde.kdeconnect.helpers.DeviceHelper
@@ -34,6 +35,8 @@ import org.kde.kdeconnect.helpers.TrustedNetworkHelper
 import org.kde.kdeconnect.helpers.security.SslHelper
 import org.robolectric.RobolectricTestRunner
 import java.io.ByteArrayOutputStream
+import java.io.IOException
+import java.io.OutputStream
 import java.net.DatagramPacket
 import java.net.InetAddress
 import java.security.cert.Certificate
@@ -83,6 +86,12 @@ class LanCrossedConnectionsTest {
         provider.addOrUpdateLink(socket, connectionNumber, deviceInfo)
     }
 
+    private fun getLink(): BaseLink {
+        val link = slot<BaseLink>()
+        verify { receiver.onConnectionReceived(capture(link)) }
+        return link.captured
+    }
+
     private fun assertKept(kept: SSLSocket, closed: SSLSocket) {
         assertFalse(kept.isClosed)
         assertTrue(closed.isClosed)
@@ -117,6 +126,31 @@ class LanCrossedConnectionsTest {
         higher.close()
         addLink(lower, 1)
         assertKept(lower, closed = higher)
+    }
+
+    // The write fails because the socket is replaced meanwhile, which must not close the new one
+    @Test
+    fun failedWriteDoesNotCloseTheNewConnection() {
+        val old = createSocket()
+        val new = createSocket()
+        every { old.outputStream } returns object : OutputStream() {
+            override fun write(b: Int) {
+                addLink(new, 2)
+                throw IOException("Socket closed")
+            }
+        }
+        addLink(old, 1)
+        assertFalse(getLink().sendPacket(NetworkPacket("kdeconnect.ping"), mockk(relaxed = true), true))
+        assertKept(new, closed = old)
+    }
+
+    @Test
+    fun failedWriteClosesTheConnection() {
+        val socket = createSocket()
+        every { socket.outputStream } throws IOException("Broken pipe")
+        addLink(socket, 1)
+        assertFalse(getLink().sendPacket(NetworkPacket("kdeconnect.ping"), mockk(relaxed = true), true))
+        assertTrue(socket.isClosed)
     }
 
     // The newest connection is used if any of them has no number, or if they are equal
