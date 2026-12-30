@@ -6,6 +6,7 @@
 package org.kde.kdeconnect.helpers
 
 import android.content.Context
+import android.content.res.AssetFileDescriptor
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.MediaStore
@@ -108,7 +109,8 @@ object FilesHelper {
     fun uriToNetworkPacket(context: Context, uri: Uri, type: String): NetworkPacket? {
         try {
             val contentResolver = context.contentResolver
-            val inputStream = contentResolver.openInputStream(uri)
+            val fileDescriptor = contentResolver.openAssetFileDescriptor(uri, "r")
+            val inputStream = fileDescriptor?.createInputStream()
 
             val packet = NetworkPacket(type)
 
@@ -154,10 +156,15 @@ object FilesHelper {
                 return Triple(null, sizeDefault, null)
             }
 
-            val (filename, size, lastModified) = when (uri.scheme) {
+            val (filename, reportedSize, lastModified) = when (uri.scheme) {
                 "file" -> fileSchemeExtract()
                 else -> contentResolverExtract()
             }
+
+            // The size reported by MediaStore is outdated if the file was edited after it was last scanned,
+            // so prefer the size of the opened file. It's unknown if the provider gives us a pipe.
+            val openedSize = fileDescriptor?.length ?: AssetFileDescriptor.UNKNOWN_LENGTH
+            val size = if (openedSize != AssetFileDescriptor.UNKNOWN_LENGTH) openedSize else reportedSize
 
             if (filename != null) {
                 packet["filename"] = filename
