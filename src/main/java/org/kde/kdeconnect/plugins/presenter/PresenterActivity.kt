@@ -19,10 +19,11 @@ import android.text.format.DateUtils
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import android.view.KeyEvent
-import android.view.MotionEvent
 import android.view.WindowManager
 import androidx.activity.compose.setContent
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -56,7 +57,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInteropFilter
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
@@ -94,6 +95,7 @@ class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPref
     private var sensitivity = 0.03f
     private var zoomControlsVisible by mutableStateOf(false)
     private var timerVisible by mutableStateOf(false)
+    private var pointerActive = false
 
     override fun onSensorChanged(event: SensorEvent?) {
         if (event?.sensor?.type == Sensor.TYPE_GYROSCOPE) {
@@ -127,12 +129,34 @@ class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPref
         createMediaSession()
     }
 
+    override fun onPause() {
+        // The button can still be held when we leave the activity
+        stopPointer()
+        super.onPause()
+    }
+
     override fun onDestroy() {
         if (::prefs.isInitialized) {
             prefs.unregisterOnSharedPreferenceChangeListener(this)
         }
         mediaSession?.release()
         super.onDestroy()
+    }
+
+    private fun startPointer() {
+        val sensorManager = getSystemService<SensorManager>() ?: return
+        pointerActive = sensorManager.registerListener(
+            this,
+            sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE),
+            SensorManager.SENSOR_DELAY_GAME
+        )
+    }
+
+    private fun stopPointer() {
+        if (!pointerActive) return
+        pointerActive = false
+        getSystemService<SensorManager>()?.unregisterListener(this)
+        plugin.stopPointer()
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
@@ -261,24 +285,20 @@ class PresenterActivity : AppCompatActivity(), SensorEventListener, OnSharedPref
                         modifier = Modifier
                             .fillMaxSize()
                             .weight(1f)
-                            .pointerInteropFilter { event ->
-                                when (event.action) {
-                                    MotionEvent.ACTION_DOWN -> {
-                                        haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        sensorManager.registerListener(
-                                            this@PresenterActivity,
-                                            sensorManager.getDefaultSensor(Sensor.TYPE_GYROSCOPE),
-                                            SensorManager.SENSOR_DELAY_GAME
-                                        )
-                                    }
-
-                                    MotionEvent.ACTION_UP -> {
+                            .pointerInput(Unit) {
+                                awaitEachGesture {
+                                    awaitFirstDown(requireUnconsumed = false)
+                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    startPointer()
+                                    try {
+                                        // Only includes touches that started on this button
+                                        do {
+                                            val event = awaitPointerEvent()
+                                        } while (event.changes.any { it.pressed })
                                         haptics.performHapticFeedback(HapticFeedbackType.GestureEnd)
-                                        sensorManager.unregisterListener(this@PresenterActivity)
-                                        plugin.stopPointer()
-                                        false
+                                    } finally {
+                                        stopPointer()
                                     }
-                                    else -> false
                                 }
                             },
                         text = stringResource(R.string.presenter_pointer),
