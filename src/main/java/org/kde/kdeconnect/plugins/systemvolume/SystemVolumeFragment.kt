@@ -64,7 +64,7 @@ class SystemVolumeFragment : BaseFragment<SystemVolumeFragmentBinding>(),
     override fun updateSink(sink: Sink) {
         // Don't set progress while the slider is moved
         if (!tracking) {
-            requireActivity().runOnUiThread {
+            activity?.runOnUiThread {
                 if (::recyclerAdapter.isInitialized) {
                     recyclerAdapter.notifyDataSetChanged()
                 }
@@ -79,6 +79,9 @@ class SystemVolumeFragment : BaseFragment<SystemVolumeFragmentBinding>(),
     private fun unregisterPluginHandlers() {
         if (::plugin.isInitialized) {
             plugin.removeSinkListener(this@SystemVolumeFragment)
+            for (sink in plugin.sinks) {
+                sink.removeListener(this@SystemVolumeFragment)
+            }
         }
     }
 

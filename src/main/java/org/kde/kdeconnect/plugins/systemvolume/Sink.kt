@@ -10,6 +10,7 @@ import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.decodeFromJsonElement
 import org.kde.kdeconnect.helpers.JsonHelper.json
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.math.roundToInt
 
 class Sink {
@@ -35,7 +36,7 @@ class Sink {
         private set
     val maxVolume: Int
     private var enabled: Boolean
-    private val listeners: MutableList<UpdateListener> = mutableListOf()
+    private val listeners: MutableList<UpdateListener> = CopyOnWriteArrayList()
 
     @Throws(SerializationException::class)
     constructor(obj: JsonElement) {
