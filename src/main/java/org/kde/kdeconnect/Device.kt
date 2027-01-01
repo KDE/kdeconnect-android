@@ -35,6 +35,7 @@ import org.kde.kdeconnect.DeviceStats.countSent
 import org.kde.kdeconnect.PairingHandler.PairingCallback
 import org.kde.kdeconnect.backends.BaseLink
 import org.kde.kdeconnect.backends.BaseLink.PacketReceiver
+import org.kde.kdeconnect.backends.BaseLink.SendResult
 import org.kde.kdeconnect.helpers.DeviceHelper
 import org.kde.kdeconnect.helpers.NotificationHelper
 import org.kde.kdeconnect.helpers.TrustedDevices
@@ -410,6 +411,7 @@ class Device private constructor(
 
     private fun failUnsentPackets(unsent: List<NetworkPacketWithCallback>) {
         unsent.forEach { (np, callback) ->
+            np.payload?.close()
             callback.onFailure(Exception("Device disconnected, packet ${np.type} not sent"))
         }
     }
@@ -526,6 +528,7 @@ class Device private constructor(
     @AnyThread
     fun sendPacket(np: NetworkPacket, callback: SendPacketStatusCallback) {
         if (sendCoroutine == null) {
+            np.payload?.close()
             callback.onFailure(Exception("Device disconnected, packet ${np.type} not sent"))
             return
         }
@@ -545,6 +548,8 @@ class Device private constructor(
     /**
      * Send `np` over one of this device's connected [.links].
      *
+     * The payload, if any, gets closed even if the packet can't be sent.
+     *
      * @param np                        the packet to send
      * @param callback                  a callback that can receive realtime updates
      * @param sendPayloadFromSameThread when set to true and np contains a Payload, this function
@@ -561,28 +566,31 @@ class Device private constructor(
     ): Boolean {
         if (!supportsPacketType(np.type)) {
             Log.e("KDE/sendPacket", "Tried to send an unsupported packet type ${np.type} to: ${deviceInfo.name}")
+            np.payload?.close()
             return false
         }
 
-        val success = links.any { link ->
-            try {
+        var result = SendResult.NOT_SENT
+        for (link in links) {
+            result = try {
                 link.sendPacket(np, callback, sendPayloadFromSameThread)
             } catch (e: IOException) {
                 Log.w("KDE/sendPacket", "Failed to send packet", e)
-                false
-            }.also { sent ->
-                countSent(deviceId, np.type, sent)
+                SendResult.NOT_SENT
             }
+            countSent(deviceId, np.type, result == SendResult.SENT)
+            if (result != SendResult.NOT_SENT) break
         }
 
-        if (!success) {
+        if (result == SendResult.NOT_SENT) {
+            np.payload?.close()
             Log.e(
                 "KDE/sendPacket",
                 "No device link (of ${links.size} available) could send the packet. Packet ${np.type} to ${deviceInfo.name} lost!"
             )
         }
 
-        return success
+        return result == SendResult.SENT
     }
 
     //

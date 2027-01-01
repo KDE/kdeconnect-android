@@ -111,8 +111,8 @@ class LanLink(
         np: NetworkPacket,
         callback: Device.SendPacketStatusCallback,
         sendPayloadFromSameThread: Boolean
-    ): Boolean {
-        var payloadTransferStarted = false
+    ): SendResult {
+        var packetSent = false
         try {
             // Prepare socket for the payload
             val server: ServerSocket? = if (np.hasPayload()) {
@@ -136,11 +136,11 @@ class LanLink(
                 server?.closeSafe()
                 throw e
             }
+            packetSent = true
 
             // Send payload
             if (server != null) {
                 if (sendPayloadFromSameThread) {
-                    payloadTransferStarted = true
                     sendPayload(np, callback, server)
                 } else {
                     ThreadHelper.runOnNewThread {
@@ -151,22 +151,18 @@ class LanLink(
                             Log.e(TAG, "Async sendPayload failed for packet of type ${np.type}. The Plugin was NOT notified.")
                         }
                     }
-                    payloadTransferStarted = true
                 }
+            } else {
+                np.payload?.close() // It's empty, there is nothing to transfer
             }
 
             if (!np.isCanceled) {
                 callback.onSuccess()
             }
-            return true
+            return SendResult.SENT
         } catch (e: Exception) {
             callback.onFailure(e)
-            return false
-        } finally {
-            // Close the payload if we never called sendPayload(). Otherwise it will close it.
-            if (!payloadTransferStarted) {
-                np.payload?.close()
-            }
+            return if (packetSent) SendResult.PAYLOAD_FAILED else SendResult.NOT_SENT
         }
     }
 

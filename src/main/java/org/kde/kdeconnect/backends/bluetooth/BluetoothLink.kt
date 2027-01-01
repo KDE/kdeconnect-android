@@ -96,9 +96,10 @@ class BluetoothLink(
 
     @WorkerThread
     @Throws(IOException::class)
-    override fun sendPacket(np: NetworkPacket, callback: Device.SendPacketStatusCallback, sendPayloadFromSameThread: Boolean): Boolean {
+    override fun sendPacket(np: NetworkPacket, callback: Device.SendPacketStatusCallback, sendPayloadFromSameThread: Boolean): SendResult {
         // sendPayloadFromSameThread is ignored, we always send from the same thread!
 
+        var packetSent = false
         return try {
             var transferUuid: UUID? = null
             if (np.hasPayload()) {
@@ -113,6 +114,7 @@ class BluetoothLink(
                 disconnect() // part of the packet may have been written
                 throw e
             }
+            packetSent = true
             if (transferUuid != null) {
                 try {
                     connection.getChannelOutputStream(transferUuid).use { payloadStream ->
@@ -132,18 +134,20 @@ class BluetoothLink(
                     }
                 } catch (e: Exception) {
                     callback.onFailure(e)
-                    return false
+                    return SendResult.PAYLOAD_FAILED
+                } finally {
+                    np.payload?.close()
                 }
+            } else {
+                np.payload?.close() // It's empty, there is nothing to transfer
             }
             if (!np.isCanceled) {
                 callback.onSuccess()
             }
-            true
+            SendResult.SENT
         } catch (e: Exception) {
             callback.onFailure(e)
-            false
-        } finally {
-            np.payload?.close()
+            if (packetSent) SendResult.PAYLOAD_FAILED else SendResult.NOT_SENT
         }
     }
 

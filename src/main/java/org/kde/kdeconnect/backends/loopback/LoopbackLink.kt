@@ -28,7 +28,7 @@ class LoopbackLink : BaseLink {
         }
 
     @WorkerThread
-    override fun sendPacket(np: NetworkPacket, callback: Device.SendPacketStatusCallback, sendPayloadFromSameThread: Boolean): Boolean {
+    override fun sendPacket(np: NetworkPacket, callback: Device.SendPacketStatusCallback, sendPayloadFromSameThread: Boolean): SendResult {
         packetReceived(np)
         if (np.hasPayload()) {
             callback.onPayloadProgressChanged(0)
@@ -36,6 +36,6 @@ class LoopbackLink : BaseLink {
             callback.onPayloadProgressChanged(100)
         }
         callback.onSuccess()
-        return true
+        return SendResult.SENT
     }
 }
