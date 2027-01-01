@@ -25,7 +25,7 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import androidx.core.net.toUri
 import org.kde.kdeconnect.NetworkPacket
-import org.kde.kdeconnect.helpers.FilesHelper.uriToNetworkPacket
+import org.kde.kdeconnect.helpers.FilesHelper
 import org.kde.kdeconnect.helpers.IntentHelper
 import org.kde.kdeconnect.helpers.IntentHelper.startActivityFromBackgroundOrCreateNotification
 import org.kde.kdeconnect.helpers.ThreadHelper
@@ -235,7 +235,9 @@ class SharePlugin : Plugin() {
 
     fun sendFiles(uriList: List<Uri>, onComplete: (() -> Unit)? = null) {
         //Read all the data early, as we only have permissions to do it while the activity is alive
-        val packets = uriList.mapNotNull { uriToNetworkPacket(context, it, PACKET_TYPE_SHARE_REQUEST) }
+        val packets = uriList.mapNotNull {
+            FilesHelper.uriToNetworkPacket(context, it, PACKET_TYPE_SHARE_REQUEST)
+        }
 
         try {
             if (packets.isEmpty()) {

@@ -156,7 +156,7 @@ object FilesHelper {
                 return Triple(null, sizeDefault, null)
             }
 
-            val (filename, reportedSize, lastModified) = when (uri.scheme) {
+            val [filename, reportedSize, lastModified] = when (uri.scheme) {
                 "file" -> fileSchemeExtract()
                 else -> contentResolverExtract()
             }
