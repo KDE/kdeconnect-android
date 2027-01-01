@@ -90,33 +90,33 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
             lock.withLock { return readBuffer.position() }
         }
 
+        /** How much more we can request without overflowing the buffer. Call with the lock held. */
+        fun requestableAmount(): Int = BUFFER_SIZE - readBuffer.position() - requestedReadAmount
+
+        /** Requests more data before we run out of it, so the other end doesn't have to stop sending. */
+        private fun requestMoreIfNeeded() {
+            val makeRequest = lock.withLock { open && requestableAmount() >= MIN_READ_REQUEST }
+            if (makeRequest) {
+                multiplexer.readRequest(id)
+            }
+        }
+
         fun read(b: ByteArray, off: Int, len: Int): Int {
             if (len == 0) return 0
             while (true) {
-                var makeRequest: Boolean
+                var numberRead: Int
                 lock.withLock {
-                    if (readBuffer.position() >= len) {
-                        readBuffer.flip()
-                        readBuffer[b, off, len]
-                        readBuffer.compact()
-
-                        //TODO: non-blocking (opportunistic) read request
-                        return len
-                    } else if (readBuffer.position() > 0) {
-                        val numberRead = readBuffer.position()
+                    numberRead = minOf(readBuffer.position(), len)
+                    if (numberRead > 0) {
                         readBuffer.flip()
                         readBuffer[b, off, numberRead]
                         readBuffer.compact()
-
-                        //TODO: non-blocking (opportunistic) read request
-                        return numberRead
+                    } else if (!open) {
+                        return -1
                     }
-                    if (!open) return -1
-                    makeRequest = requestedReadAmount < BUFFER_SIZE
                 }
-                if (makeRequest) {
-                    multiplexer.readRequest(id)
-                }
+                requestMoreIfNeeded()
+                if (numberRead > 0) return numberRead
                 lock.withLock {
                     if (!open) return -1
                     if (readBuffer.position() <= 0) {
@@ -180,6 +180,9 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
 
     private val channels: MutableMap<UUID, Channel> = HashMap()
     private val channelsLock = ReentrantLock()
+    // Writing can block until the other end reads, so never write while holding channelsLock: the
+    // listening thread needs it, and if both ends stop reading neither can finish writing.
+    private val writeLock = ReentrantLock()
     private var open = true
     private var receivedProtocolVersion = false
 
@@ -198,7 +201,14 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
         message.position(19)
         message.putShort(1.toShort())
         message.putShort(1.toShort())
-        socket.outputStream.write(data)
+        writeToSocket(data)
+    }
+
+    @Throws(IOException::class)
+    private fun writeToSocket(data: ByteArray) {
+        writeLock.withLock {
+            socket.outputStream.write(data)
+        }
     }
 
     private fun handleException(e: Exception) {
@@ -219,32 +229,30 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
 
     private fun closeChannel(id: UUID) {
         channelsLock.withLock {
-            if (channels.containsKey(id)) {
-                channels.remove(id)
-                val data = ByteArray(19)
-                val message = ByteBuffer.wrap(data)
-                message.order(ByteOrder.BIG_ENDIAN)
-                message.put(MESSAGE_CLOSE_CHANNEL)
-                message.putShort(0.toShort())
-                message.putLong(id.mostSignificantBits)
-                message.putLong(id.leastSignificantBits)
-                try {
-                    socket.outputStream.write(data)
-                } catch (e: IOException) {
-                    handleException(e)
-                }
-            }
+            channels.remove(id) ?: return
+        }
+        val data = ByteArray(19)
+        val message = ByteBuffer.wrap(data)
+        message.order(ByteOrder.BIG_ENDIAN)
+        message.put(MESSAGE_CLOSE_CHANNEL)
+        message.putShort(0.toShort())
+        message.putLong(id.mostSignificantBits)
+        message.putLong(id.leastSignificantBits)
+        try {
+            writeToSocket(data)
+        } catch (e: IOException) {
+            handleException(e)
         }
     }
 
     private fun readRequest(id: UUID) {
+        val data = ByteArray(21)
         channelsLock.withLock {
             val channel = channels[id] ?: return
-            val data = ByteArray(21)
             channel.lock.withLock {
                 if (!channel.open) return
-                if (channel.readBuffer.position() + channel.requestedReadAmount >= BUFFER_SIZE) return
-                val amount = BUFFER_SIZE - channel.readBuffer.position() - channel.requestedReadAmount
+                val amount = channel.requestableAmount()
+                if (amount <= 0) return
                 val message = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN)
                 message.put(MESSAGE_READ)
                 message.putShort(2.toShort())
@@ -252,24 +260,24 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
                 message.putLong(id.leastSignificantBits)
                 message.putShort(amount.toShort())
                 channel.requestedReadAmount += amount
-                try {
-                    socket.outputStream.write(data)
-                } catch (e: IOException) {
-                    handleException(e)
-                } catch (e: NullPointerException) {
-                    handleException(e)
-                }
                 channel.lockCondition.signalAll()
             }
+        }
+        try {
+            writeToSocket(data)
+        } catch (e: IOException) {
+            handleException(e)
+        } catch (e: NullPointerException) {
+            handleException(e)
         }
     }
 
     @Throws(IOException::class)
     private fun writeRequest(id: UUID, writeData: ByteArray, off: Int, writeLen: Int): Int {
+        var length: Int
+        val data: ByteArray
         channelsLock.withLock {
             val channel = channels[id] ?: return 0
-            val data = ByteArray(19 + BUFFER_SIZE)
-            var length: Int
             channel.lock.withLock {
                 if (!channel.open) return 0
                 if (channel.freeWriteAmount == 0) return 0
@@ -277,6 +285,7 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
                 if (writeLen < length) {
                     length = writeLen
                 }
+                data = ByteArray(19 + length)
                 val message = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN)
                 message.put(MESSAGE_WRITE)
                 //Convert length to signed short
@@ -294,19 +303,21 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
                 channel.freeWriteAmount -= length
                 channel.lockCondition.signalAll()
             }
-            try {
-                socket.outputStream.write(data, 0, 19 + length)
-            } catch (e: IOException) {
-                handleException(e)
-            }
-            return length
         }
+        try {
+            writeToSocket(data)
+        } catch (e: IOException) {
+            handleException(e)
+        }
+        return length
     }
 
     @Throws(IOException::class)
     private fun flush() {
         channelsLock.withLock {
             if (!open) return
+        }
+        writeLock.withLock {
             socket.outputStream.flush()
         }
     }
@@ -325,21 +336,23 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
     @Throws(IOException::class)
     fun newChannel(): UUID {
         val id = UUID.randomUUID()
+        // Add it before telling the other end, which can request data as soon as it knows about it
         channelsLock.withLock {
-            val data = ByteArray(19)
-            val message = ByteBuffer.wrap(data)
-            message.order(ByteOrder.BIG_ENDIAN)
-            message.put(MESSAGE_OPEN_CHANNEL)
-            message.putShort(0.toShort())
-            message.putLong(id.mostSignificantBits)
-            message.putLong(id.leastSignificantBits)
-            try {
-                socket.outputStream.write(data)
-            } catch (e: IOException) {
-                handleException(e)
-                throw e
-            }
+            if (!open) throw IOException("Connection closed!")
             channels.put(id, Channel(this, id))
+        }
+        val data = ByteArray(19)
+        val message = ByteBuffer.wrap(data)
+        message.order(ByteOrder.BIG_ENDIAN)
+        message.put(MESSAGE_OPEN_CHANNEL)
+        message.putShort(0.toShort())
+        message.putLong(id.mostSignificantBits)
+        message.putLong(id.leastSignificantBits)
+        try {
+            writeToSocket(data)
+        } catch (e: IOException) {
+            handleException(e)
+            throw e
         }
         return id
     }
@@ -394,7 +407,7 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
 
         @Throws(IOException::class)
         private fun readMessage() {
-            var data = ByteArray(BUFFER_SIZE)
+            var data = ByteArray(19)
             readBuffer(data, 19)
             val message = ByteBuffer.wrap(data, 0, 19).order(ByteOrder.BIG_ENDIAN)
             val type = message.get()
@@ -444,6 +457,7 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
                     if (length > BUFFER_SIZE) {
                         throw IOException("Message length is bigger than read size!")
                     }
+                    data = ByteArray(length)
                     readBuffer(data, length)
                     channelsLock.withLock {
                         val channel = channels[channelId] ?: return
@@ -511,7 +525,10 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
 
     companion object {
         private val DEFAULT_CHANNEL = UUID.fromString("a0d0aaf4-1072-4d81-aa35-902a954b1266")
-        private const val BUFFER_SIZE = 4096
+        // The other end can't send more than this per round trip, so a small value limits the transfer
+        // speed. This is the maximum that fits in the 2 bytes of a MESSAGE_READ.
+        private const val BUFFER_SIZE = 65535
+        private const val MIN_READ_REQUEST = BUFFER_SIZE / 2
         private const val MESSAGE_PROTOCOL_VERSION: Byte = 0 //Negotiate the protocol version
         private const val MESSAGE_OPEN_CHANNEL: Byte = 1 //Open a new channel
         private const val MESSAGE_CLOSE_CHANNEL: Byte = 2 //Close a channel
