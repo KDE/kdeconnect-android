@@ -1,13 +1,20 @@
 package org.kde.kdeconnect.plugins.clipboard
 
 import android.app.Application
+import android.content.ClipDescription
+import android.content.ClipboardManager
 import android.content.Context
+import android.os.Build
+import androidx.core.content.ContextCompat
+import androidx.core.content.getSystemService
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.mockkStatic
 import io.mockk.spyk
+import io.mockk.unmockkAll
 import io.mockk.verify
 import org.junit.After
 import org.junit.Assert
@@ -18,11 +25,13 @@ import org.kde.kdeconnect.Device
 import org.kde.kdeconnect.MockSharedPreference
 import org.kde.kdeconnect.NetworkPacket
 import org.kde.kdeconnect_tp.R
+import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
 class ClipboardPluginTest {
     private lateinit var clipboardPlugin: ClipboardPlugin
     private lateinit var clipboardListener: ClipboardListener
+    private lateinit var clipboardManager: ClipboardManager
     private lateinit var context: Application
     private lateinit var device: Device
     private lateinit var preferences: MockSharedPreference
@@ -47,6 +56,15 @@ class ClipboardPluginTest {
         mockkObject(ClipboardListener.Companion)
         every { ClipboardListener.instance(context) } returns clipboardListener
 
+        clipboardManager = mockk(relaxed = true) {
+            every { primaryClipDescription } returns null
+        }
+        mockkStatic(ContextCompat::class)
+        every { context.getSystemService<ClipboardManager>() } returns clipboardManager
+
+        mockkObject(ClipboardPlugin.Companion)
+        every { ClipboardPlugin.canSyncAutomatically(context) } returns true
+
         device = mockk {
             every { deviceId } returns "testDevice"
             every { sendPacket(any()) } answers {
@@ -61,6 +79,7 @@ class ClipboardPluginTest {
 
     @After
     fun cleanup() {
+        unmockkAll()
         packet = null // Remove old capture packet
         preferences.edit().clear().apply()
     }
@@ -112,6 +131,77 @@ class ClipboardPluginTest {
 
         // Verify that the clipboard content is NOT updated
         verify(exactly = 0) { clipboardListener.setText(content) }
+    }
+
+    @Test
+    fun testReceiveConnectPacketIgnoredWhenPacketTimestampZero() {
+        val content = "packet-timestamp-zero"
+        val packet = NetworkPacket("kdeconnect.clipboard.connect").apply {
+            set("content", content)
+            set("timestamp", 0L)
+        }
+
+        Assert.assertFalse(clipboardPlugin.onPacketReceived(packet))
+        verify(exactly = 0) { clipboardListener.setText(any()) }
+    }
+
+    @Config(sdk = [Build.VERSION_CODES.Q])
+    @Test
+    fun testReceiveConnectPacketIgnoredWhenLocalTimestampUnknown() {
+        every { ClipboardPlugin.canSyncAutomatically(context) } returns false
+        every { clipboardListener.updateTimestamp } returns 0L
+        every { clipboardManager.primaryClipDescription } returns null
+
+        val content = "remote-clip-should-not-overwrite"
+        val packet = NetworkPacket("kdeconnect.clipboard.connect").apply {
+            set("content", content)
+            set("timestamp", System.currentTimeMillis())
+        }
+
+        Assert.assertFalse(clipboardPlugin.onPacketReceived(packet))
+        verify(exactly = 0) { clipboardListener.setText(any()) }
+    }
+
+    @Config(sdk = [Build.VERSION_CODES.Q])
+    @Test
+    fun testReceiveConnectPacketIgnoredWhenSystemClipIsNewer() {
+        val now = System.currentTimeMillis()
+        every { ClipboardPlugin.canSyncAutomatically(context) } returns false
+        every { clipboardListener.updateTimestamp } returns 0L
+        val clipDescription = mockk<ClipDescription> {
+            every { timestamp } returns now
+        }
+        every { clipboardManager.primaryClipDescription } returns clipDescription
+
+        val content = "older-remote-clip"
+        val packet = NetworkPacket("kdeconnect.clipboard.connect").apply {
+            set("content", content)
+            set("timestamp", now - 5000L)
+        }
+
+        Assert.assertFalse(clipboardPlugin.onPacketReceived(packet))
+        verify(exactly = 0) { clipboardListener.setText(any()) }
+    }
+
+    @Config(sdk = [Build.VERSION_CODES.Q])
+    @Test
+    fun testReceiveConnectPacketAppliedWhenSystemClipIsOlder() {
+        val now = System.currentTimeMillis()
+        every { ClipboardPlugin.canSyncAutomatically(context) } returns false
+        every { clipboardListener.updateTimestamp } returns 0L
+        val clipDescription = mockk<ClipDescription> {
+            every { timestamp } returns now - 5000L
+        }
+        every { clipboardManager.primaryClipDescription } returns clipDescription
+
+        val content = "newer-remote-clip"
+        val packet = NetworkPacket("kdeconnect.clipboard.connect").apply {
+            set("content", content)
+            set("timestamp", now)
+        }
+
+        Assert.assertTrue(clipboardPlugin.onPacketReceived(packet))
+        verify(exactly = 1) { clipboardListener.setText(content) }
     }
 
     @Test(expected = UnsupportedOperationException::class)

@@ -49,7 +49,11 @@ class ClipboardPlugin : Plugin() {
             (PACKET_TYPE_CLIPBOARD_CONNECT) -> {
                 val packetTime = np.getLong("timestamp")
                 // If the packetTime is 0, it means the timestamp is unknown (so do nothing).
-                if (packetTime == 0L || packetTime < ClipboardListener.instance(context).updateTimestamp) {
+                if (packetTime == 0L) {
+                    return false
+                }
+                val localTime = getLocalClipboardTimestamp()
+                if (localTime == null || packetTime < localTime) {
                     return false
                 }
                 if ("content" in np) { // change clipboard if content is in NetworkPacket
@@ -60,6 +64,28 @@ class ClipboardPlugin : Plugin() {
             else -> throw UnsupportedOperationException("Unknown packet type: ${np.type}")
         }
     }
+
+    /**
+     * Returns the latest known timestamp of the local clipboard in epoch milliseconds, or `null`
+     * when background clipboard monitoring is unavailable and the system clipboard timestamp
+     * cannot be read (e.g. Android 10+ without READ_LOGS while the app lacks input focus).
+     */
+    private fun getLocalClipboardTimestamp(): Long? {
+        val systemTimestamp = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context.getSystemService<ClipboardManager>()?.primaryClipDescription?.timestamp ?: 0L
+        } else {
+            0L
+        }
+
+        // Without automatic sync, the listener misses changes made in other apps, so its timestamp may be stale
+        if (!canSyncAutomatically(context) && systemTimestamp <= 0L) {
+            return null
+        }
+
+        val listenerTimestamp = ClipboardListener.instance(context).updateTimestamp
+        return maxOf(listenerTimestamp, systemTimestamp)
+    }
+
 
     private val observer: ClipboardObserver = object : ClipboardObserver {
         override fun clipboardChanged(content: String, contentType: ClipboardListener.ClipboardContentType) {
