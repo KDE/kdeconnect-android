@@ -11,7 +11,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Drawable
-import android.os.Build
 import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.AnyThread
@@ -121,6 +120,11 @@ class Device private constructor(
     private val sendChannel = Channel<NetworkPacketWithCallback>(Channel.UNLIMITED)
     @Volatile
     private var sendCoroutine : Job? = null
+
+    /**
+     * Hold it to modify [links] or [sendCoroutine], so the coroutine is always running while there are links.
+     */
+    private val connectionLock = Any()
 
     /**
      * Constructor for remembered, already-trusted devices.
@@ -338,8 +342,11 @@ class Device private constructor(
         get() = links.isNotEmpty()
 
     fun addLink(link: BaseLink) {
+        // FilesHelper.LogOpenFileCount();
         var unsent = emptyList<NetworkPacketWithCallback>()
-        synchronized(sendChannel) {
+        val wasEmpty: Boolean
+        synchronized(connectionLock) {
+            // Start the coroutine before adding the link, because sendPacket() fails without it and doesn't take the lock
             if (sendCoroutine == null) {
                 // Packets that raced with removeLink() could still be in the channel, don't send them now
                 unsent = drainSendChannel()
@@ -349,31 +356,19 @@ class Device private constructor(
                     }
                 }
             }
+
+            wasEmpty = links.isEmpty()
+            // Keep the links sorted by priority
+            val index = links.indexOfFirst { it.linkProvider.priority < link.linkProvider.priority }
+            if (index == -1) links.add(link) else links.add(index, link)
         }
         failUnsentPackets(unsent)
-
-        // FilesHelper.LogOpenFileCount();
-        links.add(link)
-
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
-            // sorting CopyOnWriteArrayList is not supported in SDK < 26 (throws UnsupportedOperationException)
-            val copy = links.toMutableList()
-            copy.sortWith { o1, o2 ->
-                o2.linkProvider.priority compareTo o1.linkProvider.priority
-            }
-            links.clear()
-            links.addAll(copy)
-        } else {
-            links.sortWith { o1, o2 ->
-                o2.linkProvider.priority compareTo o1.linkProvider.priority
-            }
-        }
 
         link.addPacketReceiver(this)
 
         val hasChanges = updateDeviceInfo(link.deviceInfo)
 
-        if (hasChanges || links.size == 1) {
+        if (hasChanges || wasEmpty) {
             reloadPluginsFromSettings()
         }
 
@@ -385,17 +380,21 @@ class Device private constructor(
         // FilesHelper.LogOpenFileCount();
 
         link.removePacketReceiver(this)
-        links.remove(link)
+        synchronized(connectionLock) { links.remove(link) }
         Log.i(
             "KDE/Device",
             "removeLink: ${link.linkProvider.name} -> $name active links: ${links.size}"
         )
         if (links.isEmpty()) {
             reloadPluginsFromSettings()
-            val unsent = synchronized(sendChannel) {
-                sendCoroutine?.cancel(CancellationException("Device disconnected"))
-                sendCoroutine = null
-                drainSendChannel()
+            val unsent = synchronized(connectionLock) {
+                if (links.isEmpty()) {
+                    sendCoroutine?.cancel(CancellationException("Device disconnected"))
+                    sendCoroutine = null
+                    drainSendChannel()
+                } else {
+                    emptyList() // Another link was added while we were reloading the plugins
+                }
             }
             failUnsentPackets(unsent)
         }
