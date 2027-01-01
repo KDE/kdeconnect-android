@@ -194,11 +194,11 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
 
     @Throws(IOException::class)
     private fun sendProtocolVersion() {
-        val data = ByteArray(23)
+        val data = ByteArray(HEADER_SIZE + 4)
         val message = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN)
         message.put(MESSAGE_PROTOCOL_VERSION)
         message.putShort(4.toShort())
-        message.position(19)
+        message.position(HEADER_SIZE)
         message.putShort(1.toShort())
         message.putShort(1.toShort())
         writeToSocket(data)
@@ -231,7 +231,7 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
         channelsLock.withLock {
             channels.remove(id) ?: return
         }
-        val data = ByteArray(19)
+        val data = ByteArray(HEADER_SIZE)
         val message = ByteBuffer.wrap(data)
         message.order(ByteOrder.BIG_ENDIAN)
         message.put(MESSAGE_CLOSE_CHANNEL)
@@ -246,7 +246,7 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
     }
 
     private fun readRequest(id: UUID) {
-        val data = ByteArray(21)
+        val data = ByteArray(HEADER_SIZE + 2)
         channelsLock.withLock {
             val channel = channels[id] ?: return
             channel.lock.withLock {
@@ -285,7 +285,7 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
                 if (writeLen < length) {
                     length = writeLen
                 }
-                data = ByteArray(19 + length)
+                data = ByteArray(HEADER_SIZE + length)
                 val message = ByteBuffer.wrap(data).order(ByteOrder.BIG_ENDIAN)
                 message.put(MESSAGE_WRITE)
                 //Convert length to signed short
@@ -341,7 +341,7 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
             if (!open) throw IOException("Connection closed!")
             channels.put(id, Channel(this, id))
         }
-        val data = ByteArray(19)
+        val data = ByteArray(HEADER_SIZE)
         val message = ByteBuffer.wrap(data)
         message.order(ByteOrder.BIG_ENDIAN)
         message.put(MESSAGE_OPEN_CHANNEL)
@@ -407,9 +407,9 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
 
         @Throws(IOException::class)
         private fun readMessage() {
-            var data = ByteArray(19)
-            readBuffer(data, 19)
-            val message = ByteBuffer.wrap(data, 0, 19).order(ByteOrder.BIG_ENDIAN)
+            var data = ByteArray(HEADER_SIZE)
+            readBuffer(data, HEADER_SIZE)
+            val message = ByteBuffer.wrap(data, 0, HEADER_SIZE).order(ByteOrder.BIG_ENDIAN)
             val type = message.get()
             var length = message.short.toInt()
             //signed short -> unsigned short (as int) conversion
@@ -529,6 +529,7 @@ class ConnectionMultiplexer(private val socket: BluetoothSocket) : Closeable {
         // speed. This is the maximum that fits in the 2 bytes of a MESSAGE_READ.
         private const val BUFFER_SIZE = 65535
         private const val MIN_READ_REQUEST = BUFFER_SIZE / 2
+        private const val HEADER_SIZE = 1 + 2 + 16 //Message type, message length and channel UUID
         private const val MESSAGE_PROTOCOL_VERSION: Byte = 0 //Negotiate the protocol version
         private const val MESSAGE_OPEN_CHANNEL: Byte = 1 //Open a new channel
         private const val MESSAGE_CLOSE_CHANNEL: Byte = 2 //Close a channel
