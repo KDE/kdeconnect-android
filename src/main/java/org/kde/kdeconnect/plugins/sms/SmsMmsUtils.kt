@@ -49,12 +49,10 @@ import org.kde.kdeconnect.helpers.SMSHelper
 import org.kde.kdeconnect.helpers.TelephonyHelper
 import org.kde.kdeconnect.helpers.TelephonyHelper.LocalPhoneNumber
 import org.kde.kdeconnect_tp.R
-import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import java.io.InputStream
 import java.util.Random
 import kotlin.concurrent.thread
 import kotlin.math.abs
@@ -466,48 +464,25 @@ object SmsMmsUtils {
     }
 
     /**
-     * This method loads the byteArray of attachment file stored in the MMS database
-     * @param context Context in which the method is called
-     * @param id part ID of the particular multimedia attachment file of MMS
-     * @return returns the byteArray of the attachment
-     */
-    fun loadAttachment(context: Context, id: Long): ByteArray {
-        val partURI = ContentUris.withAppendedId(SMSHelper.mMSPartUri, id)
-        var byteArray = ByteArray(0)
-
-        // Open inputStream from the specified URI
-        try {
-            context.contentResolver.openInputStream(partURI).use { inputStream ->
-                // Try read from the InputStream
-                if (inputStream != null) {
-                    byteArray = inputStream.readBytes()
-                }
-            }
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-
-        return byteArray
-    }
-
-    /**
      * Create a SMS attachment packet using the partID of the file requested by the device
+     *
+     * The payload reads the attachment from the MMS database as it is sent, so the packet has to be sent or its payload closed.
      */
     fun partIdToMessageAttachmentPacket(context: Context, partID: Long, filename: String, type: String): NetworkPacket? {
-        val attachment = loadAttachment(context, partID)
-        val size = attachment.size.toLong()
-        if (size == 0L) {
-            Log.e("SmsMmsUtils", "Loaded attachment is empty.")
-        }
-
+        val partURI = ContentUris.withAppendedId(SMSHelper.mMSPartUri, partID)
         try {
-            val inputStream: InputStream = ByteArrayInputStream(attachment)
+            val fileDescriptor = context.contentResolver.openAssetFileDescriptor(partURI, "r") ?: return null
+            val size = fileDescriptor.length // -1 if unknown, which is also what Payload expects
+            if (size == 0L) {
+                Log.e("SmsMmsUtils", "Attachment is empty.")
+            }
 
             val np = NetworkPacket(type)
             np["filename"] = filename
-            np.payload = NetworkPacket.Payload(inputStream, size)
+            np.payload = NetworkPacket.Payload(fileDescriptor.createInputStream(), size)
             return np
         } catch (e: Exception) {
+            Log.e("SmsMmsUtils", "Could not open attachment $partID", e)
             return null
         }
     }
