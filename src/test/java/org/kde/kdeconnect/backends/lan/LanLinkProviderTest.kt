@@ -72,20 +72,20 @@ class LanLinkProviderTest {
         val goodInfo = deviceInfo(mockk(relaxed = true))
         val badInfo = deviceInfo(mockk(relaxed = true))
 
-        provider.addOrUpdateLink(socket(), goodInfo)
+        provider.addOrUpdateLink(socket(), 0, goodInfo)
         assertTrue(device!!.isReachable)
         provider.onConnectionLost(lastLink)
         assertFalse(device!!.isReachable)
 
         // A new link with a different certificate is not added to the device
         val badSocket = socket()
-        provider.addOrUpdateLink(badSocket, badInfo)
+        provider.addOrUpdateLink(badSocket, 0, badInfo)
         assertFalse(device!!.isReachable)
         assertFalse(provider.hasDevice(deviceId))
         verify { badSocket.close() }
 
         // A new link with the same certificate is added
-        provider.addOrUpdateLink(socket(), goodInfo)
+        provider.addOrUpdateLink(socket(), 0, goodInfo)
         assertTrue(device!!.isReachable)
         assertTrue(provider.hasDevice(deviceId))
     }

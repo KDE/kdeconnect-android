@@ -64,7 +64,8 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
     private val mdnsDiscovery = MdnsDiscovery(context, this)
 
     private val lastConnectionTimeByDeviceId = ConcurrentHashMap<String, Long>()
-    private val lastConnectionTimeByIp = ConcurrentHashMap<InetAddress, Long>()
+    private val lastUdpTimeByIp = ConcurrentHashMap<InetAddress, Long>()
+    private val lastTcpTimeByIp = ConcurrentHashMap<InetAddress, Long>()
 
     private val customDevicePreferences: SharedPreferences =
         context.getSharedPreferences(context.packageName + "_preferences", Context.MODE_PRIVATE)
@@ -129,11 +130,6 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
             return null
         }
 
-        if (rateLimitByDeviceId(deviceId)) {
-            Log.i("LanLinkProvider", "Discarding second packet from the same device $deviceId received too quickly")
-            return null
-        }
-
         val deviceTrusted = TrustedDevices.isTrustedDevice(context, deviceId)
         if (!deviceTrusted && !TrustedNetworkHelper.isTrustedNetwork(context)) {
             Log.i("KDE/LanLinkProvider", "Ignoring identity packet because the device is not trusted and I'm not on a trusted network.")
@@ -146,10 +142,11 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
     // They received my UDP broadcast and are connecting to me. The first thing they send should be their identity packet.
     @WorkerThread
     @Throws(IOException::class, CertificateException::class)
-    private fun tcpPacketReceived(socket: Socket) {
+    @VisibleForTesting
+    internal fun tcpPacketReceived(socket: Socket) {
         val address = socket.inetAddress
 
-        if (rateLimitByIp(address)) {
+        if (rateLimit(lastTcpTimeByIp, address)) {
             Log.i("LanLinkProvider", "Discarding second TCP packet from the same ip $address received too quickly" )
             socket.closeSafe()
             return
@@ -178,6 +175,17 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
             return
         }
 
+        // Always update the time, so we don't connect to them if we also receive their UDP packet from another address
+        val deviceId = identityPacket.getString("deviceId")
+        val isSameDeviceTooQuickly = rateLimit(lastConnectionTimeByDeviceId, deviceId)
+
+        // We might be connecting to them already because of their UDP packet, and only the tie-break can handle simultaneous connections
+        if (!identityPacket.getBoolean("supportsTieBreak", false) && (isRecent(lastUdpTimeByIp, address) || isSameDeviceTooQuickly)) {
+            Log.i("LanLinkProvider", "Discarding second connection from the same device $deviceId received too quickly")
+            socket.closeSafe()
+            return
+        }
+
         Log.i("KDE/LanLinkProvider", "identity packet received from a TCP connection from ${identityPacket.getString("deviceName")}")
 
         val targetDeviceId = identityPacket.getStringOrNull("targetDeviceId")
@@ -200,38 +208,31 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
         return isPrivateAddress(address) || customDeviceAddresses.contains(address)
     }
 
-    fun rateLimitByIp(address: InetAddress): Boolean {
-        val now = SystemClock.elapsedRealtime()
-        val last = lastConnectionTimeByIp[address]
-        if (last != null && (last + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE > now)) {
-            return true
-        }
-        lastConnectionTimeByIp[address] = now
-        if (lastConnectionTimeByIp.size > MAX_RATE_LIMIT_ENTRIES) {
-            lastConnectionTimeByIp.entries.removeIf { it.value + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE < now }
-        }
-        return false
+    private fun <K : Any> isRecent(lastTimes: ConcurrentHashMap<K, Long>, key: K): Boolean {
+        val last = lastTimes[key]
+        return last != null && (last + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE > SystemClock.elapsedRealtime())
     }
 
-    fun rateLimitByDeviceId(deviceId: String): Boolean {
-        val now = SystemClock.elapsedRealtime()
-        val last = lastConnectionTimeByDeviceId[deviceId]
-        if (last != null && (last + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE > now)) {
+    private fun <K : Any> rateLimit(lastTimes: ConcurrentHashMap<K, Long>, key: K): Boolean {
+        if (isRecent(lastTimes, key)) {
             return true
         }
-        lastConnectionTimeByDeviceId[deviceId] = now
-        if (lastConnectionTimeByDeviceId.size > MAX_RATE_LIMIT_ENTRIES) {
-            lastConnectionTimeByDeviceId.entries.removeIf { it.value + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE < now }
+        val now = SystemClock.elapsedRealtime()
+        lastTimes[key] = now
+        if (lastTimes.size > MAX_RATE_LIMIT_ENTRIES) {
+            lastTimes.entries.removeIf { it.value + MILLIS_DELAY_BETWEEN_CONNECTIONS_TO_SAME_DEVICE < now }
         }
         return false
     }
 
     //I've received their broadcast and should connect to their TCP socket and send my identity.
     @WorkerThread
-    private fun udpPacketReceived(packet: DatagramPacket) {
+    @VisibleForTesting
+    internal fun udpPacketReceived(packet: DatagramPacket) {
         val address = packet.address
 
-        if (rateLimitByIp(address)) {
+        // If they are already connecting to us, we don't need to connect to them
+        if (isRecent(lastTcpTimeByIp, address) || rateLimit(lastUdpTimeByIp, address)) {
             Log.i("LanLinkProvider", "Discarding second UDP packet from the same ip $address received too quickly")
             return
         }
@@ -245,6 +246,12 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
 
         val (identityPacket, deviceTrusted) = unserializeReceivedIdentityPacket(message)
             ?: return
+
+        val deviceId = identityPacket.getString("deviceId")
+        if (rateLimit(lastConnectionTimeByDeviceId, deviceId)) {
+            Log.i("LanLinkProvider", "Discarding second UDP packet from the same device $deviceId received too quickly")
+            return
+        }
 
         Log.i("KDE/LanLinkProvider", "Broadcast identity packet received from ${identityPacket.getString("deviceName")}")
 
@@ -263,6 +270,7 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
             val myIdentity = myDeviceInfo.toIdentityPacket()
             myIdentity["targetDeviceId"] = identityPacket.getString("deviceId")
             myIdentity["targetProtocolVersion"] = identityPacket.getString("protocolVersion")
+            myIdentity["supportsTieBreak"] = true
 
             val out = socket.getOutputStream()
             out.write(myIdentity.serialize().toByteArray())
@@ -299,7 +307,8 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
      */
     @WorkerThread
     @Throws(IOException::class, CertificateException::class)
-    private fun identityPacketReceived(
+    @VisibleForTesting
+    internal fun identityPacketReceived(
         identityPacket: NetworkPacket,
         socket: Socket,
         connectionStarted: ConnectionStarted,
@@ -337,9 +346,14 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
                 val mode = if (clientMode) "client" else "server"
                 try {
                     val secureIdentityPacket: NetworkPacket?
+                    var connectionNumber = 0L
                     if (protocolVersion >= 8) {
                         val myDeviceInfo = DeviceHelper.getDeviceInfo(context)
                         val myIdentity = myDeviceInfo.toIdentityPacket()
+                        val sentNumber = LanLink.generateConnectionNumber(visibleDevices[deviceId]?.connectionNumber ?: 0)
+                        if (sentNumber != 0L) {
+                            myIdentity["connectionNumber"] = sentNumber
+                        }
 
                         val writer = sslSocket.getOutputStream()
                         writer.write(myIdentity.serialize().toByteArray(Charsets.UTF_8))
@@ -364,13 +378,14 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
                             sslSocket.closeSafe()
                             return@runOnNewThread
                         }
+                        connectionNumber = LanLink.combineConnectionNumbers(sentNumber, secureIdentityPacket.getLong("connectionNumber", 0))
                     } else {
                         secureIdentityPacket = identityPacket
                     }
                     val certificate = event.peerCertificates[0]
                     val deviceInfo = DeviceInfo.fromIdentityPacketAndCert(secureIdentityPacket, certificate)
                     Log.i("KDE/LanLinkProvider", "Handshake as $mode successful with ${deviceInfo.name} secured with ${event.cipherSuite}")
-                    addOrUpdateLink(sslSocket, deviceInfo)
+                    addOrUpdateLink(sslSocket, connectionNumber, deviceInfo)
                 } catch (e: SerializationException) {
                     Log.e("KDE/LanLinkProvider", "Remote device doesn't correctly implement protocol version 8", e)
                     sslSocket.closeSafe()
@@ -396,17 +411,18 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
      * Add or update a link in the [.visibleDevices] map.
      *
      * @param socket           a new Socket, which should be used to send and receive packets from the remote device
+     * @param connectionNumber the number of that connection, see [LanLink.shouldKeepCurrentConnection]
      * @param deviceInfo       remote device info
      * @throws IOException if an exception is thrown by [LanLink.reset]
      */
     @VisibleForTesting
     @WorkerThread
     @Synchronized
-    internal fun addOrUpdateLink(socket: SSLSocket, deviceInfo: DeviceInfo) {
+    internal fun addOrUpdateLink(socket: SSLSocket, connectionNumber: Long, deviceInfo: DeviceInfo) {
         var linkCreated = false
         val link = visibleDevices.computeIfAbsent(deviceInfo.id) {
             linkCreated = true
-            LanLink(context, this, deviceInfo, socket)
+            LanLink(context, this, deviceInfo, socket, connectionNumber)
         }
 
         if (linkCreated) {
@@ -426,8 +442,13 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
                 socket.closeSafe()
                 return
             }
+            if (link.shouldKeepCurrentConnection(connectionNumber)) {
+                Log.i("KDE/LanLinkProvider", "Both devices connected at the same time, keeping the current connection to ${deviceInfo.id}")
+                socket.closeSafe()
+                return
+            }
             Log.d("KDE/LanLinkProvider", "Reusing same link for device ${deviceInfo.id}")
-            link.reset(socket, deviceInfo)
+            link.reset(socket, connectionNumber, deviceInfo)
             onDeviceInfoUpdated(deviceInfo)
         }
     }
@@ -661,7 +682,8 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
     val tcpPort: Int?
         get() = tcpServer?.localPort
 
-    private enum class ConnectionStarted {
+    @VisibleForTesting
+    internal enum class ConnectionStarted {
         Locally, Remotely
     }
 

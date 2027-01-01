@@ -99,7 +99,7 @@ class PayloadOwnershipTest {
 
     private fun lanLink(out: OutputStream): LanLink {
         val socket = mockk<SSLSocket>(relaxed = true) { every { outputStream } returns out }
-        return LanLink(context, mockk(relaxed = true) { every { priority } returns 20 }, deviceInfo(), socket)
+        return LanLink(context, mockk(relaxed = true) { every { priority } returns 20 }, deviceInfo(), socket, 0)
     }
 
     private fun bluetoothLink(out: OutputStream) = BluetoothLink(
