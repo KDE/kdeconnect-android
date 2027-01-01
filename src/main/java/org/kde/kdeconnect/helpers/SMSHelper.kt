@@ -11,7 +11,6 @@ import android.content.ContentUris
 import android.content.Context
 import android.database.sqlite.SQLiteException
 import android.media.MediaMetadataRetriever
-import android.media.ThumbnailUtils
 import android.net.Uri
 import android.os.Build
 import android.os.Handler
@@ -581,14 +580,8 @@ object SMSHelper {
                         } else if (MimeType.isTypeImage(contentType)) {
                             val fileName = data.substring(data.lastIndexOf('/') + 1)
 
-                            // Get the actual image from the mms database convert it into thumbnail and encode to Base64
-                            val image = SmsMmsUtils.getMmsImage(context, partID)
-                            if (image != null) {
-                                val thumbnailImage = ThumbnailUtils.extractThumbnail(
-                                    image,
-                                    THUMBNAIL_WIDTH,
-                                    THUMBNAIL_HEIGHT
-                                )
+                            val thumbnailImage = SmsMmsUtils.getMmsImageThumbnail(context, partID, THUMBNAIL_WIDTH, THUMBNAIL_HEIGHT)
+                            if (thumbnailImage != null) {
                                 val encodedThumbnail = SmsMmsUtils.bitMapToBase64(thumbnailImage)
                                 attachments.add(
                                     Attachment(
@@ -599,7 +592,6 @@ object SMSHelper {
                                     )
                                 )
                                 thumbnailImage.recycle()
-                                if (!image.isRecycled) image.recycle()
                             }
                         } else if (MimeType.isTypeVideo(contentType)) {
                             val fileName = data.substring(data.lastIndexOf('/') + 1)

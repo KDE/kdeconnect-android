@@ -40,4 +40,12 @@ class SmsMmsUtilsTest {
         Assert.assertEquals("+1-202-555-0173", result[0].address)
         Assert.assertEquals("+1-202-555-0199", result[1].address)
     }
+
+    @Test
+    fun calculateSampleSizeKeepsMinimumSize() {
+        Assert.assertEquals(16, SmsMmsUtils.calculateSampleSize(4000, 3000, 100, 100))
+        Assert.assertEquals(2, SmsMmsUtils.calculateSampleSize(200, 200, 100, 100))
+        Assert.assertEquals(1, SmsMmsUtils.calculateSampleSize(199, 4000, 100, 100))
+        Assert.assertEquals(1, SmsMmsUtils.calculateSampleSize(50, 50, 100, 100))
+    }
 }

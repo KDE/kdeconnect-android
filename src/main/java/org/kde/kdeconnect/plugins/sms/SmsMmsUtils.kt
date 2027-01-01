@@ -15,6 +15,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.media.ThumbnailUtils
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -421,24 +422,47 @@ object SmsMmsUtils {
     }
 
     /**
-     * Reads the image files attached with an MMS from MMS database
+     * Creates a thumbnail of an image attached to an MMS, without decoding the image at full resolution
      * @param context Context in which the method is called
      * @param id part ID of the image file attached with an MMS message
-     * @return Returns the image as a bitmap
+     * @param width Width of the thumbnail
+     * @param height Height of the thumbnail
+     * @return Returns the thumbnail, cropped to the given size, or null if the image can't be read
      */
-    fun getMmsImage(context: Context, id: Long): Bitmap? {
+    fun getMmsImageThumbnail(context: Context, id: Long, width: Int, height: Int): Bitmap? {
         val partURI = ContentUris.withAppendedId(SMSHelper.mMSPartUri, id)
-        var bitmap: Bitmap? = null
 
         try {
+            // Read only the size of the image first
+            val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             context.contentResolver.openInputStream(partURI).use { inputStream ->
-                bitmap = BitmapFactory.decodeStream(inputStream)
+                BitmapFactory.decodeStream(inputStream, null, options)
             }
+            if (options.outWidth <= 0 || options.outHeight <= 0) {
+                return null
+            }
+
+            options.inJustDecodeBounds = false
+            options.inSampleSize = calculateSampleSize(options.outWidth, options.outHeight, width, height)
+            val image = context.contentResolver.openInputStream(partURI).use { inputStream ->
+                BitmapFactory.decodeStream(inputStream, null, options)
+            } ?: return null
+            return ThumbnailUtils.extractThumbnail(image, width, height, ThumbnailUtils.OPTIONS_RECYCLE_INPUT)
         } catch (e: IOException) {
             Log.e("SmsMmsUtils", "Exception", e)
+            return null
         }
+    }
 
-        return bitmap
+    /**
+     * Returns the largest power of two that the image can be divided by while still covering minWidth x minHeight
+     */
+    internal fun calculateSampleSize(width: Int, height: Int, minWidth: Int, minHeight: Int): Int {
+        var sampleSize = 1
+        while (width / (sampleSize * 2) >= minWidth && height / (sampleSize * 2) >= minHeight) {
+            sampleSize *= 2
+        }
+        return sampleSize
     }
 
     /**
