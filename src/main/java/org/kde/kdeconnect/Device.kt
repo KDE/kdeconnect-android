@@ -118,7 +118,6 @@ class Device private constructor(
     private val pluginsChangedListeners = CopyOnWriteArrayList<PluginsChangedListener>()
 
     private val sendChannel = Channel<NetworkPacketWithCallback>(Channel.UNLIMITED)
-    @Volatile
     private var sendCoroutine : Job? = null
 
     /**
@@ -343,13 +342,9 @@ class Device private constructor(
 
     fun addLink(link: BaseLink) {
         // FilesHelper.LogOpenFileCount();
-        var unsent = emptyList<NetworkPacketWithCallback>()
         val wasEmpty: Boolean
         synchronized(connectionLock) {
-            // Start the coroutine before adding the link, because sendPacket() fails without it and doesn't take the lock
             if (sendCoroutine == null) {
-                // Packets that raced with removeLink() could still be in the channel, don't send them now
-                unsent = drainSendChannel()
                 sendCoroutine = CoroutineScope(Dispatchers.IO).launch {
                     for ((np, callback) in sendChannel) {
                         sendPacketBlocking(np, callback)
@@ -362,7 +357,6 @@ class Device private constructor(
             val index = links.indexOfFirst { it.linkProvider.priority < link.linkProvider.priority }
             if (index == -1) links.add(link) else links.add(index, link)
         }
-        failUnsentPackets(unsent)
 
         link.addPacketReceiver(this)
 
@@ -526,12 +520,14 @@ class Device private constructor(
      */
     @AnyThread
     fun sendPacket(np: NetworkPacket, callback: SendPacketStatusCallback) {
-        if (sendCoroutine == null) {
-            np.payload?.close()
-            callback.onFailure(Exception("Device disconnected, packet ${np.type} not sent"))
-            return
+        val packet = NetworkPacketWithCallback(np, callback)
+        // Lock so removeLink() can't drain the channel between the check and adding the packet
+        val queued = synchronized(connectionLock) {
+            sendCoroutine != null && sendChannel.trySend(packet).isSuccess
         }
-        sendChannel.trySend(NetworkPacketWithCallback(np, callback))
+        if (!queued) {
+            failUnsentPackets(listOf(packet))
+        }
     }
 
     @AnyThread
