@@ -30,6 +30,7 @@ import java.io.IOException
 import java.io.InputStream
 import java.io.OutputStream
 import java.net.SocketTimeoutException
+import java.security.cert.Certificate
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import javax.net.ssl.SSLSocket
@@ -83,8 +84,10 @@ class PayloadOwnershipTest {
         unmockkAll()
     }
 
+    private val certificate = mockk<Certificate>(relaxed = true)
+
     private fun deviceInfo() = DeviceInfo(
-        "27456E3C_fE5C_4208_96A7_c0CAEEC5E5A0", mockk(relaxed = true), "Test", DeviceType.PHONE, 8, null, null
+        "27456E3C_fE5C_4208_96A7_c0CAEEC5E5A0", certificate, "Test", DeviceType.PHONE, 8, null, null
     )
 
     /** A link that never sends anything */

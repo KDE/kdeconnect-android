@@ -18,6 +18,7 @@ import android.os.SystemClock
 import android.system.Os
 import android.system.OsConstants
 import android.util.Log
+import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
@@ -398,9 +399,10 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
      * @param deviceInfo       remote device info
      * @throws IOException if an exception is thrown by [LanLink.reset]
      */
+    @VisibleForTesting
     @WorkerThread
     @Synchronized
-    private fun addOrUpdateLink(socket: SSLSocket, deviceInfo: DeviceInfo) {
+    internal fun addOrUpdateLink(socket: SSLSocket, deviceInfo: DeviceInfo) {
         var linkCreated = false
         val link = visibleDevices.computeIfAbsent(deviceInfo.id) {
             linkCreated = true
@@ -409,7 +411,14 @@ class LanLinkProvider(private val context: Context) : BaseLinkProvider() {
 
         if (linkCreated) {
             Log.d("KDE/LanLinkProvider", "Creating a new link for device ${deviceInfo.id}")
-            onConnectionReceived(link)
+            try {
+                onConnectionReceived(link)
+            } catch (e: CertificateException) {
+                Log.e("LanLinkProvider", "Link rejected, closing it", e)
+                visibleDevices.remove(deviceInfo.id, link) // Forget about the link, since it wasn't added to the device
+                socket.closeSafe()
+                return
+            }
             link.startListening()
         } else {
             if (link.deviceInfo.certificate != deviceInfo.certificate) {

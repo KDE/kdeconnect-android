@@ -45,6 +45,7 @@ import org.kde.kdeconnect.ui.MainActivity
 import org.kde.kdeconnect_tp.R
 import java.io.IOException
 import java.security.cert.Certificate
+import java.security.cert.CertificateException
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ConcurrentMap
 import java.util.concurrent.CopyOnWriteArrayList
@@ -340,7 +341,17 @@ class Device private constructor(
     val isReachable: Boolean
         get() = links.isNotEmpty()
 
+    /**
+     * @throws CertificateException if the link uses a different certificate than this device. The link is not added,
+     * and it's up to the caller to close it.
+     */
+    @Throws(CertificateException::class)
     fun addLink(link: BaseLink) {
+        // The user verifies and trusts a single certificate, so all the links must use that one
+        if (link.deviceInfo.certificate != deviceInfo.certificate) {
+            throw CertificateException("The certificate of the new ${link.name} doesn't match the one of device $deviceId")
+        }
+
         // FilesHelper.LogOpenFileCount();
         val wasEmpty: Boolean
         synchronized(connectionLock) {

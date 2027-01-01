@@ -184,6 +184,7 @@ class KdeConnect : Application() {
 
     val connectionListener: ConnectionReceiver = object : ConnectionReceiver {
         @WorkerThread
+        @Throws(CertificateException::class)
         override fun onConnectionReceived(link: BaseLink) {
             var device = devices[link.deviceId]
             if (device != null) {

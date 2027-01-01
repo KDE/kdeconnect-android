@@ -65,7 +65,13 @@ class BluetoothLinkProvider(private val context: Context) : BaseLinkProvider() {
             }
             visibleDevices.put(deviceId, link)
         }
-        onConnectionReceived(link)
+        try {
+            onConnectionReceived(link)
+        } catch (e: CertificateException) {
+            // Forget about the link, since it wasn't added to the device. The caller will close the connection
+            synchronized(visibleDevices) { visibleDevices.remove(deviceId, link) }
+            throw e
+        }
         link.startListening()
         if (oldLink != null) {
             Log.i("BluetoothLinkProvider", "Removing old connection to same device")

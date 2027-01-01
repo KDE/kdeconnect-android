@@ -9,12 +9,17 @@ package org.kde.kdeconnect.backends
 import android.net.Network
 import androidx.annotation.WorkerThread
 import org.kde.kdeconnect.DeviceInfo
+import java.security.cert.CertificateException
 import java.util.concurrent.CopyOnWriteArrayList
 
 abstract class BaseLinkProvider {
 
     interface ConnectionReceiver {
+        /**
+         * @throws CertificateException if the link is rejected because its certificate doesn't match the device's
+         */
         @WorkerThread
+        @Throws(CertificateException::class)
         fun onConnectionReceived(link: BaseLink)
 
         @WorkerThread
@@ -36,8 +41,11 @@ abstract class BaseLinkProvider {
 
     /**
      * To be called from the child classes when a link to a new device is established
+     *
+     * @throws CertificateException if the link was rejected. The child class must close it and forget about it.
      */
     @WorkerThread
+    @Throws(CertificateException::class)
     protected open fun onConnectionReceived(link: BaseLink) {
         // Log.i("KDE/LinkProvider", "onConnectionReceived")
         for (cr in connectionReceivers) {
